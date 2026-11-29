@@ -1,9 +1,28 @@
-<!DOCTYPE html>
-<html lang="ms">
-<head>
+<html lang="ms"><style>* { -webkit-text-size-adjust: 109.00000000000001% !important; }</style><head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Barcode Barang - Loyverse</title>
+<title>Barcode Barang - Loyverse 40x20</title>
 <style>
 body{font-family:Arial,sans-serif;padding:15px;background:#f5f5f5;max-width:480px;margin:auto}
 h2{text-align:center;margin:5px 0}
@@ -18,9 +37,9 @@ button.small{width:auto;padding:7px 12px;font-size:13px;margin:0}
 button.red{background:#dc3545}
 button.grey{background:#6c757d}
 button.purple{background:#6a1b9a}
-.result{background:white;padding:15px;border-radius:12px;margin-top:15px;text-align:center;display:none;border:2px dashed #007bff}
-.price{font-size:30px;font-weight:bold;color:#d32f2f;margin:5px 0}
-.barcode-num{font-size:18px;letter-spacing:2px;margin:10px 0;font-family:monospace}
+.result{display:none;background:white;margin-top:15px;box-sizing:border-box;overflow:hidden}
+.price{font-weight:bold;color:#000;margin:0;line-height:1}
+.barcode-num{font-family:monospace;letter-spacing:1px;text-align:center;line-height:1}
 .item-list{margin-top:10px}
 .item-row{display:flex;justify-content:space-between;align-items:center;background:#f8f9fa;padding:10px;border-radius:8px;margin-top:8px;border:1px solid #eee;cursor:pointer}
 .item-row:active{background:#e8f0fe;border-color:#007bff}
@@ -65,11 +84,48 @@ hr{border:none;border-top:1px dashed #ccc;margin:15px 0}
 .nav-lompat button:nth-child(3){background:#ff9800}
 .nav-lompat button:nth-child(4){background:#6a1b9a}
 .jump-btn{margin-top:10px}
-@media print{
-  body{background:white;padding:0}
-  .box,button,.no-print,h2,p{display:none !important}
-  .result{display:block !important;box-shadow:none;border:1px solid #000;padding:10px}
+/* LABEL 40x20 STYLE MACAM 4BARCODE TAPI EAN13 */
+.label-40x20{
+  width:40mm;height:20mm;
+  display:none;
+  flex-direction:row;
+  align-items:center;
+  background:white;
+  border:1px solid #000;
+  padding:1.2mm 1.5mm;
+  box-sizing:border-box;
+  gap:1.5mm;
 }
+.label-left{
+  width:17.5mm;flex-shrink:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.label-left img{width:100%;height:11mm;object-fit:contain;display:block}
+.label-left .barcode-num{font-size:6.5px;margin-top:0.5mm;letter-spacing:0.5px}
+.label-right{
+  flex:1;min-width:0;
+  display:flex;flex-direction:column;justify-content:center;
+  text-align:left;line-height:1.1;
+}
+.label-right .nama{font-size:8.5px;font-weight:900;text-transform:uppercase;white-space:normal;word-break:break-word;line-height:1.05}
+.label-right .sub{font-size:6.5px;color:#111;margin-top:0.5mm}
+.label-right .harga{font-size:14px;font-weight:900;line-height:1;margin-top:0.8mm}
+.label-right .exp{font-size:6.5px;margin-top:0.5mm}
+@media screen{
+  .label-40x20{zoom:2.1}
+  .label-wrap{overflow-x:auto;padding:10px 0}
+}
+@media print{
+  @page{size:40mm 20mm;margin:0}
+  body{background:white;padding:0;margin:0;max-width:none}
+  .box,button,.no-print,h2,p,.label-hint{display:none !important}
+  .result{display:flex !important}
+  .label-40x20{display:flex !important;zoom:1 !important;border:none !important;margin:0 !important}
+  .label-wrap{padding:0 !important}
+}
+.mode-row{display:flex;gap:8px;margin-top:5px}
+.mode-row button{flex:1;padding:12px;font-size:14px;margin:0}
+.mode-row button.active{outline:3px solid #000}
 </style>
 </head>
 <body>
@@ -80,57 +136,75 @@ hr{border:none;border-top:1px dashed #ccc;margin:15px 0}
 <button onclick="lompat('sec4')">4️⃣ Import</button>
 </div>
 <h2>🏷️ Barcode Prepack Barang</h2>
-<p>Untuk Loyverse - Pilih Barang, Masuk KG je</p>
+<p>Label 40mm x 20mm • EAN13 • Style 4Barcode</p>
 <div class="box" id="sec1">
 <h3 style="margin:0"><span class="section-num">1</span> Pilih Barang</h3>
-<p style="text-align:left;font-size:12px;margin:5px 0">Pilih Category, taip untuk tapis, tekan barang tu terus pilih. List dah sort ikut SKU menaik, lepas tu Abjad.</p>
 <label>📂 Category</label>
 <div class="filter-row" style="margin-top:5px">
-<select id="filterKategoriPilih" onchange="renderPilihList()">
-<option value="">📂 Semua Category</option>
-</select>
+<select id="filterKategoriPilih" onchange="renderPilihList()"><option value="">📂 Semua Category (3 barang)</option><option value="TEMBAKAU">TEMBAKAU (2)</option></select>
 <button class="small grey" onclick="clearFilterPilih()" style="flex-shrink:0">Clear</button>
 </div>
 <label>🔍 Cari Barang</label>
 <div class="search-wrap">
 <span class="search-icon">🔍</span>
 <input id="pilihBarang" placeholder="Taip nama / SKU / category... contoh: borong" autocomplete="off" oninput="renderPilihList()">
-<button class="clear-btn" id="btnClearPilih" onclick="clearPilih()">✕</button>
+<button class="clear-btn" id="btnClearPilih" onclick="clearPilih()" style="display: none;">✕</button>
 </div>
-<div class="search-info" id="searchInfo">Tunjuk semua barang. Pilih Category / taip untuk tapis.</div>
-<div class="pilih-list" id="pilihList"></div>
+<div class="search-info" id="searchInfo"></div>
+<div class="pilih-list" id="pilihList"><div class="item-row" onclick="pilihSuggestion(1)"><div><b>Ikan Jahan</b><br><span>SKU: 00122 | RM22/kg</span></div><div class="item-btns"><span style="font-size:20px">👉</span></div></div><div class="item-row" onclick="pilihSuggestion(0)"><div><b>TEMBAKAU M <span class="cat-badge">TEMBAKAU</span></b><br><span>SKU: 00250 | RM250/kg | TEMBAKAU</span></div><div class="item-btns"><span style="font-size:20px">👉</span></div></div><div class="item-row" onclick="pilihSuggestion(2)"><div><b>TEMBAKAU K <span class="cat-badge">TEMBAKAU</span></b><br><span>SKU: 00251 | RM250/kg | TEMBAKAU</span></div><div class="item-btns"><span style="font-size:20px">👉</span></div></div></div>
 <label>Category Dipilih</label>
-<input id="kategoriOut" placeholder="-" readonly style="background:#f8f9fa;color:#666">
+<input id="kategoriOut" placeholder="-" readonly="" style="background:#f8f9fa;color:#666">
 <label>PLU / Kod Barang (5 digit)</label>
 <input id="plu" value="00250">
 <label>Nama Barang (termasuk nama variant)</label>
 <input id="nama" value="TEMBAKAU M">
+<label>Jenis Harga</label>
+<div class="mode-row">
+<button type="button" id="btnModeTimbang" class="active" onclick="setMode('timbang')">⚖️ Timbang<br><span style="font-size:11px;font-weight:normal">RM / kg x Berat</span></button>
+<button type="button" id="btnModeTetap" onclick="setMode('tetap')">🏷️ Harga Tetap<br><span style="font-size:11px;font-weight:normal">RM 5.00 / pek</span></button>
+</div>
+<div id="wrapTimbang">
 <label>Harga Sekilo (RM)</label>
 <input id="hargaKg" value="250" type="number" step="0.01">
 <label>Berat (KG) - Contoh: 0.016 / 0.35</label>
 <input id="kg" placeholder="0.000" type="number" step="0.001" value="0.000">
+</div>
+<div id="wrapTetap" style="display:none">
+<label>Harga Tetap (RM) - Contoh: 5.00</label>
+<input id="hargaTetap" value="5.00" type="number" step="0.01">
+</div>
+<label>Exp Date (Optional) - Contoh: 9 mac 2028</label>
+<input id="exp" placeholder="Kosongkan kalau tak perlu">
 <button onclick="buat()">BUAT BARCODE</button>
-<button class="green" onclick="window.print()">PRINT LABEL</button>
+<button class="green" onclick="window.print()">PRINT LABEL 40 x 20</button>
+<button style="background:#111" onclick="saveLabelPNG()">📸 SAVE PNG - Buka kat 4Barcode / XPrinter (XP-365B)</button>
+<div class="hint">Untuk XP-365B Bluetooth: Tekan SAVE PNG &gt; Share &gt; Buka dalam 4Barcode atau app XPrinter &gt; Print. Safari tak boleh print Bluetooth direct.</div>
+<div class="hint">Preview bawah ni dah ikut saiz sebenar 40mm x 20mm, tapi dizoom 2x supaya senang tengok kat phone. Bila print, dia keluar ngam-ngam 40x20.</div>
 </div>
-<div class="result" id="result">
-<div id="namaOut" style="font-size:20px;font-weight:bold"></div>
-<div id="beratOut" style="font-size:16px"></div>
-<div class="price" id="hargaOut"></div>
-<img id="barcodeImg" style="width:100%;max-width:320px;height:80px" src="">
-<div class="barcode-num" id="numOut"></div>
-<div style="font-size:12px;color:#888">Scan kat Loyverse untuk test</div>
+
+<div class="label-wrap">
+<div class="result label-40x20" id="result">
+  <div class="label-left">
+    <img id="barcodeImg" src="">
+    <div class="barcode-num" id="numOut"></div>
+  </div>
+  <div class="label-right">
+    <div class="nama" id="namaOut"></div>
+    <div class="sub" id="beratOut"></div>
+    <div class="harga" id="hargaOut"></div>
+    <div class="exp" id="expOut"></div>
+  </div>
 </div>
+</div>
+
 <div class="box no-print" id="sec2">
 <h3 style="margin:0"><span class="section-num section-num-green">2</span> Senarai Barang
 <button class="small grey" id="btnToggleSenarai" onclick="toggleSenarai()" style="float:right">➖ Tutup</button>
 </h3>
 <div id="senaraiContent">
-<p style="text-align:left;font-size:12px;margin:5px 0">Sama style macam No 1 - pilih Category, taip untuk tapis, scroll dalam kotak tu je. Tekan Edit untuk tukar barang tu.</p>
 <label>📂 Category</label>
 <div class="filter-row" style="margin-top:5px">
-<select id="filterKategori" onchange="renderList()">
-<option value="">📂 Semua Category</option>
-</select>
+<select id="filterKategori" onchange="renderList()"><option value="">📂 Semua Category (3 barang)</option><option value="TEMBAKAU">TEMBAKAU (2)</option></select>
 <button class="small grey" onclick="clearFilterKategori()" style="flex-shrink:0">Clear</button>
 </div>
 <label>🔍 Cari Barang</label>
@@ -139,38 +213,32 @@ hr{border:none;border-top:1px dashed #ccc;margin:15px 0}
 <input id="cariList" placeholder="Taip nama / SKU / category..." autocomplete="off" oninput="cariList()">
 <button class="clear-btn" id="btnClearCariList" onclick="clearCariList()">✕</button>
 </div>
-<div class="search-info" id="listSearchInfo">Tunjuk semua barang. Taip untuk tapis, atau pilih Category kat atas.</div>
-<div class="pilih-list" id="listBarang"></div>
-<div style="font-weight:bold;margin-top:10px;font-size:13px">Senarai Barang Kau (<span id="countBarang">0</span>) <span id="countFiltered" style="font-weight:normal;color:#666;font-size:13px"></span></div>
-<div class="sort-info">🔢 Sort: SKU menaik (00122 → 00999) → lepas tu Abjad (A → Z)</div>
+<div class="search-info" id="listSearchInfo"></div>
+<div class="pilih-list" id="listBarang"><div class="item-row"><div><b>Ikan Jahan</b><br><span>SKU: 00122 | RM22/kg</span></div><div class="item-btns"><button class="small orange" onclick="editBarang(1)">Edit</button><button class="small red" onclick="deleteBarang(1)">Delete</button></div></div><div class="item-row"><div><b>TEMBAKAU M <span class="cat-badge">TEMBAKAU</span></b><br><span>SKU: 00250 | RM250/kg | TEMBAKAU</span></div><div class="item-btns"><button class="small orange" onclick="editBarang(0)">Edit</button><button class="small red" onclick="deleteBarang(0)">Delete</button></div></div><div class="item-row"><div><b>TEMBAKAU K <span class="cat-badge">TEMBAKAU</span></b><br><span>SKU: 00251 | RM250/kg | TEMBAKAU</span></div><div class="item-btns"><button class="small orange" onclick="editBarang(2)">Edit</button><button class="small red" onclick="deleteBarang(2)">Delete</button></div></div></div>
+<div style="font-weight:bold;margin-top:10px;font-size:13px">Senarai Barang Kau (<span id="countBarang">3</span>) <span id="countFiltered" style="font-weight:normal;color:#666;font-size:13px"></span></div>
 <button class="orange jump-btn" onclick="lompat('sec3')">⬇️ Pergi ke No 3 - Tambah Barang</button>
 </div>
 <div id="senaraiTutup" style="display:none">
-<p style="text-align:left;font-size:13px;margin:10px 0">Senarai ditutup untuk senang scroll. Tekan Buka balik kalau nak tengok senarai.</p>
 <button class="green" onclick="toggleSenarai()">👁️ Buka Senarai Barang</button>
 <button class="orange" onclick="lompat('sec3')">⬇️ Pergi ke No 3 - Tambah Barang</button>
 </div>
 </div>
 <div class="box no-print" id="sec3">
 <h3 style="margin:0"><span class="section-num section-num-orange">3</span> Tambah Barang</h3>
-<p style="text-align:left;font-size:12px;margin:5px 0">Tambah barang baru, atau Edit barang yang kau tekan kat No 2 tadi. Auto simpan dalam phone. Nama boleh sama, SKU tak boleh sama.</p>
 <label>Nama Barang - Boleh sama dengan barang lain</label>
 <input id="newNama" placeholder="Contoh: TEMBAKAU M">
 <label>Category - Pilih dari list yang ada</label>
-<select id="newKategoriSelect" onchange="onKategoriSelectChange()">
-<option value="">-- Pilih Category --</option>
-</select>
-<div class="new-cat-box" id="newCatBox">
+<select id="newKategoriSelect" onchange="onKategoriSelectChange()"><option value="">-- Pilih Category --</option><option value="TEMBAKAU">TEMBAKAU (2 barang)</option><option value="__BARU__">➕ Category Baru... (taip nama baru)</option></select>
+<div class="new-cat-box" id="newCatBox" style="display: none;">
 <label style="margin-top:0">✏️ Nama Category Baru</label>
 <input id="newKategoriBaru" placeholder="Contoh: MINYAK / GULA / SUSU">
-<div class="hint">Taip nama category baru yang belum ada dalam list. Nanti dia akan masuk dalam list Category untuk barang lain pulak.</div>
 </div>
 <div class="hint" id="kategoriHint">Pilih category yang dah ada. Kalau takde, pilih "➕ Category Baru..." kat bawah list tu.</div>
 <label>SKU (5 digit) - Mesti unik, tak boleh sama dengan yang dah ada</label>
 <input id="newSku" placeholder="Contoh: 00333" inputmode="numeric" oninput="checkDuplicate()">
 <div class="warn" id="warnDuplicate"></div>
 <div class="ok" id="okDuplicate"></div>
-<label>Harga Sekilo (RM)</label>
+<label>Harga Sekilo (RM) / Harga Tetap (RM)</label>
 <input id="newHarga" placeholder="Contoh: 18" type="number" step="0.01">
 <input type="hidden" id="editIndex" value="-1">
 <button class="orange" id="btnSimpan" onclick="simpanBarang()">+ TAMBAH BARANG BARU</button>
@@ -179,13 +247,10 @@ hr{border:none;border-top:1px dashed #ccc;margin:15px 0}
 </div>
 <div class="box no-print" id="sec4">
 <h3 style="margin:0"><span class="section-num section-num-purple">4</span> Import dan Export</h3>
-<p style="text-align:left;font-size:12px;margin:5px 0">Import dari Loyverse, atau Export senarai kau jadi CSV style Loyverse untuk backup / buka kat Excel.</p>
 <div class="upload-box">
 <div style="font-weight:bold">📤 Import - Upload List dari Loyverse</div>
-<p style="text-align:center;font-size:12px;margin:5px 0">Export CSV kat Loyverse > Items > Export, lepas tu upload kat sini. Category dari Loyverse akan ikut sekali.</p>
-<label class="check-row"><input type="checkbox" id="onlyWeight" checked> ✅ Pilih Y dulu, lepas tu ambik semua variant dia</label>
+<label class="check-row"><input type="checkbox" id="onlyWeight" checked=""> ✅ Pilih Y dulu, lepas tu ambik semua variant dia</label>
 <input type="file" id="csvFile" accept=".csv,text/csv" onchange="uploadCSV(event)" style="border:none;padding:5px">
-<div style="font-size:11px;color:#666;margin-top:5px">Parent Y = ambik parent + SEMUA variant. Nama variant dari option 1 value / option 2 value / option 3 value.</div>
 <div style="display:flex;gap:8px;margin-top:10px">
 <button class="small grey" onclick="downloadContoh()">Download Contoh CSV</button>
 <button class="small red" onclick="padamSemua()">Padam Semua</button>
@@ -193,12 +258,10 @@ hr{border:none;border-top:1px dashed #ccc;margin:15px 0}
 </div>
 <div class="export-box">
 <div style="font-weight:bold">📥 Export - List Item Style Loyverse</div>
-<p style="text-align:center;font-size:12px;margin:5px 0">Download senarai barang kau sekarang jadi CSV style Loyverse. Boleh buka kat Excel, boleh backup, boleh upload balik kat sini.</p>
 <div style="display:flex;gap:8px;margin-top:10px">
 <button class="small purple" onclick="exportLoyverseCSV()">📥 Export Semua - Loyverse CSV</button>
 <button class="small grey" onclick="exportLoyverseCSV(true)">Export Yang Ditapis Sahaja</button>
 </div>
-<div style="font-size:11px;color:#666;margin-top:8px;text-align:left">Format: Handle, SKU, Name, Category, Description, Sold by weight, Price, Option 1 Name, Option 1 Value<br>Variant akan jadi baris ke-2, ke-3... macam Loyverse - Name kosong, Option 1 Value = nama variant.</div>
 </div>
 <button class="green" onclick="lompat('sec1')">⬆️ Balik ke No 1 - Pilih Barang</button>
 </div>
@@ -215,6 +278,21 @@ if(!presets){
 presets = presets.map(p=>({sku:p.sku, nama:p.nama, harga:p.harga, kategori:p.kategori||''}));
 let selectedIdx = -1;
 let senaraiBuka = true;
+let currentMode = 'timbang';
+function setMode(m){
+  currentMode=m;
+  document.getElementById('btnModeTimbang').classList.toggle('active', m==='timbang');
+  document.getElementById('btnModeTetap').classList.toggle('active', m==='tetap');
+  document.getElementById('wrapTimbang').style.display = m==='timbang' ? 'block' : 'none';
+  document.getElementById('wrapTetap').style.display = m==='tetap' ? 'block' : 'none';
+  if(m==='tetap'){
+    let h = document.getElementById('hargaKg').value;
+    if(h) document.getElementById('hargaTetap').value = h;
+  } else {
+    let h = document.getElementById('hargaTetap').value;
+    if(h) document.getElementById('hargaKg').value = h;
+  }
+}
 function lompat(id){
   let el=document.getElementById(id);
   if(!el) return;
@@ -343,16 +421,11 @@ function renderPilihList(){
   let filtered=[];
   presets.forEach((it,i)=>{ if(barangMatch(it,q) && barangMatchKategori(it, filterKat)) filtered.push({it:it, idx:i}); });
   filtered.sort(sortBarang);
-  if(q || filterKat){
-    info.innerText='Tapis: '+(filterKat? 'Category: '+filterKat+' ' : '')+(q? 'Cari: "'+q+'"' : '')+' - Jumpa '+filtered.length+' barang - tekan barang tu untuk pilih';
-  } else {
-    info.innerText='Tunjuk semua barang ('+presets.length+') - Sort: SKU menaik → Abjad. Pilih Category / taip untuk tapis. Tekan barang tu untuk pilih.';
-  }
   if(filtered.length===0){
     div.innerHTML='<div class="pilih-empty">Tak jumpa barang.<br>Cuba tukar Category / taip lain.</div>';
     return;
   }
-  let html='<div class="pilih-head">Tekan barang untuk pilih - Tunjuk '+filtered.length+' barang - Sort: SKU ↑ → Abjad A-Z'+(filtered.length>50?' (scroll untuk tengok lagi)':'')+'</div>';
+  let html='';
   filtered.forEach(({it, idx})=>{
     let selClass = (idx===selectedIdx) ? ' selected' : '';
     html+='<div class="item-row'+selClass+'" onclick="pilihSuggestion('+idx+')"><div><b>'+it.nama+catBadgeHTML(getKategori(it))+'</b><br><span>SKU: '+it.sku+' | RM'+it.harga+'/kg'+(getKategori(it)?' | '+getKategori(it):'')+'</span></div><div class="item-btns"><span style="font-size:20px">👉</span></div></div>';
@@ -366,8 +439,9 @@ function pilihSuggestion(idx){
   document.getElementById('plu').value=it.sku;
   document.getElementById('nama').value=it.nama;
   document.getElementById('hargaKg').value=it.harga;
+  document.getElementById('hargaTetap').value=it.harga;
   document.getElementById('kategoriOut').value=getKategori(it)||'-';
-  document.getElementById('searchInfo').innerText='Dipilih: '+it.nama+' - RM'+it.harga+'/kg'+(getKategori(it)?' - Category: '+getKategori(it):'')+' - Sekarang masuk KG kat bawah tu';
+  document.getElementById('searchInfo').innerText='';
   renderPilihList();
   document.getElementById('kg').focus();
   document.getElementById('kg').scrollIntoView({behavior:'smooth', block:'center'});
@@ -387,20 +461,11 @@ function renderList(){
   presets.forEach((it,i)=>{ if(barangMatch(it,q) && barangMatchKategori(it, filterKat)) filtered.push({it:it, idx:i}); });
   filtered.sort(sortBarang);
   document.getElementById('countBarang').innerText = presets.length;
-  let cf=document.getElementById('countFiltered');
-  let info=document.getElementById('listSearchInfo');
-  if(q || filterKat){
-    cf.innerText='- Tunjuk '+filtered.length+' lepas tapis';
-    info.innerText='Tapis: '+(filterKat? 'Category: '+filterKat+' ' : '')+(q? 'Cari: "'+q+'"' : '')+' - Jumpa '+filtered.length+' barang - tekan Edit untuk tukar';
-  } else {
-    cf.innerText='';
-    info.innerText='Tunjuk semua barang ('+presets.length+') - Sort: SKU menaik → Abjad. Taip untuk tapis, atau pilih Category kat atas.';
-  }
   if(filtered.length==0){
     div.innerHTML='<div class="pilih-empty">Tak jumpa barang.<br>Cuba tukar Category / taip lain.</div>';
     return;
   }
-  let html='<div class="pilih-head">Tekan Edit untuk tukar - Tunjuk '+filtered.length+' barang - Sort: SKU ↑ → Abjad A-Z'+(filtered.length>50?' (scroll untuk tengok lagi)':'')+'</div>';
+  let html='';
   filtered.forEach(({it, idx})=>{
     html+='<div class="item-row"><div><b>'+it.nama+catBadgeHTML(getKategori(it))+'</b><br><span>SKU: '+it.sku+' | RM'+it.harga+'/kg'+(getKategori(it)?' | '+getKategori(it):'')+'</span></div><div class="item-btns"><button class="small orange" onclick="editBarang('+idx+')">Edit</button><button class="small red" onclick="deleteBarang('+idx+')">Delete</button></div></div>';
   });
@@ -435,11 +500,11 @@ function checkDuplicate(){
   if(!sku || sku==='00000') return false;
   let dupSku = presets.findIndex((p,i)=> p.sku===sku && i!==editIdx);
   if(dupSku>=0){
-    warn.innerText='⚠️ SKU '+sku+' DAH ADA untuk "'+presets[dupSku].nama+'"! Tak boleh tambah duplicate. Guna Edit kat barang tu kalau nak tukar harga / nama.';
+    warn.innerText='⚠️ SKU '+sku+' DAH ADA untuk "'+presets[dupSku].nama+'"!';
     warn.style.display='block';
     return true;
   }
-  ok.innerText='✅ SKU '+sku+' belum ada, boleh guna. Nama boleh sama dengan barang lain, takde masalah.';
+  ok.innerText='✅ SKU '+sku+' boleh guna.';
   ok.style.display='block';
   return false;
 }
@@ -449,21 +514,21 @@ function simpanBarang(){
   let sku = document.getElementById('newSku').value.trim().padStart(5,'0');
   let harga = parseFloat(document.getElementById('newHarga').value);
   if(!nama){ alert('Isi Nama Barang dulu!'); return; }
-  if(document.getElementById('newKategoriSelect').value==='__BARU__' && !kategori){ alert('Kau pilih Category Baru, tapi kotak nama category baru tu kosong lagi! Taip nama category baru dulu. Contoh: MINYAK'); document.getElementById('newKategoriBaru').focus(); return; }
+  if(document.getElementById('newKategoriSelect').value==='__BARU__' && !kategori){ alert('Kau pilih Category Baru, tapi kotak nama category baru tu kosong lagi!'); document.getElementById('newKategoriBaru').focus(); return; }
   if(!sku || sku.length!=5){ alert('SKU mesti 5 digit! Contoh 00333'); return; }
   if(!harga){ alert('Isi Harga dulu!'); return; }
   let editIdx = parseInt(document.getElementById('editIndex').value);
   let dupSku = presets.findIndex((p,i)=> p.sku===sku && i!==editIdx);
   if(dupSku>=0){
-    alert('TAK BOLEH TAMBAH!\n\nSKU '+sku+' dah ada untuk "'+presets[dupSku].nama+'" (RM'+presets[dupSku].harga+'/kg).\n\nSKU mesti unik. Kalau nak tukar harga / nama barang tu, tekan Edit kat barang tu, jangan tambah baru.\n\nNama boleh sama, tapi SKU tak boleh sama.');
+    alert('TAK BOLEH TAMBAH!\n\nSKU '+sku+' dah ada untuk "'+presets[dupSku].nama+'" (RM'+presets[dupSku].harga+'/kg).');
     return;
   }
   if(kategori){
     let sama = getAllKategori().find(c=>c.toLowerCase()===kategori.toLowerCase());
     if(sama) kategori=sama;
   }
-  if(editIdx >= 0){ presets[editIdx] = {sku:sku, nama:nama, harga:harga, kategori:kategori}; alert('Dah update: '+nama+(kategori?' - Category: '+kategori:'')); }
-  else { presets.push({sku:sku, nama:nama, harga:harga, kategori:kategori}); alert('Dah tambah: '+nama+' (SKU: '+sku+')'+(kategori?' - Category: '+kategori:'')); }
+  if(editIdx >= 0){ presets[editIdx] = {sku:sku, nama:nama, harga:harga, kategori:kategori}; alert('Dah update: '+nama); }
+  else { presets.push({sku:sku, nama:nama, harga:harga, kategori:kategori}); alert('Dah tambah: '+nama+' (SKU: '+sku+')'); }
   document.getElementById('newNama').value='';
   resetKategoriForm();
   document.getElementById('newSku').value='';
@@ -767,25 +832,118 @@ function checkDigit(first12){
 function buat(){
   let plu = document.getElementById('plu').value.padStart(5,'0');
   let nama = document.getElementById('nama').value;
-  let hargaKg = parseFloat(document.getElementById('hargaKg').value);
-  let kg = parseFloat(document.getElementById('kg').value);
-  if(!kg){ alert('Masuk berat KG dulu! Contoh 0.016'); return; }
-  if(!hargaKg){ alert('Masuk harga sekilo dulu!'); return; }
-  let gram = Math.round(kg * 1000);
-  let total = Math.round(kg * hargaKg * 100)/100;
-  let weightField = Math.round(kg * 1000);
-  let ppppp = String(weightField).padStart(5,'0');
-  let base12 = '02' + plu + ppppp;
+  let exp = document.getElementById('exp').value.trim();
+  let total, base12, subText;
+  if(currentMode==='tetap'){
+    let hargaTetap = parseFloat(document.getElementById('hargaTetap').value);
+    if(!hargaTetap){ alert('Masuk harga tetap dulu! Contoh 5.00'); return; }
+    total = Math.round(hargaTetap*100)/100;
+    let priceCents = Math.round(hargaTetap*100);
+    let ppppp = String(priceCents).padStart(5,'0').slice(-5);
+    base12 = '02' + plu + ppppp;
+    subText = 'Harga Tetap';
+  } else {
+    let hargaKg = parseFloat(document.getElementById('hargaKg').value);
+    let kg = parseFloat(document.getElementById('kg').value);
+    if(!kg){ alert('Masuk berat KG dulu! Contoh 0.016'); return; }
+    if(!hargaKg){ alert('Masuk harga sekilo dulu!'); return; }
+    let gram = Math.round(kg * 1000);
+    total = Math.round(kg * hargaKg * 100)/100;
+    let weightField = Math.round(kg * 1000);
+    let ppppp = String(weightField).padStart(5,'0');
+    base12 = '02' + plu + ppppp;
+    subText = kg.toFixed(3) + 'kg (' + gram + 'g) x RM' + hargaKg.toFixed(2) + '/kg';
+  }
   let c = checkDigit(base12);
   let full = base12 + c;
-  document.getElementById('result').style.display='block';
-  document.getElementById('namaOut').innerText = nama + ' - ' + plu;
-  document.getElementById('beratOut').innerText = kg.toFixed(3) + 'kg (' + gram + 'g) x RM' + hargaKg.toFixed(2) + '/kg';
-  document.getElementById('hargaOut').innerText = 'RM' + total.toFixed(2);
+  let res = document.getElementById('result');
+  res.style.display='flex';
+  document.getElementById('namaOut').innerText = nama;
+  document.getElementById('beratOut').innerText = subText;
+  document.getElementById('hargaOut').innerText = 'RM ' + total.toFixed(2);
+  document.getElementById('expOut').innerText = exp ? 'exp: ' + exp : '';
+  document.getElementById('expOut').style.display = exp ? 'block' : 'none';
   document.getElementById('numOut').innerText = full;
-  document.getElementById('barcodeImg').src = 'https://bwipjs-api.metafloor.com/?bcid=ean13&text=' + full + '&scale=3&height=15&includetext=false';
+  document.getElementById('barcodeImg').src = 'https://bwipjs-api.metafloor.com/?bcid=ean13&text=' + full + '&scale=3&height=12&includetext=false';
+  res.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function saveLabelPNG(){
+  let res = document.getElementById('result');
+  if(res.style.display==='none' || res.style.display===''){
+    alert('Tekan BUAT BARCODE dulu baru Save PNG!');
+    return;
+  }
+  let nama = document.getElementById('namaOut').innerText;
+  let sub = document.getElementById('beratOut').innerText;
+  let harga = document.getElementById('hargaOut').innerText;
+  let exp = document.getElementById('expOut').innerText;
+  let num = document.getElementById('numOut').innerText;
+  let barcodeSrc = document.getElementById('barcodeImg').src;
+
+  // Canvas 40mm x 20mm pada 300dpi lebih kurang 472 x 236, kita buat 2x untuk sharp
+  let W = 944, H = 472;
+  let canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  let ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = '#000';
+  ctx.textAlign = 'left';
+
+  let img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = function(){
+    // Barcode kiri - macam 4Barcode layout
+    ctx.drawImage(img, 20, 70, 380, 300);
+    // Nombor bawah barcode
+    ctx.font = 'bold 32px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(num, 210, 430);
+    // Text kanan
+    ctx.textAlign = 'left';
+    ctx.font = '900 52px Arial';
+    // potong nama kalau panjang sangat
+    let namaShort = nama.length > 18 ? nama.slice(0,18) : nama;
+    ctx.fillText(namaShort, 430, 110);
+    ctx.font = '400 32px Arial';
+    ctx.fillText(sub, 430, 165);
+    ctx.font = '900 84px Arial';
+    ctx.fillText(harga, 430, 270);
+    if(exp){
+      ctx.font = '400 32px Arial';
+      ctx.fillText(exp, 430, 320);
+    }
+    // Label kecik XP-365B
+    ctx.font = '400 22px Arial';
+    ctx.fillStyle = '#888';
+    ctx.fillText('40 x 20mm - XP-365B', 430, 390);
+
+    canvas.toBlob(async function(blob){
+      let fileName = 'label-' + (nama.replace(/[^a-z0-9]/gi,'_')) + '-' + num + '.png';
+      // Cuba Share kat iPhone - boleh terus buka kat 4Barcode / XPrinter
+      if(navigator.canShare && navigator.canShare({files:[new File([blob], fileName, {type:'image/png'})]})){
+        try{
+          let file = new File([blob], fileName, {type:'image/png'});
+          await navigator.share({files:[file], title:'Label 40x20'});
+          return;
+        }catch(e){}
+      }
+      // Fallback download biasa
+      let a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = fileName;
+      a.click();
+      alert('Dah save PNG!\n\nLepas ni: Buka Photos > Share gambar tu > Buka dalam 4Barcode / XPrinter > Print.\n\nPastikan kat app tu Paper = 40 x 20mm, Gap 2mm.');
+    }, 'image/png');
+  };
+  img.onerror = function(){
+    alert('Barcode belum load habis. Tunggu 1 saat lepas BUAT BARCODE, tekan SAVE PNG balik.');
+  };
+  img.src = barcodeSrc;
 }
 refreshAll();
 </script>
-</body>
-</html>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
+
+</body></html>
