@@ -127,18 +127,14 @@ hr{border:none;border-top:1px dashed #ccc;margin:15px 0}
 .mode-row button{flex:1;padding:12px;font-size:14px;margin:0}
 .mode-row button.active{outline:3px solid #000}
 
-/* ===== CLEAN + LOYVERSE LIST + SCAN ===== */
+/* ===== CLEAN + LOYVERSE LIST (TANPA SCAN) ===== */
 .nav-lompat{display:none !important}
 #sec2{display:none !important}
 #sec3{display:none !important}
 #sec4{display:none !important}
-button[onclick="lompat('sec2')"]{display:none !important}
-button[onclick="lompat('sec3')"]{display:none !important}
-button[onclick="lompat('sec4')"]{display:none !important}
 .export-box{display:none !important}
 #result{display:none !important}
 .label-wrap{display:none !important}
-/* Label 40x20 simple kemas */
 .label-new{width:1.59in;height:0.79in;display:none;flex-direction:column;align-items:stretch;background:white;border:1px solid #000;padding:1.2mm 1.5mm 1mm 1.5mm;box-sizing:border-box;gap:0;overflow:hidden}
 .label-nama{font-size:9px;font-weight:900;text-transform:uppercase;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;flex-shrink:0}
 .label-mid{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:0.6mm;flex-shrink:0;gap:2mm}
@@ -155,7 +151,6 @@ button[onclick="lompat('sec4')"]{display:none !important}
 .history-actions{display:flex;gap:6px;margin-top:6px}
 .history-actions button{width:auto;padding:6px 10px;font-size:12px;margin:0}
 #printA4{display:none}
-/* Loyverse list */
 .loyverse-bar{display:flex;align-items:center;gap:8px;border-bottom:1px solid #e5e5e5;padding:10px 2px;background:white;position:sticky;top:0;z-index:5}
 .loyverse-all{flex:1;border:none !important;background:transparent !important;font-size:19px !important;font-weight:500 !important;padding:0 !important;margin:0 !important;box-shadow:none !important;appearance:none;-webkit-appearance:none;cursor:pointer}
 .loyverse-all:focus{outline:none}
@@ -174,12 +169,7 @@ button[onclick="lompat('sec4')"]{display:none !important}
 .loy-expand{font-size:12px;color:#888;margin-left:6px}
 .loy-search-wrap{display:none;margin-top:8px}
 .loy-search-wrap.show{display:block}
-/* Scan modal */
-#scanModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:9999;flex-direction:column;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
-#scanModal.show{display:flex}
-#scanVideo{width:100%;max-width:420px;aspect-ratio:4/3;background:#000;border-radius:12px;object-fit:cover}
-.scan-box{width:100%;max-width:420px;background:white;border-radius:12px;padding:12px;margin-top:12px;box-sizing:border-box;text-align:center}
-.scan-box input{margin-top:8px}
+#secSettings h3 button{font-size:12px}
 @media print{
   @page{size:A4;margin:10mm}
   body{background:white;padding:0;margin:0;max-width:none}
@@ -198,27 +188,21 @@ button[onclick="lompat('sec4')"]{display:none !important}
 
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#ffffff">
 </head>
 <body>
 <h2 style="margin:0 0 4px 0">🏷️ Barcode Prepack</h2><p style="margin:0 0 12px 0;color:#666;font-size:13px">Label 40×20 • EAN13 • XP-365B / 4Barcode</p>
 <div class="box" id="sec1">
 <h3 style="margin:0">Pilih Barang</h3>
 <div class="loyverse-bar">
-  <select id="filterKategoriPilih" class="loyverse-all" onchange="renderPilihList()"><option value="">All items</option></select>
+  <select id="filterKategoriPilih" class="loyverse-all" onchange="renderPilihList()"><option value="">All items (3)</option><option value="TEMBAKAU">TEMBAKAU (2)</option></select>
   <span class="loy-drop">▼</span>
-  <button type="button" class="loy-icon" onclick="openScan()" title="Scan barcode">⌜⌟</button>
   <button type="button" class="loy-icon" onclick="toggleLoySearch()" title="Cari">🔍</button>
 </div>
 <div class="loy-search-wrap" id="loySearchWrap">
-  <div class="search-wrap"><span class="search-icon">🔍</span><input id="pilihBarang" placeholder="Cari nama / SKU / category..." autocomplete="off" oninput="renderPilihList()"><button class="clear-btn" id="btnClearPilih" onclick="clearPilih()">✕</button></div>
+  <div class="search-wrap"><span class="search-icon">🔍</span><input id="pilihBarang" placeholder="Cari nama / SKU / category..." autocomplete="off" oninput="renderPilihList()"><button class="clear-btn" id="btnClearPilih" onclick="clearPilih()" style="display: none;">✕</button></div>
 </div>
-<div class="search-info" id="searchInfo"></div>
-<div class="pilih-list" id="pilihList"></div>
+<div class="search-info" id="searchInfo">3 barang</div>
+<div class="pilih-list" id="pilihList"><div class="loy-row" onclick="pilihSuggestion(1)"><div class="loy-thumb"></div><div class="loy-name">Ikan Jahan</div><div class="loy-price">RM22.00</div></div><div class="loy-row" onclick="pilihSuggestion(2)"><div class="loy-thumb"></div><div class="loy-name">TEMBAKAU K</div><div class="loy-price">RM250.00</div></div><div class="loy-row" onclick="pilihSuggestion(0)"><div class="loy-thumb"></div><div class="loy-name">TEMBAKAU M</div><div class="loy-price">RM250.00</div></div></div>
 <label>PLU / Kod Barang (5 digit)</label>
 <input id="plu" value="00250" onfocus="this.select()" onclick="this.select()">
 <label>Nama Barang (termasuk nama variant)</label>
@@ -287,15 +271,7 @@ button[onclick="lompat('sec4')"]{display:none !important}
   </div>
 </div>
 <div id="printA4"></div>
-<div id="scanModal"><div id="scanReader" style="width:100%;max-width:420px;background:#000;border-radius:12px;overflow:hidden"></div><div class="scan-box"><div id="scanStatus" style="font-weight:bold">Hala kamera kat barcode...</div><div id="scanNote" style="font-size:11px;color:#888;margin-top:2px">Kena buka link ni kat Safari (https), bukan buka file dari Files — kalau buka dari Files, kamera kena block.</div>
-<button style="background:#000;margin-top:10px" onclick="openNativeCam()">📸 SCAN NATIVE — Guna Camera iPhone</button>
-<div style="font-size:11px;color:#666;margin-top:4px">Ni buka Camera iPhone betul (native), macam Loyverse. Snap gambar barcode, dia auto cari.</div>
-<input type="file" id="nativeCamInput" accept="image/*" capture="environment" style="display:none" onchange="onNativePhoto(event)">
-<button style="background:#007bff;margin-top:10px" onclick="startScan()">📹 Guna Kamera Web (Live)</button>
-<input id="scanManual" placeholder="Taip SKU / PLU, contoh 00250" inputmode="numeric"><button onclick="scanManualGo()">CARI</button>
-<button class="grey" onclick="closeScan()">Tutup</button>
-<div style="font-size:11px;color:#888;margin-top:8px;border-top:1px dashed #ccc;padding-top:8px">Nak lagi native macam Loyverse? Buat 1x je: Shortcuts → + → Scan Barcode → Open URL → <b>https://mzz911.github.io/barcode.html?sku=[Scanned Text]</b> — lepas tu scan dari Shortcuts, dia terus buka tool ni dengan barang tu.</div>
-</div></div>
+
 <script>
 let presets = JSON.parse(localStorage.getItem('barangPresets') || 'null');
 if(!presets){
@@ -427,7 +403,6 @@ function getParentGroups(filtered){
     if(!map[key]){ map[key]={parent:sp.parent, items:[], kategori:getKategori(o.it)}; order.push(key); }
     map[key].items.push(o);
   });
-  // Sort groups by parent name
   order.sort(function(a,b){ return a.localeCompare(b,'ms'); });
   return order.map(function(k){ return map[k]; });
 }
@@ -456,7 +431,6 @@ function renderPilihList(){
       out+='<div class="loy-row" onclick="pilihSuggestion('+o.idx+')"'+selClass+'><div class="loy-thumb"></div><div class="loy-name">'+it.nama+'</div><div class="loy-price">RM'+Number(it.harga).toFixed(2)+'</div></div>';
     } else {
       let expanded=window._expandedGroups[g.parent];
-      let cheapest=Math.min.apply(null, g.items.map(function(o){return Number(o.it.harga);}));
       out+='<div class="loy-row" onclick="toggleGroup(\''+g.parent.replace(/'/g,"\\'")+'\')"><div class="loy-thumb"></div><div class="loy-name">'+g.parent+'<span class="loy-expand">'+(expanded?'▲':'▼')+'</span></div><div class="loy-price">'+g.items.length+' variants</div></div>';
       if(expanded){
         g.items.forEach(function(o){
@@ -973,124 +947,6 @@ function buildPNGWithData(data){
     }, 'image/png');
   };
   img.src = data.src;
-}
-// ===== SCAN - cari item dengan scan barcode =====
-let _scanStream=null, _scanRaf=null;
-
-
-async 
-
-let _html5Qr=null, _scanning=false;
-function openScan(){
-  let m=document.getElementById('scanModal');
-  m.classList.add('show');
-  document.getElementById('scanStatus').innerText='Hala kamera kat barcode...';
-  let inp=document.getElementById('scanManual'); if(inp) inp.value='';
-  startScan();
-}
-async function closeScan(){
-  let m=document.getElementById('scanModal');
-  m.classList.remove('show');
-  if(_html5Qr && _scanning){
-    try{ await _html5Qr.stop(); }catch(e){}
-    try{ _html5Qr.clear(); }catch(e){}
-    _scanning=false;
-  }
-  let r=document.getElementById('scanReader'); if(r) r.innerHTML='';
-}
-async function startScan(){
-  if(typeof Html5Qrcode==='undefined'){
-    document.getElementById('scanStatus').innerText='Library scan belum load. Check internet, lepas tu try balik. Taip SKU kat bawah pun boleh.';
-    return;
-  }
-  // Kena buka via https (GitHub Pages), bukan file:// - kalau file:// kamera kena block
-  if(window.location.protocol==='file:'){
-    document.getElementById('scanStatus').innerText='Buka link ni kat Safari (https) dulu, jangan buka file dari Files — Safari block kamera kalau file://';
-    return;
-  }
-  try{
-    if(!_html5Qr) _html5Qr=new Html5Qrcode("scanReader");
-    if(_scanning) return;
-    _scanning=true;
-    document.getElementById('scanStatus').innerText='Minta izin kamera... tekan Allow';
-    let formats=[Html5QrcodeSupportedFormats.EAN_13, Html5QrcodeSupportedFormats.EAN_8, Html5QrcodeSupportedFormats.CODE_128, Html5QrcodeSupportedFormats.UPC_A, Html5QrcodeSupportedFormats.UPC_E];
-    await _html5Qr.start({facingMode:"environment"}, {fps:10, qrbox:{width:260, height:140}, formatsToSupport:formats}, function(decodedText){ onScanFound(decodedText); }, function(){});
-    document.getElementById('scanStatus').innerText='Hala kamera kat barcode...';
-  }catch(e){
-    _scanning=false;
-    document.getElementById('scanStatus').innerText='Kamera tak boleh buka: '+(e && e.message ? e.message : e)+' — tekan Allow kat Safari, atau taip SKU kat bawah.';
-  }
-}
-
-function openNativeCam(){
-  let inp=document.getElementById('nativeCamInput');
-  if(inp) inp.click();
-}
-async function onNativePhoto(e){
-  let file=e.target.files && e.target.files[0];
-  if(!file) return;
-  document.getElementById('scanStatus').innerText='Baca gambar barcode...';
-  try{
-    if(typeof Html5Qrcode==='undefined'){ alert('Library scan belum load. Check internet.'); return; }
-    let tmp=new Html5Qrcode("scanReader");
-    let res=await tmp.scanFile(file, true);
-    let txt=typeof res==='string'?res:(res && res.decodedText?res.decodedText:'');
-    if(txt){ onScanFound(txt); }
-    else { document.getElementById('scanStatus').innerText='Tak jumpa barcode dalam gambar tu. Cuba dekat sikit, terang sikit.'; }
-    try{ tmp.clear(); }catch(_){}
-  }catch(err){
-    document.getElementById('scanStatus').innerText='Tak dapat baca gambar tu. Cuba lagi dekat / terang. Atau taip SKU kat bawah.';
-  }
-  e.target.value='';
-}
-function checkUrlSku(){
-  try{
-    let p=new URLSearchParams(window.location.search);
-    let sku=p.get('sku')||p.get('barcode')||p.get('scan');
-    if(!sku) return;
-    let clean=String(sku).replace(/[^0-9]/g,'');
-    let target='';
-    if(clean.length===13 && clean.startsWith('02')) target=clean.slice(2,7);
-    else target=clean.slice(-5);
-    let idx=presets.findIndex(function(x){return x.sku===target;});
-    if(idx>=0){
-      setTimeout(function(){ pilihSuggestion(idx); }, 300);
-    }
-  }catch(e){}
-}
-function onScanFound(code){
-  document.getElementById('scanStatus').innerText='Jumpa: '+code;
-  let foundIdx=-1;
-  let clean=String(code).replace(/[^0-9]/g,'');
-  // Barcode prepack kita: 02 + PLU(5) + berat/harga(5) + checkdigit -> PLU kat posisi 2-6
-  if(clean.length===13 && clean.startsWith('02')){
-    let plu=clean.slice(2,7);
-    foundIdx=presets.findIndex(function(p){return p.sku===plu;});
-    if(foundIdx>=0){
-      closeScan();
-      pilihSuggestion(foundIdx);
-      return;
-    }
-  }
-  // Cuba match terus dengan SKU (last 5 digit)
-  let last5=clean.slice(-5);
-  foundIdx=presets.findIndex(function(p){return p.sku===last5;});
-  if(foundIdx>=0){
-    closeScan();
-    pilihSuggestion(foundIdx);
-    return;
-  }
-  // Cuba match dengan nama / SKU dalam search
-  document.getElementById('scanStatus').innerText='Barcode '+code+' tak jumpa dalam list. Taip SKU manual.';
-}
-function scanManualGo(){
-  let v=(document.getElementById('scanManual').value||'').trim();
-  if(!v){ alert('Taip SKU dulu'); return; }
-  let sku=String(v).replace(/[^0-9]/g,'').padStart(5,'0').slice(-5);
-  let idx=presets.findIndex(function(p){return p.sku===sku;});
-  if(idx<0){ alert('SKU '+sku+' tak jumpa'); return; }
-  closeScan();
-  pilihSuggestion(idx);
 }
 
 refreshAll();
