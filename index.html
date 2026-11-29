@@ -132,6 +132,11 @@ hr{border:none;border-top:1px dashed #ccc;margin:15px 0}
 .mode-row{display:flex;gap:8px;margin-top:5px}
 .mode-row button{flex:1;padding:12px;font-size:14px;margin:0}
 .mode-row button.active{outline:3px solid #000}
+
+/* SOROK TAMBAH BARANG DULU - boleh buka balik nanti */
+#sec3{display:none !important}
+button[onclick="lompat('sec3')"]{display:none !important}
+
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
@@ -183,11 +188,6 @@ hr{border:none;border-top:1px dashed #ccc;margin:15px 0}
 <label>Exp Date (Optional) - Contoh: 9 mac 2028</label>
 <input id="exp" placeholder="Kosongkan kalau tak perlu">
 <button onclick="buat()">BUAT BARCODE</button>
-<button class="green" onclick="window.print()">PRINT SEMUA LABEL 1.59 x 0.79</button>
-<button style="background:#6a1b9a" onclick="saveLastPDF()">📄 SAVE PDF KE FILES - Label Terakhir</button>
-<button style="background:#333" onclick="saveLastPNG()">📸 SAVE PNG - Label Terakhir</button>
-<div class="hint">Susun simple kemas: Nama 1 baris penuh atas, bawah dia Berat kiri Harga kanan, bawah sekali barcode penuh. Setiap kali BUAT BARCODE, label baru tambah kat bawah, yang lama tak hilang. Untuk 4Barcode: SAVE PDF KE FILES &gt; Save kat Downloads &gt; Buka 4Barcode &gt; PDF Print &gt; Pilih file.</div>
-<div class="hint">Label yang dah buat akan keluar kat bawah ni, satu-satu tambah. Yang lama tak hilang.</div>
 </div>
 
 <div class="label-wrap" style="display:none">
