@@ -22,7 +22,7 @@
 </style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Barcode Barang - Loyverse 40x20</title>
+<title>Barcode Barang - Loyverse 1.59 x 0.79</title>
 <style>
 body{font-family:Arial,sans-serif;padding:15px;background:#f5f5f5;max-width:480px;margin:auto}
 h2{text-align:center;margin:5px 0}
@@ -84,9 +84,9 @@ hr{border:none;border-top:1px dashed #ccc;margin:15px 0}
 .nav-lompat button:nth-child(3){background:#ff9800}
 .nav-lompat button:nth-child(4){background:#6a1b9a}
 .jump-btn{margin-top:10px}
-/* LABEL 40x20 STYLE MACAM 4BARCODE TAPI EAN13 */
-.label-40x20{
-  width:40mm;height:20mm;
+/* LABEL 1.59 x 0.79 STYLE MACAM 4BARCODE TAPI EAN13 */
+.label-1.59 x 0.79{
+  width:1.59in;height:0.79in;
   display:none;
   flex-direction:row;
   align-items:center;
@@ -112,15 +112,15 @@ hr{border:none;border-top:1px dashed #ccc;margin:15px 0}
 .label-right .harga{font-size:14px;font-weight:900;line-height:1;margin-top:0.8mm}
 .label-right .exp{font-size:6.5px;margin-top:0.5mm}
 @media screen{
-  .label-40x20{zoom:1}
+  .label-1.59 x 0.79{zoom:1}
   .label-wrap{overflow-x:auto;padding:10px 0;transform:scale(2);transform-origin:top left;height:44mm}
 }
 @media print{
-  @page{size:40mm 20mm;margin:0}
+  @page{size:1.59in 0.79in;margin:0}
   body{background:white;padding:0;margin:0;max-width:none}
   .box,button,.no-print,h2,p,.label-hint{display:none !important}
   .result{display:flex !important}
-  .label-40x20{display:flex !important;zoom:1 !important;border:none !important;margin:0 !important}
+  .label-1.59 x 0.79{display:flex !important;zoom:1 !important;border:none !important;margin:0 !important}
   .label-wrap{padding:0 !important}
 }
 .mode-row{display:flex;gap:8px;margin-top:5px}
@@ -137,7 +137,7 @@ hr{border:none;border-top:1px dashed #ccc;margin:15px 0}
 <button onclick="lompat('sec4')">4️⃣ Import</button>
 </div>
 <h2>🏷️ Barcode Prepack Barang</h2>
-<p>Label 40mm x 20mm • EAN13 • Style 4Barcode</p>
+<p>Label 1.59in x 0.79in • EAN13 • Style 4Barcode</p>
 <div class="box" id="sec1">
 <h3 style="margin:0"><span class="section-num">1</span> Pilih Barang</h3>
 <label>📂 Category</label>
@@ -177,16 +177,15 @@ hr{border:none;border-top:1px dashed #ccc;margin:15px 0}
 <label>Exp Date (Optional) - Contoh: 9 mac 2028</label>
 <input id="exp" placeholder="Kosongkan kalau tak perlu">
 <button onclick="buat()">BUAT BARCODE</button>
-<button class="green" onclick="window.print()">PRINT LABEL 40 x 20</button>
-<button style="background:#111" onclick="saveLabelPNG()">📸 SAVE PNG - Buka kat 4Barcode / XPrinter (XP-365B)</button>
-<button style="background:#6a1b9a" onclick="saveLabelPDF()">📄 SAVE PDF 40x20 - Untuk 4Barcode PDF Print (XP-365B)</button>
-<div class="hint">⚠️ JANGAN guna Safari Share &gt; Print &gt; Save PDF, sebab Safari akan buat PDF saiz A4, tu yang jadi kecik sangat dalam 4Barcode macam screenshot kau tu. Guna button SAVE PDF kat atas ni, dia buat PDF ngam-ngam 40x20, barcode penuh label.</div>
-<div class="hint">Untuk XP-365B Bluetooth: Tekan SAVE PNG &gt; Share &gt; Buka dalam 4Barcode atau app XPrinter &gt; Print. Safari tak boleh print Bluetooth direct.</div>
-<div class="hint">Preview bawah ni dah ikut saiz sebenar 40mm x 20mm, tapi dizoom 2x supaya senang tengok kat phone. Bila print, dia keluar ngam-ngam 40x20.</div>
+<button class="green" onclick="window.print()">PRINT LABEL 1.59 x 0.79</button>
+<button style="background:#111" onclick="saveLabelPNG()">📸 SAVE PNG - 1.59 x 0.79</button>
+<button style="background:#6a1b9a" onclick="saveLabelPDF()">📄 SAVE PDF 1.59 x 0.79 - Untuk 4Barcode PDF Print (XP-365B)</button>
+<div class="hint">⚠️ Paper size dah set 1.59 x 0.79 inch, BUKAN A4. JANGAN guna Safari Share &gt; Print &gt; Save PDF, sebab Safari akan buat PDF A4, tu yang jadi kecik. Guna SAVE PDF kat atas ni.</div>
+<div class="hint">Preview bawah ni dah ikut saiz sebenar 1.59in x 0.79in, tapi dizoom 2x supaya senang tengok kat phone. Paper size dah set 1.59 x 0.79, BUKAN A4.</div>
 </div>
 
 <div class="label-wrap">
-<div class="result label-40x20" id="result">
+<div class="result label-1.59 x 0.79" id="result">
   <div class="label-left">
     <img id="barcodeImg" src="">
     <div class="barcode-num" id="numOut"></div>
@@ -871,7 +870,6 @@ function buat(){
   res.scrollIntoView({behavior:'smooth', block:'center'});
 }
 
-
 function saveLabelPDF(){
   let res = document.getElementById('result');
   if(!res || res.style.display==='none' || res.style.display===''){
@@ -881,13 +879,17 @@ function saveLabelPDF(){
   let nama = document.getElementById('namaOut').innerText;
   let sub = document.getElementById('beratOut').innerText;
   let harga = document.getElementById('hargaOut').innerText;
-  let exp = document.getElementById('expOut').innerText;
+  let exp = document.getElementById('expOut') ? document.getElementById('expOut').innerText : '';
+  // kalau expOut takde (versi lama), cuba dari input exp
+  if(!exp){
+    let expInput = document.getElementById('exp');
+    if(expInput && expInput.value) exp = 'exp: ' + expInput.value;
+  }
   let num = document.getElementById('numOut').innerText;
   let barcodeSrc = document.getElementById('barcodeImg').src;
   let img = new Image();
   img.crossOrigin = 'anonymous';
   img.onload = function(){
-    // Convert barcode ke dataURL supaya jsPDF boleh masuk
     let c = document.createElement('canvas');
     c.width = img.naturalWidth || 600;
     c.height = img.naturalHeight || 200;
@@ -896,41 +898,38 @@ function saveLabelPDF(){
     cctx.fillRect(0,0,c.width,c.height);
     cctx.drawImage(img,0,0,c.width,c.height);
     let barcodeData = c.toDataURL('image/png');
-
     let { jsPDF } = window.jspdf;
-    // PDF page NGAM 40mm x 20mm, takde margin
-    let doc = new jsPDF({orientation:'landscape', unit:'mm', format:[40,20]});
+    // PAPER SIZE 1.59 x 0.79 INCH - BUKAN A4
+    let doc = new jsPDF({orientation:'landscape', unit:'in', format:[1.59, 0.79]});
     doc.setFillColor(255,255,255);
-    doc.rect(0,0,40,20,'F');
-    // Barcode kiri - BESAR, penuh kiri label: x 1mm, y 2mm, lebar 18mm, tinggi 12mm
-    doc.addImage(barcodeData, 'PNG', 1, 2, 18, 12);
+    doc.rect(0,0,1.59,0.79,'F');
+    // Barcode kiri BESAR penuh label
+    doc.addImage(barcodeData, 'PNG', 0.04, 0.08, 0.70, 0.48);
     doc.setTextColor(0,0,0);
     doc.setFont('helvetica','normal');
     doc.setFontSize(6);
-    doc.text(num, 10, 16.8, {align:'center'});
+    doc.text(num, 0.39, 0.66, {align:'center'});
     // Text kanan
     let namaShort = nama.length > 18 ? nama.slice(0,18) : nama;
     doc.setFont('helvetica','bold');
     doc.setFontSize(8);
-    doc.text(namaShort, 20.5, 4.5);
+    doc.text(namaShort, 0.80, 0.18);
     doc.setFont('helvetica','normal');
     doc.setFontSize(6);
-    doc.text(sub, 20.5, 8);
+    doc.text(sub, 0.80, 0.32);
     doc.setFont('helvetica','bold');
     doc.setFontSize(13);
-    doc.text(harga, 20.5, 13.5);
+    doc.text(harga, 0.80, 0.54);
     if(exp){
       doc.setFont('helvetica','normal');
       doc.setFontSize(6);
-      doc.text(exp, 20.5, 17);
+      doc.text(exp, 0.80, 0.67);
     }
-    let fileName = 'label-40x20-' + num + '.pdf';
+    let fileName = 'label-1.59x0.79-' + num + '.pdf';
     let blob = doc.output('blob');
     let file = new File([blob], fileName, {type:'application/pdf'});
     if(navigator.canShare && navigator.canShare({files:[file]})){
-      navigator.share({files:[file], title:'Label 40x20'}).catch(function(){
-        doc.save(fileName);
-      });
+      navigator.share({files:[file], title:'Label 1.59x0.79'}).catch(function(){ doc.save(fileName); });
     } else {
       doc.save(fileName);
     }
@@ -940,18 +939,18 @@ function saveLabelPDF(){
 }
 function saveLabelPNG(){
   let res = document.getElementById('result');
-  if(res.style.display==='none' || res.style.display===''){
+  if(!res || res.style.display==='none' || res.style.display===''){
     alert('Tekan BUAT BARCODE dulu baru Save PNG!');
     return;
   }
   let nama = document.getElementById('namaOut').innerText;
   let sub = document.getElementById('beratOut').innerText;
   let harga = document.getElementById('hargaOut').innerText;
-  let exp = document.getElementById('expOut').innerText;
+  let exp = document.getElementById('expOut') ? document.getElementById('expOut').innerText : '';
   let num = document.getElementById('numOut').innerText;
   let barcodeSrc = document.getElementById('barcodeImg').src;
-  // 40mm x 20mm pada 203dpi XP-365B = 319 x 157, kita buat 2x = 638 x 314 supaya sharp tapi takde white space lebih
-  let W = 638, H = 314;
+  // 1.59in x 0.79in pada 203dpi XP-365B = 323 x 160, buat 2x = 646 x 320
+  let W = 646, H = 320;
   let canvas = document.createElement('canvas');
   canvas.width = W; canvas.height = H;
   let ctx = canvas.getContext('2d');
@@ -962,8 +961,7 @@ function saveLabelPNG(){
   let img = new Image();
   img.crossOrigin = 'anonymous';
   img.onload = function(){
-    // Barcode kiri BESAR: hampir penuh tinggi label
-    ctx.drawImage(img, 10, 30, 290, 200);
+    ctx.drawImage(img, 12, 30, 285, 195);
     ctx.font = 'bold 28px monospace';
     ctx.textAlign = 'center';
     ctx.fillText(num, 155, 265);
@@ -980,11 +978,11 @@ function saveLabelPNG(){
       ctx.fillText(exp, 320, 230);
     }
     canvas.toBlob(async function(blob){
-      let fileName = 'label-' + (nama.replace(/[^a-z0-9]/gi,'_')) + '-' + num + '.png';
+      let fileName = 'label-1.59x0.79-' + num + '.png';
       if(navigator.canShare && navigator.canShare({files:[new File([blob], fileName, {type:'image/png'})]})){
         try{
           let file = new File([blob], fileName, {type:'image/png'});
-          await navigator.share({files:[file], title:'Label 40x20'});
+          await navigator.share({files:[file], title:'Label 1.59x0.79'});
           return;
         }catch(e){}
       }
@@ -992,12 +990,9 @@ function saveLabelPNG(){
       a.href = URL.createObjectURL(blob);
       a.download = fileName;
       a.click();
-      alert('Dah save PNG!\n\nLepas ni: Buka Photos > Share gambar tu > Buka dalam 4Barcode / XPrinter > Print.\n\nPastikan kat app tu Paper = 40 x 20mm, Gap 2mm.');
     }, 'image/png');
   };
-  img.onerror = function(){
-    alert('Barcode belum load habis. Tunggu 1 saat lepas BUAT BARCODE, tekan SAVE PNG balik.');
-  };
+  img.onerror = function(){ alert('Barcode belum load habis. Tunggu 1 saat, tekan SAVE PNG balik.'); };
   img.src = barcodeSrc;
 }
 refreshAll();
