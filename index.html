@@ -127,7 +127,7 @@ hr{border:none;border-top:1px dashed #ccc;margin:15px 0}
 .mode-row button{flex:1;padding:12px;font-size:14px;margin:0}
 .mode-row button.active{outline:3px solid #000}
 
-/* ===== CLEAN + LOYVERSE LIST (TANPA SCAN) ===== */
+/* ===== CLEAN + LOYVERSE LIST - SEMUA FONT SAMA 14px ===== */
 .nav-lompat{display:none !important}
 #sec2{display:none !important}
 #sec3{display:none !important}
@@ -152,21 +152,21 @@ hr{border:none;border-top:1px dashed #ccc;margin:15px 0}
 .history-actions button{width:auto;padding:6px 10px;font-size:12px;margin:0}
 #printA4{display:none}
 .loyverse-bar{display:flex;align-items:center;gap:8px;border-bottom:1px solid #e5e5e5;padding:10px 2px;background:white;position:sticky;top:0;z-index:5}
-.loyverse-all{flex:1;border:none !important;background:transparent !important;font-size:19px !important;font-weight:500 !important;padding:0 !important;margin:0 !important;box-shadow:none !important;appearance:none;-webkit-appearance:none;cursor:pointer}
+.loyverse-all{flex:1;border:none !important;background:transparent !important;font-size:14px !important;font-weight:400 !important;padding:0 !important;margin:0 !important;box-shadow:none !important;appearance:none;-webkit-appearance:none;cursor:pointer}
 .loyverse-all:focus{outline:none}
-.loyverse-bar .loy-drop{font-size:12px;color:#888;margin-left:-18px;pointer-events:none}
-.loy-icon{width:44px;height:44px;min-width:44px;border:none !important;background:transparent !important;color:#222 !important;font-size:26px !important;padding:0 !important;margin:0 !important;display:flex;align-items:center;justify-content:center;box-shadow:none !important}
+.loyverse-bar .loy-drop{font-size:14px;color:#888;margin-left:-18px;pointer-events:none}
+.loy-icon{width:36px;height:36px;min-width:36px;border:none !important;background:transparent !important;color:#222 !important;font-size:20px !important;padding:0 !important;margin:0 !important;display:flex;align-items:center;justify-content:center;box-shadow:none !important}
 .loy-icon:active{background:#f0f0f0 !important}
 .pilih-list{border:none !important;padding:0 !important;max-height:420px}
-.loy-row{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid #eee;cursor:pointer;background:white}
+.loy-row{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid #eee;cursor:pointer;background:white}
 .loy-row:active{background:#f5f5f5}
-.loy-thumb{width:52px;height:52px;min-width:52px;background:#e8e8e8;border-radius:2px}
-.loy-name{flex:1;font-size:18px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400}
-.loy-price{font-size:17px;white-space:nowrap;flex-shrink:0}
+.loy-thumb{width:40px;height:40px;min-width:40px;background:#e8e8e8;border-radius:2px}
+.loy-name{flex:1;font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400}
+.loy-price{font-size:14px;white-space:nowrap;flex-shrink:0}
 .loy-variant-row{background:#fafafa}
-.loy-variant-row .loy-thumb{width:36px;height:36px;min-width:36px;margin-left:52px}
-.loy-variant-row .loy-name{font-size:16px}
-.loy-expand{font-size:12px;color:#888;margin-left:6px}
+.loy-variant-row .loy-thumb{width:32px;height:32px;min-width:32px;margin-left:40px}
+.loy-variant-row .loy-name{font-size:14px}
+.loy-expand{font-size:14px;color:#888;margin-left:6px}
 .loy-search-wrap{display:none;margin-top:8px}
 .loy-search-wrap.show{display:block}
 #secSettings h3 button{font-size:12px}
@@ -436,7 +436,7 @@ function renderPilihList(){
         g.items.forEach(function(o){
           let sp=splitParentVariant(o.it.nama);
           let vname=sp.variant||o.it.nama;
-          out+='<div class="loy-row loy-variant-row" onclick="pilihSuggestion('+o.idx+')"><div class="loy-thumb"></div><div class="loy-name">'+vname+' <span style="color:#888;font-size:13px">• SKU '+o.it.sku+'</span></div><div class="loy-price">RM'+Number(o.it.harga).toFixed(2)+'</div></div>';
+          out+='<div class="loy-row loy-variant-row" onclick="pilihSuggestion('+o.idx+')"><div class="loy-thumb"></div><div class="loy-name">'+vname+' <span style="color:#888;font-size:14px">• SKU '+o.it.sku+'</span></div><div class="loy-price">RM'+Number(o.it.harga).toFixed(2)+'</div></div>';
         });
       }
     }
