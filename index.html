@@ -242,6 +242,7 @@ hr{border:none;border-top:1px dashed #ccc;margin:15px 0}
     <div style="border-top:1px dashed #ccc;padding-top:12px"><div>
 <div style="font-weight:bold;margin-bottom:6px">📤 Import dari Loyverse (CSV)</div>
 <label class="check-row"><input type="checkbox" id="onlyWeight" checked=""> Ambik yang Sold by weight = Y je</label>
+<label class="check-row"><input type="checkbox" id="onlyAvailable" checked=""> ✅ Masuk yang Available for sale = Yes je — Not available jangan masuk</label>
 <input type="file" id="csvFile" accept=".csv,text/csv" onchange="uploadCSV(event)" style="border:none;padding:5px">
 <div style="display:flex;gap:8px;margin-top:10px">
 
@@ -651,10 +652,18 @@ function getVariantName(variantCols, parentCols, header, idxSku, idxHarga, idxHa
   });
   return parts.join(' / ');
 }
+function isAvailableValue(v){
+  let s=String(v==null?'':v).trim().toUpperCase();
+  if(s==='') return null;
+  if(['YES','Y','TRUE','1','AVAILABLE','FOR SALE'].includes(s)) return true;
+  if(['NO','N','FALSE','0','NOT AVAILABLE','UNAVAILABLE','NOT FOR SALE','NOT AVAILABLE FOR SALE'].includes(s)) return false;
+  return null;
+}
 function uploadCSV(e){
   let file=e.target.files[0];
   if(!file) return;
   let onlyWeight=document.getElementById('onlyWeight').checked;
+  let onlyAvailable=document.getElementById('onlyAvailable') ? document.getElementById('onlyAvailable').checked : true;
   let reader=new FileReader();
   reader.onload=function(){
     let text=reader.result.replace(/^\uFEFF/,'');
@@ -669,6 +678,7 @@ function uploadCSV(e){
     let idxKategori = header.findIndex(h=>h==='category');
     let idxWeigh = header.findIndex(h=>h==='sold by weight');
     if(idxWeigh<0) idxWeigh = header.findIndex(h=>h.includes('sold by weight') || h.includes('weigh'));
+    let idxAvail = header.findIndex(h=>h.includes('available for sale') || h==='available' || h.includes('available'));
     let idxHarga = header.findIndex(h=>h==='price' || h.startsWith('price'));
     if(idxHarga<0) idxHarga = header.findIndex(h=>h.includes('price'));
     if(idxNama<0){ alert('Tak jumpa Name. Header: '+lines[0]); return; }
@@ -680,26 +690,31 @@ function uploadCSV(e){
       let handleRaw=(idxHandle>=0 ? (cols[idxHandle]||'').trim() : '');
       let skuRaw=(idxSku>=0 ? (cols[idxSku]||'').trim() : '');
       let weighRaw=(idxWeigh>=0 ? (cols[idxWeigh]||'').trim().toUpperCase() : '');
+      let availRaw=(idxAvail>=0 ? (cols[idxAvail]||'').trim() : '');
       let hargaRaw=(idxHarga>=0 ? (cols[idxHarga]||'').trim() : '');
       let kategoriRaw=(idxKategori>=0 ? (cols[idxKategori]||'').trim() : '');
       if(namaRaw!==''){
         let parentVariantRaw=getVariantNameExplicit(cols, header);
-        lastGroup={ parentNama:namaRaw, parentWeigh:weighRaw, parentHandle:handleRaw, parentCols:cols, parentKategori:kategoriRaw, rows:[] };
+        lastGroup={ parentNama:namaRaw, parentWeigh:weighRaw, parentAvail:availRaw, parentHandle:handleRaw, parentCols:cols, parentKategori:kategoriRaw, rows:[] };
         groups.push(lastGroup);
-        lastGroup.rows.push({ skuRaw:skuRaw, handleRaw:handleRaw, hargaRaw:hargaRaw, cols:cols, isParent:true, weighRaw:weighRaw, variantRaw:parentVariantRaw, kategoriRaw:kategoriRaw });
+        lastGroup.rows.push({ skuRaw:skuRaw, handleRaw:handleRaw, hargaRaw:hargaRaw, cols:cols, isParent:true, weighRaw:weighRaw, availRaw:availRaw, variantRaw:parentVariantRaw, kategoriRaw:kategoriRaw });
       } else {
         if(!lastGroup){ continue; }
         let variantRaw=getVariantName(cols, lastGroup.parentCols, header, idxSku, idxHarga, idxHandle, idxWeigh, idxNama);
         let kat = kategoriRaw || lastGroup.parentKategori || '';
-        lastGroup.rows.push({ skuRaw:skuRaw, handleRaw:handleRaw, hargaRaw:hargaRaw, cols:cols, isParent:false, weighRaw:weighRaw, variantRaw:variantRaw, kategoriRaw:kat });
+        lastGroup.rows.push({ skuRaw:skuRaw, handleRaw:handleRaw, hargaRaw:hargaRaw, cols:cols, isParent:false, weighRaw:weighRaw, availRaw:availRaw, variantRaw:variantRaw, kategoriRaw:kat });
       }
     }
-    let tambah=0, update=0, skipGroupN=0, skipGroupBlank=0, variantMasuk=0, variantTanpaNama=0, contohSkip='', contohVariant='', contohTanpaNama='';
+    let tambah=0, update=0, skipGroupN=0, skipGroupBlank=0, skipAvailGroup=0, skipAvailVariant=0, variantMasuk=0, variantTanpaNama=0, contohSkip='', contohVariant='', contohTanpaNama='', contohSkipAvail='';
     let debugParent={};
+    let debugAvail={};
     groups.forEach(g=>{
       let pw=g.parentWeigh;
       let key = pw==='' ? '(BLANK)' : pw;
       debugParent[key]=(debugParent[key]||0)+1;
+      let pa=g.parentAvail;
+      let paKey = pa==='' ? '(BLANK)' : pa;
+      debugAvail[paKey]=(debugAvail[paKey]||0)+1;
       if(onlyWeight){
         if(pw!=='Y'){
           if(pw==='') skipGroupBlank++;
@@ -708,7 +723,23 @@ function uploadCSV(e){
           return;
         }
       }
+      if(onlyAvailable && idxAvail>=0){
+        let parentAvail=isAvailableValue(g.parentAvail);
+        if(parentAvail===false){
+          skipAvailGroup++;
+          if(!contohSkipAvail) contohSkipAvail=g.parentNama+' (Available='+g.parentAvail+')';
+          return;
+        }
+      }
       g.rows.forEach(row=>{
+        if(onlyAvailable && idxAvail>=0){
+          let rowAvail=isAvailableValue(row.availRaw);
+          if(rowAvail===false){
+            skipAvailVariant++;
+            if(!contohSkipAvail) contohSkipAvail=g.parentNama+' - '+(row.variantRaw||row.skuRaw)+' (Available='+row.availRaw+')';
+            return;
+          }
+        }
         let kodRaw = row.skuRaw || row.handleRaw || g.parentHandle;
         let skuDigits=kodRaw.replace(/\D/g,'');
         if(!skuDigits) return;
@@ -744,13 +775,22 @@ function uploadCSV(e){
     if(contohVariant) msg+='\nContoh variant ADA nama: '+contohVariant;
     if(variantTanpaNama>0) msg+='\n⚠️ Variant TAK jumpa nama: '+variantTanpaNama+'\nContoh: '+contohTanpaNama;
     if(onlyWeight){
-      msg+='\nSkip parent N: '+skipGroupN+' group';
-      msg+='\nSkip parent Blank: '+skipGroupBlank+' group';
+      msg+='\nSkip parent Sold by weight N: '+skipGroupN+' group';
+      msg+='\nSkip parent Sold by weight Blank: '+skipGroupBlank+' group';
     }
-    if(contohSkip) msg+='\nContoh skip: '+contohSkip;
+    if(onlyAvailable){
+      if(idxAvail<0) msg+='\n⚠️ Column "Available for sale" tak jumpa dalam CSV — tapis Available tak jalan, semua masuk';
+      else {
+        msg+='\nSkip group Not Available: '+skipAvailGroup+' group';
+        msg+='\nSkip variant Not Available: '+skipAvailVariant+' row';
+      }
+    }
+    if(contohSkip) msg+='\nContoh skip Sold by weight: '+contohSkip;
+    if(contohSkipAvail) msg+='\nContoh skip Not Available: '+contohSkipAvail;
     msg+='\nTotal sekarang: '+presets.length+' barang';
     msg+='\nCategory yang ada: '+getAllKategori().join(', ');
     msg+='\n\nParent Sold by weight: '+JSON.stringify(debugParent);
+    if(idxAvail>=0) msg+='\nParent Available for sale: '+JSON.stringify(debugAvail);
     alert(msg);
   };
   reader.readAsText(file);
