@@ -84,7 +84,7 @@ hr{border:none;border-top:1px dashed #ccc;margin:15px 0}
 .nav-lompat button:nth-child(3){background:#ff9800}
 .nav-lompat button:nth-child(4){background:#6a1b9a}
 .jump-btn{margin-top:10px}
-/* LABEL 1.59 x 0.79 - SIMPLE KEMAS */
+/* LABEL 1.59 x 0.79 - SIMPLE KEMAS + HISTORY */
 .label-new{
   width:1.59in;height:0.79in;
   display:none;
@@ -97,17 +97,21 @@ hr{border:none;border-top:1px dashed #ccc;margin:15px 0}
   gap:0;
   overflow:hidden;
 }
-/* Baris 1: Nama sahaja, penuh lebar - tak bertindih dengan harga dah */
 .label-nama{font-size:9px;font-weight:900;text-transform:uppercase;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;flex-shrink:0}
-/* Baris 2: Berat kiri, Harga kanan - sebaris tapi tak overlap sebab nama dah asing */
 .label-mid{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:0.6mm;flex-shrink:0;gap:2mm}
 .label-mid .sub{font-size:6.5px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 .label-mid .harga{font-size:11px;font-weight:900;line-height:1;white-space:nowrap;flex-shrink:0}
 .label-mid .exp{font-size:6px;line-height:1;white-space:nowrap;flex-shrink:0}
-/* Baris 3: Barcode penuh lebar */
 .label-bottom{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;flex:1;margin-top:0.6mm;min-height:0}
 .label-bottom img{width:100%;height:8.5mm;object-fit:fill;display:block}
 .label-bottom .barcode-num{font-size:6.5px;letter-spacing:0.5px;line-height:1;margin-top:0.4mm;text-align:center;flex-shrink:0}
+.history-wrap{margin-top:15px}
+.history-title{font-weight:bold;font-size:14px;margin:10px 0 5px 0}
+.history-item{margin-bottom:12px;background:white;padding:8px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+.history-item .label-new{display:flex !important}
+.history-actions{display:flex;gap:6px;margin-top:6px}
+.history-actions button{width:auto;padding:6px 10px;font-size:12px;margin:0}
+.history-count{font-size:12px;color:#666;margin-top:5px}
 @media screen{
   .label-new{zoom:1}
   .label-wrap{overflow-x:auto;padding:10px 0;display:flex;justify-content:center}
@@ -115,9 +119,12 @@ hr{border:none;border-top:1px dashed #ccc;margin:15px 0}
 @media print{
   @page{size:1.59in 0.79in;margin:0}
   body{background:white;padding:0;margin:0;max-width:none}
-  .box,button,.no-print,h2,p,.label-hint{display:none !important}
-  .result{display:flex !important}
-  .label-new{display:flex !important;zoom:1 !important;border:none !important;margin:0 !important}
+  .box,button,.no-print,h2,p,.label-hint,.history-title,.history-actions,.history-count{display:none !important}
+  .result{display:none !important}
+  #history{display:block !important}
+  .history-wrap{margin:0 !important;padding:0 !important}
+  .history-item{margin:0 !important;padding:0 !important;box-shadow:none !important;border-radius:0 !important;page-break-after:always}
+  .history-item .label-new{display:flex !important;zoom:1 !important;border:none !important;margin:0 !important}
   .label-wrap{padding:0 !important;display:block}
 }
 .mode-row{display:flex;gap:8px;margin-top:5px}
@@ -174,10 +181,10 @@ hr{border:none;border-top:1px dashed #ccc;margin:15px 0}
 <label>Exp Date (Optional) - Contoh: 9 mac 2028</label>
 <input id="exp" placeholder="Kosongkan kalau tak perlu">
 <button onclick="buat()">BUAT BARCODE</button>
-<button class="green" onclick="window.print()">PRINT LABEL 1.59 x 0.79</button>
-<button style="background:#6a1b9a" onclick="saveLabelPDF()">📄 SAVE PDF KE FILES - Buka kat 4Barcode &gt; PDF Print</button>
-<button style="background:#333" onclick="saveLabelPNG()">📸 SAVE PNG 1.59 x 0.79</button>
-<div class="hint">Susun simple kemas: Nama 1 baris penuh atas, bawah dia Berat kiri Harga kanan, bawah sekali barcode penuh. Kalau nama panjang macam BISKUT TEDDY BEAR, dia tak bertindih dengan harga dah. Untuk 4Barcode: SAVE PDF KE FILES &gt; Save kat Downloads &gt; Buka 4Barcode &gt; PDF Print &gt; Pilih file.</div>
+<button class="green" onclick="window.print()">PRINT SEMUA LABEL 1.59 x 0.79</button>
+<button style="background:#6a1b9a" onclick="saveLastPDF()">📄 SAVE PDF KE FILES - Label Terakhir</button>
+<button style="background:#333" onclick="saveLastPNG()">📸 SAVE PNG - Label Terakhir</button>
+<div class="hint">Susun simple kemas: Nama 1 baris penuh atas, bawah dia Berat kiri Harga kanan, bawah sekali barcode penuh. Setiap kali BUAT BARCODE, label baru tambah kat bawah, yang lama tak hilang. Untuk 4Barcode: SAVE PDF KE FILES &gt; Save kat Downloads &gt; Buka 4Barcode &gt; PDF Print &gt; Pilih file.</div>
 <div class="hint">Preview bawah ni dah ikut saiz sebenar 40mm x 20mm, tapi dizoom 2x supaya senang tengok kat phone. Bila print, dia keluar ngam-ngam 40x20.</div>
 </div>
 
@@ -195,6 +202,11 @@ hr{border:none;border-top:1px dashed #ccc;margin:15px 0}
     <img id="barcodeImg" src="">
     <div class="barcode-num" id="numOut"></div>
   </div>
+</div>
+<div class="history-wrap no-print" id="historyWrap" style="display:none">
+  <div class="history-title">Label yang dah buat - <span id="historyCount">0</span> keping</div>
+  <div class="history-count">Yang lama tak hilang, yang baru tambah kat bawah. Refresh baru hilang semua.</div>
+  <div id="history"></div>
 </div>
   <div class="label-right">
     <div class="nama" id="namaOut"></div>
@@ -864,32 +876,66 @@ function buat(){
   }
   let c = checkDigit(base12);
   let full = base12 + c;
+  let hargaText = 'RM ' + total.toFixed(2);
+  let barcodeSrc = 'https://bwipjs-api.metafloor.com/?bcid=ean13&text=' + full + '&scale=3&height=12&includetext=false';
+  let expText = exp ? 'exp: ' + exp : '';
+  // Simpan data untuk PDF/PNG per label
+  if(!window._labelHistory) window._labelHistory = [];
+  let data = {nama:nama, sub:subText, harga:hargaText, exp:expText, num:full, src:barcodeSrc};
+  window._labelHistory.push(data);
+  // Update preview semasa (label terbaru)
   let res = document.getElementById('result');
   res.style.display='flex';
   document.getElementById('namaOut').innerText = nama;
-  // Auto kecikkan font kalau nama panjang - elak bertindih
   let namaEl = document.getElementById('namaOut');
   if(nama.length > 20) namaEl.style.fontSize = '7px';
   else if(nama.length > 16) namaEl.style.fontSize = '8px';
   else namaEl.style.fontSize = '9px';
   document.getElementById('beratOut').innerText = subText;
-  document.getElementById('hargaOut').innerText = 'RM ' + total.toFixed(2);
-  document.getElementById('expOut').innerText = exp ? 'exp: ' + exp : '';
+  document.getElementById('hargaOut').innerText = hargaText;
+  document.getElementById('expOut').innerText = expText;
   let expRowEl = document.getElementById('expRow');
   if(expRowEl) expRowEl.style.display = exp ? 'flex' : 'none';
-  
   document.getElementById('numOut').innerText = full;
-  document.getElementById('barcodeImg').src = 'https://bwipjs-api.metafloor.com/?bcid=ean13&text=' + full + '&scale=3&height=12&includetext=false';
-  res.scrollIntoView({behavior:'smooth', block:'center'});
+  document.getElementById('barcodeImg').src = barcodeSrc;
+  // Tambah kat history bawah - yang lama TAK hilang
+  addToHistory(data, window._labelHistory.length - 1);
+  // Scroll ke label baru tu
+  let hist = document.getElementById('history');
+  if(hist && hist.lastElementChild) hist.lastElementChild.scrollIntoView({behavior:'smooth', block:'center'});
+}
+function addToHistory(data, idx){
+  let wrap = document.getElementById('historyWrap');
+  if(wrap) wrap.style.display = 'block';
+  let hist = document.getElementById('history');
+  let countEl = document.getElementById('historyCount');
+  if(countEl) countEl.innerText = window._labelHistory.length;
+  let fsNama = data.nama.length > 20 ? '7px' : (data.nama.length > 16 ? '8px' : '9px');
+  let expHtml = data.exp ? '<div class="label-mid" style="margin-top:0.3mm"><div class="exp">'+data.exp+'</div></div>' : '';
+  let item = document.createElement('div');
+  item.className = 'history-item';
+  item.innerHTML = '<div class="label-new" style="display:flex">' +
+    '<div class="label-nama" style="font-size:'+fsNama+'">'+data.nama+'</div>' +
+    '<div class="label-mid"><div class="sub">'+data.sub+'</div><div class="harga">'+data.harga+'</div></div>' +
+    expHtml +
+    '<div class="label-bottom"><img src="'+data.src+'"><div class="barcode-num">'+data.num+'</div></div>' +
+    '</div>' +
+    '<div class="history-actions"><button style="background:#6a1b9a" onclick="saveHistoryPDF('+idx+')">📄 PDF label ni</button><button style="background:#333" onclick="saveHistoryPNG('+idx+')">📸 PNG label ni</button><button style="background:#dc3545" onclick="removeHistory(this)">❌ Buang</button></div>';
+  hist.appendChild(item);
+}
+function removeHistory(btn){
+  let item = btn.closest('.history-item');
+  if(item) item.remove();
+  let hist = document.getElementById('history');
+  let countEl = document.getElementById('historyCount');
+  if(countEl) countEl.innerText = hist.children.length;
+  if(hist.children.length===0){
+    let wrap = document.getElementById('historyWrap');
+    if(wrap) wrap.style.display='none';
+  }
 }
 
-function buildLabelPDF(callback){
-  let nama = document.getElementById('namaOut').innerText;
-  let sub = document.getElementById('beratOut').innerText;
-  let harga = document.getElementById('hargaOut').innerText;
-  let exp = document.getElementById('expOut') ? document.getElementById('expOut').innerText : '';
-  let num = document.getElementById('numOut').innerText;
-  let barcodeSrc = document.getElementById('barcodeImg').src;
+function buildPDFWithData(data, callback){
   let img = new Image();
   img.crossOrigin = 'anonymous';
   img.onload = function(){
@@ -906,57 +952,52 @@ function buildLabelPDF(callback){
     doc.setFillColor(255,255,255);
     doc.rect(0,0,1.59,0.79,'F');
     doc.setTextColor(0,0,0);
-    // SIMPLE KEMAS: Nama 1 baris penuh atas
-    let fsNama = nama.length > 20 ? 7 : (nama.length > 16 ? 8 : 9);
+    let fsNama = data.nama.length > 20 ? 7 : (data.nama.length > 16 ? 8 : 9);
     doc.setFont('helvetica','bold');
     doc.setFontSize(fsNama);
-    doc.text(nama, 0.05, 0.16);
-    // Baris 2: Berat kiri, Harga kanan
+    doc.text(data.nama, 0.05, 0.16);
     doc.setFont('helvetica','normal');
     doc.setFontSize(6);
-    doc.text(sub, 0.05, 0.30);
+    doc.text(data.sub, 0.05, 0.30);
     doc.setFont('helvetica','bold');
     doc.setFontSize(11);
-    doc.text(harga, 1.54, 0.30, {align:'right'});
-    // Exp kalau ada - letak kecik bawah harga, tak ganggu
+    doc.text(data.harga, 1.54, 0.30, {align:'right'});
     let yBar = 0.38;
-    if(exp){
+    if(data.exp){
       doc.setFont('helvetica','normal');
       doc.setFontSize(5.5);
-      doc.text(exp, 0.05, 0.38);
+      doc.text(data.exp, 0.05, 0.38);
       yBar = 0.42;
     }
-    // Barcode penuh lebar
     doc.addImage(barcodeData, 'PNG', 0.10, yBar, 1.39, 0.26);
     doc.setFontSize(6);
-    doc.text(num, 0.795, 0.74, {align:'center'});
-    callback(doc, num);
+    doc.text(data.num, 0.795, 0.74, {align:'center'});
+    callback(doc);
   };
   img.onerror = function(){ alert('Barcode belum load habis. Tunggu 1 saat, tekan balik.'); };
-  img.src = barcodeSrc;
+  img.src = data.src;
 }
-function saveLabelPDF(){
-  let res = document.getElementById('result');
-  if(!res || res.style.display==='none' || res.style.display===''){
-    alert('Tekan BUAT BARCODE dulu!');
-    return;
-  }
-  buildLabelPDF(function(doc, num){
-    doc.save('label-1.59x0.79-' + num + '.pdf');
-  });
+function saveHistoryPDF(idx){
+  let data = window._labelHistory[idx];
+  if(!data){ alert('Label ni dah takde'); return; }
+  buildPDFWithData(data, function(doc){ doc.save('label-1.59x0.79-' + data.num + '.pdf'); });
 }
-function saveLabelPNG(){
-  let res = document.getElementById('result');
-  if(!res || res.style.display==='none' || res.style.display===''){
-    alert('Tekan BUAT BARCODE dulu!');
-    return;
-  }
-  let nama = document.getElementById('namaOut').innerText;
-  let sub = document.getElementById('beratOut').innerText;
-  let harga = document.getElementById('hargaOut').innerText;
-  let exp = document.getElementById('expOut') ? document.getElementById('expOut').innerText : '';
-  let num = document.getElementById('numOut').innerText;
-  let barcodeSrc = document.getElementById('barcodeImg').src;
+function saveHistoryPNG(idx){
+  let data = window._labelHistory[idx];
+  if(!data){ alert('Label ni dah takde'); return; }
+  buildPNGWithData(data);
+}
+function saveLastPDF(){
+  if(!window._labelHistory || window._labelHistory.length===0){ alert('Buat barcode dulu!'); return; }
+  let data = window._labelHistory[window._labelHistory.length-1];
+  buildPDFWithData(data, function(doc){ doc.save('label-1.59x0.79-' + data.num + '.pdf'); });
+}
+function saveLastPNG(){
+  if(!window._labelHistory || window._labelHistory.length===0){ alert('Buat barcode dulu!'); return; }
+  let data = window._labelHistory[window._labelHistory.length-1];
+  buildPNGWithData(data);
+}
+function buildPNGWithData(data){
   let W = 646, H = 320;
   let canvas = document.createElement('canvas');
   canvas.width = W; canvas.height = H;
@@ -967,34 +1008,32 @@ function saveLabelPNG(){
   let img = new Image();
   img.crossOrigin = 'anonymous';
   img.onload = function(){
-    // Nama 1 baris penuh
     ctx.textAlign = 'left';
-    let fs = nama.length > 20 ? 30 : (nama.length > 16 ? 34 : 38);
+    let fs = data.nama.length > 20 ? 30 : (data.nama.length > 16 ? 34 : 38);
     ctx.font = '900 ' + fs + 'px Arial';
-    ctx.fillText(nama, 20, 55);
-    // Berat kiri, Harga kanan
+    ctx.fillText(data.nama, 20, 55);
     ctx.font = '400 24px Arial';
-    ctx.fillText(sub, 20, 95);
+    ctx.fillText(data.sub, 20, 95);
     ctx.textAlign = 'right';
     ctx.font = '900 44px Arial';
-    ctx.fillText(harga, 626, 98);
-    if(exp){
+    ctx.fillText(data.harga, 626, 98);
+    if(data.exp){
       ctx.textAlign = 'left';
       ctx.font = '400 22px Arial';
-      ctx.fillText(exp, 20, 125);
+      ctx.fillText(data.exp, 20, 125);
     }
     ctx.drawImage(img, 30, 140, 586, 130);
     ctx.textAlign = 'center';
     ctx.font = 'bold 26px monospace';
-    ctx.fillText(num, 323, 300);
+    ctx.fillText(data.num, 323, 300);
     canvas.toBlob(function(blob){
       let a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'label-1.59x0.79-' + num + '.png';
+      a.download = 'label-1.59x0.79-' + data.num + '.png';
       a.click();
     }, 'image/png');
   };
-  img.src = barcodeSrc;
+  img.src = data.src;
 }
 refreshAll();
 </script>
