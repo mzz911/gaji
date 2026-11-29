@@ -105,7 +105,9 @@ hr{border:none;border-top:1px dashed #ccc;margin:15px 0}
 .label-bottom{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;flex:1;margin-top:0.6mm;min-height:0}
 .label-bottom img{width:100%;height:8.5mm;object-fit:fill;display:block}
 .label-bottom .barcode-num{font-size:6.5px;letter-spacing:0.5px;line-height:1;margin-top:0.4mm;text-align:center;flex-shrink:0}
-.history-wrap{margin-top:15px}
+.history-wrap{margin-top:15px;display:block}
+#result{display:none !important}
+.label-wrap{display:none !important}
 .history-title{font-weight:bold;font-size:14px;margin:10px 0 5px 0}
 .history-item{margin-bottom:12px;background:white;padding:8px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,0.08)}
 .history-item .label-new{display:flex !important}
@@ -185,11 +187,11 @@ hr{border:none;border-top:1px dashed #ccc;margin:15px 0}
 <button style="background:#6a1b9a" onclick="saveLastPDF()">📄 SAVE PDF KE FILES - Label Terakhir</button>
 <button style="background:#333" onclick="saveLastPNG()">📸 SAVE PNG - Label Terakhir</button>
 <div class="hint">Susun simple kemas: Nama 1 baris penuh atas, bawah dia Berat kiri Harga kanan, bawah sekali barcode penuh. Setiap kali BUAT BARCODE, label baru tambah kat bawah, yang lama tak hilang. Untuk 4Barcode: SAVE PDF KE FILES &gt; Save kat Downloads &gt; Buka 4Barcode &gt; PDF Print &gt; Pilih file.</div>
-<div class="hint">Preview bawah ni dah ikut saiz sebenar 40mm x 20mm, tapi dizoom 2x supaya senang tengok kat phone. Bila print, dia keluar ngam-ngam 40x20.</div>
+<div class="hint">Label yang dah buat akan keluar kat bawah ni, satu-satu tambah. Yang lama tak hilang.</div>
 </div>
 
-<div class="label-wrap">
-<div class="result label-new" id="result">
+<div class="label-wrap" style="display:none">
+  <div class="result label-new" id="result">
   <div class="label-nama" id="namaOut"></div>
   <div class="label-mid">
     <div class="sub" id="beratOut"></div>
@@ -203,20 +205,12 @@ hr{border:none;border-top:1px dashed #ccc;margin:15px 0}
     <div class="barcode-num" id="numOut"></div>
   </div>
 </div>
+</div>
 <div class="history-wrap no-print" id="historyWrap" style="display:none">
   <div class="history-title">Label yang dah buat - <span id="historyCount">0</span> keping</div>
   <div class="history-count">Yang lama tak hilang, yang baru tambah kat bawah. Refresh baru hilang semua.</div>
   <div id="history"></div>
 </div>
-  <div class="label-right">
-    <div class="nama" id="namaOut"></div>
-    <div class="sub" id="beratOut"></div>
-    <div class="harga" id="hargaOut"></div>
-    <div class="exp" id="expOut"></div>
-  </div>
-</div>
-
-
 <div class="box no-print" id="sec2">
 <h3 style="margin:0"><span class="section-num section-num-green">2</span> Senarai Barang
 <button class="small grey" id="btnToggleSenarai" onclick="toggleSenarai()" style="float:right">➖ Tutup</button>
@@ -884,8 +878,9 @@ function buat(){
   let data = {nama:nama, sub:subText, harga:hargaText, exp:expText, num:full, src:barcodeSrc};
   window._labelHistory.push(data);
   // Update preview semasa (label terbaru)
+  // Preview lama sorok - history je yang tunjuk, elak duplicate + bertindih
   let res = document.getElementById('result');
-  res.style.display='flex';
+  res.style.display='none';
   document.getElementById('namaOut').innerText = nama;
   let namaEl = document.getElementById('namaOut');
   if(nama.length > 20) namaEl.style.fontSize = '7px';
