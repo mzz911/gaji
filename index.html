@@ -106,14 +106,22 @@ hr{border:none;border-top:1px dashed #ccc;margin:15px 0}
 .label-bottom img{width:100%;height:8.5mm;object-fit:fill;display:block}
 .label-bottom .barcode-num{font-size:6.5px;letter-spacing:0.5px;line-height:1;margin-top:0.4mm;text-align:center;flex-shrink:0}
 .history-wrap{margin-top:15px;display:block}
-#result{display:none !important}
-.label-wrap{display:none !important}
 .history-title{font-weight:bold;font-size:14px;margin:10px 0 5px 0}
 .history-item{margin-bottom:12px;background:white;padding:8px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,0.08)}
 .history-item .label-new{display:flex !important}
 .history-actions{display:flex;gap:6px;margin-top:6px}
 .history-actions button{width:auto;padding:6px 10px;font-size:12px;margin:0}
 .history-count{font-size:12px;color:#666;margin-top:5px}
+#result{display:none !important}
+.label-wrap{display:none !important}
+/* BUANG No 2 Senarai Barang - buang terus */
+#sec2{display:none !important}
+/* SOROK No 3 Tambah Barang dulu */
+#sec3{display:none !important}
+button[onclick="lompat('sec2')"]{display:none !important}
+button[onclick="lompat('sec3')"]{display:none !important}
+/* No 4 Import saje - Export buang */
+.export-box{display:none !important}
 @media screen{
   .label-new{zoom:1}
   .label-wrap{overflow-x:auto;padding:10px 0;display:flex;justify-content:center}
@@ -132,11 +140,6 @@ hr{border:none;border-top:1px dashed #ccc;margin:15px 0}
 .mode-row{display:flex;gap:8px;margin-top:5px}
 .mode-row button{flex:1;padding:12px;font-size:14px;margin:0}
 .mode-row button.active{outline:3px solid #000}
-
-/* SOROK TAMBAH BARANG DULU - boleh buka balik nanti */
-#sec3{display:none !important}
-button[onclick="lompat('sec3')"]{display:none !important}
-
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
@@ -260,7 +263,7 @@ button[onclick="lompat('sec3')"]{display:none !important}
 <button class="green" onclick="lompat('sec1')">⬆️ Balik ke No 1 - Pilih Barang</button>
 </div>
 <div class="box no-print" id="sec4">
-<h3 style="margin:0"><span class="section-num section-num-purple">4</span> Import dan Export</h3>
+<h3 style="margin:0"><span class="section-num section-num-purple">4</span> Import</h3>
 <div class="upload-box">
 <div style="font-weight:bold">📤 Import - Upload List dari Loyverse</div>
 <label class="check-row"><input type="checkbox" id="onlyWeight" checked=""> ✅ Pilih Y dulu, lepas tu ambik semua variant dia</label>
@@ -873,12 +876,9 @@ function buat(){
   let hargaText = 'RM ' + total.toFixed(2);
   let barcodeSrc = 'https://bwipjs-api.metafloor.com/?bcid=ean13&text=' + full + '&scale=3&height=12&includetext=false';
   let expText = exp ? 'exp: ' + exp : '';
-  // Simpan data untuk PDF/PNG per label
   if(!window._labelHistory) window._labelHistory = [];
   let data = {nama:nama, sub:subText, harga:hargaText, exp:expText, num:full, src:barcodeSrc};
   window._labelHistory.push(data);
-  // Update preview semasa (label terbaru)
-  // Preview lama sorok - history je yang tunjuk, elak duplicate + bertindih
   let res = document.getElementById('result');
   res.style.display='none';
   document.getElementById('namaOut').innerText = nama;
@@ -893,9 +893,7 @@ function buat(){
   if(expRowEl) expRowEl.style.display = exp ? 'flex' : 'none';
   document.getElementById('numOut').innerText = full;
   document.getElementById('barcodeImg').src = barcodeSrc;
-  // Tambah kat history bawah - yang lama TAK hilang
   addToHistory(data, window._labelHistory.length - 1);
-  // Scroll ke label baru tu
   let hist = document.getElementById('history');
   if(hist && hist.lastElementChild) hist.lastElementChild.scrollIntoView({behavior:'smooth', block:'center'});
 }
@@ -980,16 +978,6 @@ function saveHistoryPDF(idx){
 function saveHistoryPNG(idx){
   let data = window._labelHistory[idx];
   if(!data){ alert('Label ni dah takde'); return; }
-  buildPNGWithData(data);
-}
-function saveLastPDF(){
-  if(!window._labelHistory || window._labelHistory.length===0){ alert('Buat barcode dulu!'); return; }
-  let data = window._labelHistory[window._labelHistory.length-1];
-  buildPDFWithData(data, function(doc){ doc.save('label-1.59x0.79-' + data.num + '.pdf'); });
-}
-function saveLastPNG(){
-  if(!window._labelHistory || window._labelHistory.length===0){ alert('Buat barcode dulu!'); return; }
-  let data = window._labelHistory[window._labelHistory.length-1];
   buildPNGWithData(data);
 }
 function buildPNGWithData(data){
