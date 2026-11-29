@@ -170,7 +170,7 @@ button[onclick="lompat('sec3')"]{display:none !important}
 <label>Category Dipilih</label>
 <input id="kategoriOut" placeholder="-" readonly="" style="background:#f8f9fa;color:#666">
 <label>PLU / Kod Barang (5 digit)</label>
-<input id="plu" value="00250">
+<input id="plu" value="00250" onfocus="this.select()" onclick="this.select()">
 <label>Nama Barang (termasuk nama variant)</label>
 <input id="nama" value="TEMBAKAU M">
 <label>Jenis Harga</label>
@@ -180,13 +180,13 @@ button[onclick="lompat('sec3')"]{display:none !important}
 </div>
 <div id="wrapTimbang">
 <label>Harga Sekilo (RM)</label>
-<input id="hargaKg" value="250" type="number" step="0.01">
+<input id="hargaKg" value="250" type="number" step="0.01" onfocus="this.select()" onclick="this.select()">
 <label>Berat (KG) - Contoh: 0.016 / 0.35</label>
-<input id="kg" placeholder="0.000" type="number" step="0.001" value="0.000">
+<input id="kg" placeholder="0.000" type="number" step="0.001" value="0.000" onfocus="this.select()" onclick="this.select()">
 </div>
 <div id="wrapTetap" style="display:none">
 <label>Harga Tetap (RM) - Contoh: 5.00</label>
-<input id="hargaTetap" value="5.00" type="number" step="0.01">
+<input id="hargaTetap" value="5.00" type="number" step="0.01" onfocus="this.select()" onclick="this.select()">
 </div>
 <label>Exp Date (Optional) - Contoh: 9 mac 2028</label>
 <input id="exp" placeholder="Kosongkan kalau tak perlu">
@@ -896,6 +896,11 @@ function buat(){
   addToHistory(data, window._labelHistory.length - 1);
   let hist = document.getElementById('history');
   if(hist && hist.lastElementChild) hist.lastElementChild.scrollIntoView({behavior:'smooth', block:'center'});
+  // Auto focus balik kat Berat / Harga Tetap, select semua - taip terus tanpa delete
+  setTimeout(function(){
+    let focusEl = (currentMode==='tetap') ? document.getElementById('hargaTetap') : document.getElementById('kg');
+    if(focusEl){ focusEl.focus(); try{ focusEl.select(); }catch(e){} }
+  }, 300);
 }
 function addToHistory(data, idx){
   let wrap = document.getElementById('historyWrap');
