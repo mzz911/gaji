@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ms"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gaji - Tick & Total Bawah</title>
+<title>Gaji - Asing Ikut Bulan</title>
 <style>
 *{box-sizing:border-box} body{font-family:Arial,sans-serif;background:#f2f7f3;max-width:520px;margin:auto;padding:0 0 30px}
 header{background:linear-gradient(135deg,#0f7a3d,#00a651);color:#fff;padding:20px 16px;border-radius:0 0 24px 24px} header h2{margin:0} header p{margin:5px 0 0;color:#d6f5e0;font-size:13px}
@@ -16,9 +16,12 @@ button.small{padding:7px 10px;font-size:12px;border:none;border-radius:8px;color
 .toggle{display:flex;gap:6px;margin-top:6px} .toggle button{flex:1;padding:12px;border-radius:12px;border:1.5px solid #ddd;background:#f8f8f8;font-weight:800} .toggle button.active{background:#ff9800;color:#fff;border-color:#ff9800}
 .tick{width:22px;height:22px;accent-color:#0f7a3d;cursor:pointer}
 .tick-row{display:flex;align-items:center;gap:8px}
+.bulan-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px} .bulan-tabs button{padding:10px 14px;border-radius:20px;border:1.5px solid #ddd;background:#f8f8f8;font-weight:800;font-size:13px;cursor:pointer} .bulan-tabs button.active{background:#12281a;color:#fff;border-color:#12281a} .bulan-tabs button span{font-weight:400;font-size:11px;opacity:.8}
+.bulan-head{background:#12281a;color:#fff;padding:12px;border-radius:12px;text-align:center;margin-top:10px} .bulan-head b{font-size:18px} .bulan-head span{font-size:12px;opacity:.8}
 @media print{header,.no-print{display:none!important}}
 </style></head><body>
-<header><h2>💰 Gaji Pekerja</h2><p>Tick Siapa Nak Kira • Total Kat Bawah • Bos Keluar Sahaja</p></header>
+<header><h2>💰 Gaji Pekerja</h2><p>Asing Ikut Bulan • Tick • Total Kat Bawah • Bos Keluar Sahaja</p></header>
+
 <div class="card no-print">
 <label>Nama</label><input id="nama" placeholder="Contoh: Abu">
 <label>Status Pekerja</label>
@@ -28,7 +31,7 @@ button.small{padding:7px 10px;font-size:12px;border:none;border-radius:8px;color
 <div id="boxTetap"><label>Gaji Tetap (RM)</label><input id="gajiTetap" type="number" value="3500"></div>
 <div id="boxHari" style="display:none"><label>Berapa Hari Datang?</label><input id="hari" type="number" value="26"><div style="font-size:12px;color:#777;background:#fff8e1;padding:8px;border-radius:8px;margin-top:5px">Hari x RM68</div></div>
 <div id="boxJam" style="display:none"><label>Berapa Jam Kerja?</label><input id="jam" type="number" value="20"><div style="font-size:12px;color:#777;background:#fff8e1;padding:8px;border-radius:8px;margin-top:5px">Jam x RM8.50 • Contoh On-Call: 20 jam = RM170</div></div>
-<label>Bulan</label><input id="bulan" type="month" value="2026-11">
+<label>Bulan Gaji - Pekerja Ni Masuk Bulan Mana?</label><input id="bulan" type="month" value="2026-11">
 <div id="lindungBox"><label>Caruman LINDUNG 24 Jam (0.75% - Pekerja Sahaja)</label><div class="toggle"><button id="lindungOn" class="active" onclick="setLindung(true)">ON - Potong 0.75%</button><button id="lindungOff" onclick="setLindung(false)">OFF - Opt-Out</button></div></div>
 
 <div id="preview" style="display:none">
@@ -40,18 +43,21 @@ button.small{padding:7px 10px;font-size:12px;border:none;border-radius:8px;color
 <div style="background:#fff3e0;border-radius:12px;padding:10px;margin-top:8px;text-align:center">Duit Bos Keluar (Kasar + Bos Tambah): <b id="prevKos" style="font-size:18px;color:#e65100"></b><br><span style="font-size:11px;color:#777">Potong Pekerja TAK masuk dalam ni</span></div>
 </div>
 <button class="main2" onclick="kiraPreview()">👁️ LIHAT KIRAAN</button>
-<button class="main" onclick="tambah()">+ TAMBAH PEKERJA</button>
+<button class="main" onclick="tambah()">+ TAMBAH PEKERJA KE BULAN NI</button>
 </div>
 
-<!-- SENARAI -->
-<div class="card"><h3 style="margin:0">Senarai Pekerja - Tick Yang Nak Kira</h3>
-<div style="display:flex;gap:8px;margin-top:10px" class="no-print"><button class="small" style="background:#0f7a3d;flex:1;padding:10px" onclick="tickSemua(true)">✅ Tick Semua</button><button class="small" style="background:#777;flex:1;padding:10px" onclick="tickSemua(false)">❌ Buang Semua Tick</button></div>
+<!-- PILIH BULAN -->
+<div class="card">
+<h3 style="margin:0">📅 Pilih Bulan</h3>
+<div class="bulan-tabs" id="bulanTabs"></div>
+<div class="bulan-head" id="bulanHead"></div>
+<div style="display:flex;gap:8px;margin-top:10px" class="no-print"><button class="small" style="background:#0f7a3d;flex:1;padding:10px" onclick="tickSemua(true)">✅ Tick Semua Bulan Ni</button><button class="small" style="background:#777;flex:1;padding:10px" onclick="tickSemua(false)">❌ Buang Semua Tick</button></div>
 <div id="list"></div>
 </div>
 
-<!-- TOTAL KAT BAWAH -->
+<!-- TOTAL BULAN TU KAT BAWAH -->
 <div class="sum" id="sumBox" style="display:none">
-<div style="font-weight:900;margin-bottom:6px">TOTAL BULAN NI - Yang Di-Tick Sahaja ✅</div>
+<div style="font-weight:900;margin-bottom:6px" id="sumTitle">TOTAL BULAN NI - Yang Di-Tick Sahaja ✅</div>
 <div class="sline"><span>👥 Bilangan Pekerja Di-Tick</span><span id="sumBil"></span></div>
 <div class="sline"><span>💵 Total Gaji Kasar (Di-Tick)</span><span id="sumKasar"></span></div>
 <div class="sline"><span>🙋 Total Potong Pekerja (Info Sahaja - TAK Masuk Total Bos)</span><span id="sumP"></span></div>
@@ -63,10 +69,17 @@ button.small{padding:7px 10px;font-size:12px;border:none;border-radius:8px;color
 <div style="font-size:11px;color:#aaa;margin-top:6px">Formula: Gaji Kasar + Caruman Bos Sahaja. Potong Pekerja TAK ditambah lagi.</div>
 </div>
 
-<div class="card no-print"><div style="display:flex;gap:8px"><button class="small" style="background:#0f7a3d;flex:1;padding:12px" onclick="window.print()">🖨️ Print</button><button class="small" style="background:#e53935;flex:1;padding:12px" onclick="padamSemua()">Padam Semua Bulan Ni</button></div></div>
+<!-- RINGKASAN SEMUA BULAN -->
+<div class="card"><h3 style="margin:0">📊 Ringkasan Semua Bulan</h3><div id="allBulan"></div></div>
+
+<div class="card no-print"><div style="display:flex;gap:8px"><button class="small" style="background:#0f7a3d;flex:1;padding:12px" onclick="window.print()">🖨️ Print Bulan Ni</button><button class="small" style="background:#e53935;flex:1;padding:12px" onclick="padamSemua()">Padam Bulan Ni Sahaja</button></div></div>
 
 <script>
-let cat='tetap', status='tetap', lindung=true, list=JSON.parse(localStorage.getItem('gajiFinal2')||'[]');
+let cat='tetap', status='tetap', lindung=true, list=JSON.parse(localStorage.getItem('gajiFinal3')||'[]');
+let bulanAktif = localStorage.getItem('bulanAktif') || document.getElementById('bulan').value || '2026-11';
+document.getElementById('bulan').value = bulanAktif;
+function namaBulan(b){ let m=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogos','Sep','Okt','Nov','Dis']; return m[parseInt(b.slice(5,7))-1]+' '+b.slice(0,4); }
+function setBulan(b){ bulanAktif=b; document.getElementById('bulan').value=b; localStorage.setItem('bulanAktif',b); render(); }
 function setStatus(s){status=s; document.getElementById('stTetap').classList.toggle('active',s=='tetap'); document.getElementById('stOncall').classList.toggle('active',s=='oncall'); document.getElementById('lindungBox').style.display=s=='tetap'?'block':'none';}
 function setCat(c){cat=c; ['tetap','hari','jam'].forEach(k=>document.getElementById('btn'+k.charAt(0).toUpperCase()+k.slice(1)).classList.toggle('active',c==k)); document.getElementById('boxTetap').style.display=c=='tetap'?'block':'none'; document.getElementById('boxHari').style.display=c=='hari'?'block':'none'; document.getElementById('boxJam').style.display=c=='jam'?'block':'none';}
 function setLindung(v){lindung=v; document.getElementById('lindungOn').classList.toggle('active',v); document.getElementById('lindungOff').classList.toggle('active',!v);}
@@ -75,11 +88,52 @@ function kira(){let kasar=0,kiraText=''; if(cat=='tetap'){kasar=parseFloat(docum
 if(status=='oncall'){return {kasar,kiraText,status,pKwsp:0,pSocso:0,pEis:0,pLindung:0,totalP:0,bKwsp:0,bSocso:0,bEis:0,totalB:0,bersih:kasar,kos:kasar};}
 let gL=Math.min(kasar,6000); let pLindung=lindung?gL*0.0075:0; let pKwsp=kasar*0.11,pSocso=kasar*0.005,pEis=kasar*0.002; let bKwsp=kasar*0.13,bSocso=kasar*0.0175,bEis=kasar*0.002; let totalP=pKwsp+pSocso+pEis+pLindung; let totalB=bKwsp+bSocso+bEis; let bersih=kasar-totalP; let kos=kasar+totalB; return {kasar,kiraText,status,pKwsp,pSocso,pEis,pLindung,totalP,bKwsp,bSocso,bEis,totalB,bersih,kos};}
 function kiraPreview(){let d=kira(); document.getElementById('preview').style.display='block'; document.getElementById('previewTetap').style.display=d.status=='tetap'?'block':'none'; document.getElementById('previewOncall').style.display=d.status=='oncall'?'block':'none'; if(d.status=='oncall'){document.getElementById('oncallAmt').innerText=rm(d.kasar);} else {document.getElementById('pKwsp').innerText=rm(d.pKwsp); document.getElementById('pSocso').innerText=rm(d.pSocso); document.getElementById('pEis').innerText=rm(d.pEis); document.getElementById('pLindung').innerText=rm(d.pLindung); document.getElementById('pTotal').innerText='Total Potong: '+rm(d.totalP); document.getElementById('bKwsp').innerText=rm(d.bKwsp); document.getElementById('bSocso').innerText=rm(d.bSocso); document.getElementById('bEis').innerText=rm(d.bEis); document.getElementById('bTotal').innerText='Total Bos: '+rm(d.totalB);} document.getElementById('prevKasar').innerText=rm(d.kasar); document.getElementById('prevBersih').innerText=rm(d.bersih); document.getElementById('prevKos').innerText=rm(d.kos); document.getElementById('preview').scrollIntoView({behavior:'smooth'});}
-function tambah(){let nama=(document.getElementById('nama').value||'').trim(); if(!nama){alert('Isi nama');return;} let d=kira(); if(!d.kasar){alert('Isi gaji');return;} let bulan=document.getElementById('bulan').value||'2026-11'; list.push({nama,cat,bulan,...d, tick:true}); localStorage.setItem('gajiFinal2',JSON.stringify(list)); document.getElementById('nama').value=''; document.getElementById('preview').style.display='none'; render();}
-function toggleTick(i,el){ list[i].tick=el.checked; localStorage.setItem('gajiFinal2',JSON.stringify(list)); render(); }
-function tickSemua(v){ let b=document.getElementById('bulan').value; list.forEach(x=>{if(x.bulan==b) x.tick=v;}); localStorage.setItem('gajiFinal2',JSON.stringify(list)); render(); }
-function render(){let div=document.getElementById('list'); let bulan=document.getElementById('bulan').value; let f=list.filter(x=>x.bulan==bulan); if(!f.length){div.innerHTML='<p style="color:#888;text-align:center">Belum ada pekerja.</p>'; document.getElementById('sumBox').style.display='none'; return;} let out='',sKasar=0,sP=0,sB=0,sL=0,sOn=0,sBersih=0,sT=0,bil=0; f.forEach(w=>{let ri=list.indexOf(w); let cls=w.tick?'':'off'; if(w.tick){bil++; sKasar+=w.kasar; sP+=w.totalP; sB+=w.totalB; sL+=w.pLindung; if(w.status=='oncall') sOn+=w.kos; sBersih+=w.bersih; sT+=w.kos;} if(w.status=='oncall'){out+='<div class="worker '+cls+'" style="border-left:5px solid #ff9800"><div class="tick-row"><input type="checkbox" class="tick" '+(w.tick?'checked':'')+' onchange="toggleTick('+ri+',this)"><b>'+w.nama.toUpperCase()+' 🕐 ON-CALL</b><span style="margin-left:auto">'+w.kiraText+'</span></div><div style="background:#fff3e0;padding:8px;border-radius:8px;margin-top:8px;text-align:center">Takde Potongan • Gaji Bersih = Duit Bos Keluar = <b>'+rm(w.kos)+'</b></div><div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="small" style="background:#e53935" onclick="buang('+ri+')">Buang</button></div></div>';} else {out+='<div class="worker '+cls+'"><div class="tick-row"><input type="checkbox" class="tick" '+(w.tick?'checked':'')+' onchange="toggleTick('+ri+',this)"><b>'+w.nama.toUpperCase()+' ✅ TETAP</b><span style="margin-left:auto">'+w.kiraText+'</span></div><div class="wsplit"><div class="wp"><b>🙋 PEKERJA POTONG - Info Sahaja</b><br>KWSP '+rm(w.pKwsp)+'<br>SOCSO '+rm(w.pSocso)+'<br>EIS '+rm(w.pEis)+'<br>LINDUNG '+rm(w.pLindung)+'<br><b>Total: '+rm(w.totalP)+'</b></div><div class="wb"><b>🏢 BOS TAMBAH</b><br>KWSP '+rm(w.bKwsp)+'<br>SOCSO '+rm(w.bSocso)+'<br>EIS '+rm(w.bEis)+'<br>LINDUNG RM0<br><b>Total: '+rm(w.totalB)+'</b></div></div><div style="display:flex;justify-content:space-between;margin-top:8px"><span>Gaji Kasar: <b>'+rm(w.kasar)+'</b> | Bersih: <b>'+rm(w.bersih)+'</b> | Bos Keluar: <b>'+rm(w.kos)+'</b></span><button class="small" style="background:#e53935" onclick="buang('+ri+')">Buang</button></div></div>';}}); div.innerHTML=out; document.getElementById('sumBox').style.display='block'; document.getElementById('sumBil').innerText=bil+' orang'; document.getElementById('sumKasar').innerText=rm(sKasar); document.getElementById('sumP').innerText=rm(sP)+' (tak masuk total bos)'; document.getElementById('sumLindung').innerText=rm(sL); document.getElementById('sumB').innerText=rm(sB); document.getElementById('sumOncall').innerText=rm(sOn); document.getElementById('sumBersih').innerText=rm(sBersih); document.getElementById('sumTotal').innerText=rm(sT);}
-function buang(i){if(!confirm('Buang?'))return; list.splice(i,1); localStorage.setItem('gajiFinal2',JSON.stringify(list)); render();}
-function padamSemua(){if(!confirm('Padam semua bulan ni?'))return; let b=document.getElementById('bulan').value; list=list.filter(x=>x.bulan!=b); localStorage.setItem('gajiFinal2',JSON.stringify(list)); render();}
-document.getElementById('bulan').addEventListener('change',render); render();
+function tambah(){let nama=(document.getElementById('nama').value||'').trim(); if(!nama){alert('Isi nama');return;} let d=kira(); if(!d.kasar){alert('Isi gaji');return;} let bulan=document.getElementById('bulan').value||bulanAktif; list.push({nama,cat,bulan,...d, tick:true}); localStorage.setItem('gajiFinal3',JSON.stringify(list)); bulanAktif=bulan; localStorage.setItem('bulanAktif',bulan); document.getElementById('nama').value=''; document.getElementById('preview').style.display='none'; render();}
+function toggleTick(i,el){ list[i].tick=el.checked; localStorage.setItem('gajiFinal3',JSON.stringify(list)); render(); }
+function tickSemua(v){ list.forEach(x=>{if(x.bulan==bulanAktif) x.tick=v;}); localStorage.setItem('gajiFinal3',JSON.stringify(list)); render(); }
+function render(){
+  // 1. Tabs Bulan - ambik semua bulan yang ada data + bulan aktif + bulan sekarang
+  let allBulan = [...new Set(list.map(x=>x.bulan))];
+  if(!allBulan.includes(bulanAktif)) allBulan.push(bulanAktif);
+  if(!allBulan.includes('2026-11')) allBulan.push('2026-11');
+  allBulan.sort();
+  document.getElementById('bulanTabs').innerHTML = allBulan.map(b=>{
+    let count = list.filter(x=>x.bulan==b).length;
+    let tickCount = list.filter(x=>x.bulan==b && x.tick).length;
+    return `<button class="${b==bulanAktif?'active':''}" onclick="setBulan('${b}')">${namaBulan(b)}<br><span>${tickCount}/${count} di-tick</span></button>`;
+  }).join('');
+  document.getElementById('bulanHead').innerHTML = `<b>📅 ${namaBulan(bulanAktif).toUpperCase()}</b><br><span>Senarai & Total Untuk Bulan Ni Sahaja</span>`;
+  document.getElementById('sumTitle').innerText = 'TOTAL '+namaBulan(bulanAktif).toUpperCase()+' - Yang Di-Tick Sahaja ✅';
+
+  // 2. Senarai bulan aktif sahaja
+  let div=document.getElementById('list'); let f=list.filter(x=>x.bulan==bulanAktif);
+  if(!f.length){div.innerHTML='<p style="color:#888;text-align:center">Belum ada pekerja bulan '+namaBulan(bulanAktif)+'.<br>Tambah kat atas, dia masuk bulan ni.</p>'; document.getElementById('sumBox').style.display='none';}
+  else {
+    let out='',sKasar=0,sP=0,sB=0,sL=0,sOn=0,sBersih=0,sT=0,bil=0;
+    f.forEach(w=>{let ri=list.indexOf(w); let cls=w.tick?'':'off'; if(w.tick){bil++; sKasar+=w.kasar; sP+=w.totalP; sB+=w.totalB; sL+=w.pLindung; if(w.status=='oncall') sOn+=w.kos; sBersih+=w.bersih; sT+=w.kos;}
+      if(w.status=='oncall'){out+='<div class="worker '+cls+'" style="border-left:5px solid #ff9800"><div class="tick-row"><input type="checkbox" class="tick" '+(w.tick?'checked':'')+' onchange="toggleTick('+ri+',this)"><b>'+w.nama.toUpperCase()+' 🕐 ON-CALL</b><span style="margin-left:auto">'+w.kiraText+'</span></div><div style="background:#fff3e0;padding:8px;border-radius:8px;margin-top:8px;text-align:center">Takde Potongan • Gaji Bersih = Duit Bos Keluar = <b>'+rm(w.kos)+'</b></div><div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="small" style="background:#e53935" onclick="buang('+ri+')">Buang</button></div></div>';}
+      else {out+='<div class="worker '+cls+'"><div class="tick-row"><input type="checkbox" class="tick" '+(w.tick?'checked':'')+' onchange="toggleTick('+ri+',this)"><b>'+w.nama.toUpperCase()+' ✅ TETAP</b><span style="margin-left:auto">'+w.kiraText+'</span></div><div class="wsplit"><div class="wp"><b>🙋 PEKERJA POTONG - Info Sahaja</b><br>KWSP '+rm(w.pKwsp)+'<br>SOCSO '+rm(w.pSocso)+'<br>EIS '+rm(w.pEis)+'<br>LINDUNG '+rm(w.pLindung)+'<br><b>Total: '+rm(w.totalP)+'</b></div><div class="wb"><b>🏢 BOS TAMBAH</b><br>KWSP '+rm(w.bKwsp)+'<br>SOCSO '+rm(w.bSocso)+'<br>EIS '+rm(w.bEis)+'<br>LINDUNG RM0<br><b>Total: '+rm(w.totalB)+'</b></div></div><div style="display:flex;justify-content:space-between;margin-top:8px"><span>Gaji Kasar: <b>'+rm(w.kasar)+'</b> | Bersih: <b>'+rm(w.bersih)+'</b> | Bos Keluar: <b>'+rm(w.kos)+'</b></span><button class="small" style="background:#e53935" onclick="buang('+ri+')">Buang</button></div></div>';}
+    });
+    div.innerHTML=out;
+    document.getElementById('sumBox').style.display='block';
+    document.getElementById('sumBil').innerText=bil+' orang';
+    document.getElementById('sumKasar').innerText=rm(sKasar);
+    document.getElementById('sumP').innerText=rm(sP)+' (tak masuk total bos)';
+    document.getElementById('sumLindung').innerText=rm(sL);
+    document.getElementById('sumB').innerText=rm(sB);
+    document.getElementById('sumOncall').innerText=rm(sOn);
+    document.getElementById('sumBersih').innerText=rm(sBersih);
+    document.getElementById('sumTotal').innerText=rm(sT);
+  }
+
+  // 3. Ringkasan Semua Bulan - untuk nampak perbezaan bulan
+  let byBulan={};
+  list.forEach(w=>{ if(!byBulan[w.bulan]) byBulan[w.bulan]={bil:0,total:0,bersih:0}; if(w.tick){byBulan[w.bulan].bil++; byBulan[w.bulan].total+=w.kos; byBulan[w.bulan].bersih+=w.bersih;} });
+  let keys=Object.keys(byBulan).sort();
+  document.getElementById('allBulan').innerHTML = keys.length ? keys.map(b=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #ddd;font-size:13px"><span><b>${namaBulan(b)}</b> - ${byBulan[b].bil} orang di-tick</span><span>Bos Keluar: <b>${rm(byBulan[b].total)}</b></span></div>`).join('') + `<div style="display:flex;justify-content:space-between;padding:10px 0;font-weight:900"><span>TOTAL SEMUA BULAN</span><span>${rm(keys.reduce((a,b)=>a+byBulan[b].total,0))}</span></div>` : '<p style="color:#888">Belum ada data.</p>';
+}
+function buang(i){if(!confirm('Buang?'))return; list.splice(i,1); localStorage.setItem('gajiFinal3',JSON.stringify(list)); render();}
+function padamSemua(){if(!confirm('Padam SEMUA pekerja bulan '+namaBulan(bulanAktif)+' sahaja? Bulan lain tak hilang.'))return; list=list.filter(x=>x.bulan!=bulanAktif); localStorage.setItem('gajiFinal3',JSON.stringify(list)); render();}
+document.getElementById('bulan').addEventListener('change',e=>{ bulanAktif=e.target.value; localStorage.setItem('bulanAktif',bulanAktif); render(); });
+render();
 </script></body></html>
