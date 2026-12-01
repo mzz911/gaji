@@ -43,18 +43,18 @@ table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:8px 6px;
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:20} .modal.open{display:block} .sheet{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;max-height:88vh;overflow:auto;padding:16px;max-width:700px;margin:0 auto}
 </style></head>
 <body>
-<header><h1>ZAINON BIN HUSSIN</h1><p>Rekod Gaji &amp; Slip Gaji • 3 Jenis Gaji: Tetap / Hari / Jam (Freelance) • KWSP + SOCSO + EIS + LINDUNG ikut Borang sebenar</p></header>
+<header><h1>Rekod Gaji Pekerja</h1><p>Rekod Gaji &amp; Slip Gaji • 3 Jenis Gaji: Tetap / Hari / Jam (Freelance) • KWSP + SOCSO + EIS + LINDUNG ikut Borang sebenar</p></header>
 <nav id="tabs"><button class="on" onclick="go('dashboard')">Dashboard</button><button class="" onclick="go('pekerja')">Pekerja</button><button class="" onclick="go('rekod')">Rekod Gaji</button><button class="" onclick="go('slip')">Slip</button><button class="" onclick="go('majikan')">Majikan</button><button class="" onclick="go('contoh')">Kadar &amp; Contoh</button></nav>
 <main id="app"><div class="card"><div class="flex"><h2>Dashboard — Dis 2026</h2><select onchange="localStorage.setItem('gaji_baru_bulan',this.value);render()" style="width:160px"><option value="2026-01">Jan 2026</option><option value="2026-02">Feb 2026</option><option value="2026-03">Mac 2026</option><option value="2026-04">Apr 2026</option><option value="2026-05">Mei 2026</option><option value="2026-06">Jun 2026</option><option value="2026-07">Jul 2026</option><option value="2026-08">Ogo 2026</option><option value="2026-09">Sep 2026</option><option value="2026-10">Okt 2026</option><option value="2026-11">Nov 2026</option><option value="2026-12" selected="">Dis 2026</option><option value="2027-01">Jan 2027</option><option value="2027-02">Feb 2027</option><option value="2027-03">Mac 2027</option></select></div>
   <p class="muted">Semua angka ikut bulan dipilih. Bos vs Pekerja diasing — Bos tanggung caruman majikan, Pekerja tanggung potongan dari gaji.</p>
-  <div class="kpi"><div><span>Jumlah Gaji Kasar</span><b>RM21,038.00</b></div><div><span>Pekerja Terima (Bersih)</span><b>RM18,486.45</b></div><div><span>Bos Bayar (Kos Majikan)</span><b>RM24,168.40</b></div><div><span>Beza Kos - Bersih = Caruman Bos</span><b>RM5,681.95</b></div></div></div>
+  <div class="kpi"><div><span>Jumlah Gaji Kasar</span><b>RM0.00</b></div><div><span>Pekerja Terima (Bersih)</span><b>RM0.00</b></div><div><span>Bos Bayar (Kos Majikan)</span><b>RM0.00</b></div><div><span>Beza Kos - Bersih = Caruman Bos</span><b>RM0.00</b></div></div></div>
   <div class="split"><div class="box pekerja"><h3>💰 Duit Pekerja — Potongan dari Gaji</h3><p class="muted">Ni yang tolak dari gaji kasar pekerja. Pekerja terima = Kasar - jumlah ni - Advance.</p>
-  <table><tbody><tr><td>KWSP Pekerja (11% / 9%)</td><td><b>RM2,268.00</b></td></tr><tr><td>SOCSO Pekerja (0.5%)</td><td><b>RM94.00</b></td></tr><tr><td>EIS Pekerja (0.2%)</td><td><b>RM37.60</b></td></tr><tr><td>LINDUNG 24 Jam Pekerja (0.75%)</td><td><b>RM151.95</b></td></tr><tr><td><b>Jumlah Potongan Pekerja</b></td><td><b>RM2,551.55</b></td></tr></tbody></table>
+  <table><tbody><tr><td>KWSP Pekerja (11% / 9%)</td><td><b>RM0.00</b></td></tr><tr><td>SOCSO Pekerja (0.5%)</td><td><b>RM0.00</b></td></tr><tr><td>EIS Pekerja (0.2%)</td><td><b>RM0.00</b></td></tr><tr><td>LINDUNG 24 Jam Pekerja (0.75%)</td><td><b>RM0.00</b></td></tr><tr><td><b>Jumlah Potongan Pekerja</b></td><td><b>RM0.00</b></td></tr></tbody></table>
   <p class="muted">Gaji Jam (freelance) — potongan 0, bersih = kasar - advance je.</p></div>
   <div class="box bos"><h3>🏢 Duit Bos — Caruman Majikan (Bos Tambah)</h3><p class="muted">Ni bos bayar atas gaji — tak tolak dari gaji pekerja. Kos Bos = Kasar + jumlah ni.</p>
-  <table><tbody><tr><td>KWSP Majikan (13% / 12%)</td><td><b>RM2,739.00</b></td></tr><tr><td>SOCSO Majikan (1.75% / 1.25% jika 60+)</td><td><b>RM353.80</b></td></tr><tr><td>EIS Majikan (0.2%)</td><td><b>RM37.60</b></td></tr><tr><td>LINDUNG Majikan</td><td><b>RM0.00 — pekerja je bayar</b></td></tr><tr><td><b>Jumlah Caruman Bos</b></td><td><b>RM3,130.40</b></td></tr></tbody></table></div></div>
+  <table><tbody><tr><td>KWSP Majikan (13% / 12%)</td><td><b>RM0.00</b></td></tr><tr><td>SOCSO Majikan (1.75% / 1.25% jika 60+)</td><td><b>RM0.00</b></td></tr><tr><td>EIS Majikan (0.2%)</td><td><b>RM0.00</b></td></tr><tr><td>LINDUNG Majikan</td><td><b>RM0.00 — pekerja je bayar</b></td></tr><tr><td><b>Jumlah Caruman Bos</b></td><td><b>RM0.00</b></td></tr></tbody></table></div></div>
   <div class="card"><h2>Ikut Pekerja — Dis 2026</h2>
-  <table><tbody><tr><th>Pekerja</th><th>Jenis</th><th>Kasar</th><th>Potongan Pekerja</th><th>Bersih (Pekerja Terima)</th><th>Caruman Bos</th><th>Kos Bos</th></tr><tr><td>ASIAH BINTI MURAD<br><span class="muted">RM68.00 / hari × 27 hari</span></td><td><span class="badge badge3">Hari</span></td><td>RM1,836.00</td><td>RM229.80</td><td><b>RM1,606.20</b></td><td>RM276.05</td><td><b>RM2,112.05</b></td></tr><tr><td>NURUL AKHMA BINTI NURI<br><span class="muted">RM2,500.00 / bulan</span></td><td><span class="badge ">Tetap</span></td><td>RM2,500.00</td><td>RM310.50</td><td><b>RM2,189.50</b></td><td>RM372.75</td><td><b>RM2,872.75</b></td></tr><tr><td>MUHAMAD ZUKI BIN ZAINON<br><span class="muted">RM3,500.00 / bulan</span></td><td><span class="badge ">Tetap</span></td><td>RM3,500.00</td><td>RM435.00</td><td><b>RM3,065.00</b></td><td>RM522.25</td><td><b>RM4,022.25</b></td></tr><tr><td>MUHAMAD SARIMAN BIN ZAINON<br><span class="muted">RM3,500.00 / bulan</span></td><td><span class="badge ">Tetap</span></td><td>RM3,500.00</td><td>RM435.00</td><td><b>RM3,065.00</b></td><td>RM522.25</td><td><b>RM4,022.25</b></td></tr><tr><td>MARAHAINI BINTI ZAINON<br><span class="muted">RM2,500.00 / bulan</span></td><td><span class="badge ">Tetap</span></td><td>RM2,500.00</td><td>RM260.50</td><td><b>RM2,239.50</b></td><td>RM372.75</td><td><b>RM2,872.75</b></td></tr><tr><td>NOR FATIN SYAFIAH BINTI SHAHAROM PARITH<br><span class="muted">RM1,700.00 / bulan</span></td><td><span class="badge ">Tetap</span></td><td>RM1,700.00</td><td>RM210.90</td><td><b>RM1,489.10</b></td><td>RM253.15</td><td><b>RM1,953.15</b></td></tr><tr><td>MOHAMAD HAZWAN AFIQ BIN SHAHAROM PARITH<br><span class="muted">RM68.00 / hari × 26.5 hari</span></td><td><span class="badge badge3">Hari</span></td><td>RM1,802.00</td><td>RM224.90</td><td><b>RM1,577.10</b></td><td>RM273.05</td><td><b>RM2,075.05</b></td></tr><tr><td>SALMAH BINTI HUSAIN<br><span class="muted">RM2,000.00 / bulan</span></td><td><span class="badge ">Tetap</span></td><td>RM2,000.00</td><td>RM234.05</td><td><b>RM1,765.95</b></td><td>RM285.00</td><td><b>RM2,285.00</b></td></tr><tr><td>SINAR SURIA BINTI BAHARUM<br><span class="muted">RM1,700.00 / bulan</span></td><td><span class="badge ">Tetap</span></td><td>RM1,700.00</td><td>RM210.90</td><td><b>RM1,489.10</b></td><td>RM253.15</td><td><b>RM1,953.15</b></td></tr></tbody></table>
+  <table><tbody><tr><th>Pekerja</th><th>Jenis</th><th>Kasar</th><th>Potongan Pekerja</th><th>Bersih (Pekerja Terima)</th><th>Caruman Bos</th><th>Kos Bos</th></tr></tbody></table>
   <p class="muted">Tekan Rekod Gaji untuk edit Hari / Jam / OT / Elaun / Advance / potongan ikut Borang.</p></div></main>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <script>
@@ -69,18 +69,8 @@ let tab='dashboard';
 function saveP(){ localStorage.setItem(K_P, JSON.stringify(pekerja)); }
 function saveR(){ localStorage.setItem(K_R, JSON.stringify(rekod)); }
 function saveM(){ localStorage.setItem(K_M, JSON.stringify(majikan)); }
-if(!majikan){ majikan={company:'ZAINON BIN HUSSIN', ssm:'000810708-D', alamat:'BERHAMPIRAN SEK-MEN.BDR.CHANIS, FELDA KERATONG 7, MUADZAM SHAH, PAHANG, SEGAMAT, 26700 JOHOR, Malaysia', telefon:'', noKwsp:'019427480', noSocso:'E14000008127F', noEis:'E14000008127F', pengurus:'ZAINON BIN HUSSIN'}; saveM(); }
-if(!pekerja){ pekerja=[
-{id:'p1',nama:'ASIAH BINTI MURAD',ic:'750402026282',kwsp_no:'12225361',jawatan:'',jenis:'hari',kadar:68,kategori:'bawah60',kwsp_rate:'11%',lindung:true},
-{id:'p2',nama:'NURUL AKHMA BINTI NURI',ic:'881022065650',kwsp_no:'20889107',jawatan:'',jenis:'tetap',kadar:2500,kategori:'bawah60',kwsp_rate:'11%',lindung:true},
-{id:'p3',nama:'MUHAMAD ZUKI BIN ZAINON',ic:'860225335195',kwsp_no:'18829992',jawatan:'',jenis:'tetap',kadar:3500,kategori:'bawah60',kwsp_rate:'11%',lindung:true},
-{id:'p4',nama:'MUHAMAD SARIMAN BIN ZAINON',ic:'821223065337',kwsp_no:'15819165',jawatan:'',jenis:'tetap',kadar:3500,kategori:'bawah60',kwsp_rate:'11%',lindung:true},
-{id:'p5',nama:'MARAHAINI BINTI ZAINON',ic:'920602016002',kwsp_no:'22264100',jawatan:'',jenis:'tetap',kadar:2500,kategori:'bawah60',kwsp_rate:'9%',lindung:true},
-{id:'p6',nama:'NOR FATIN SYAFIAH BINTI SHAHAROM PARITH',ic:'020704060238',kwsp_no:'24755746',jawatan:'',jenis:'tetap',kadar:1700,kategori:'bawah60',kwsp_rate:'11%',lindung:true},
-{id:'p7',nama:'MOHAMAD HAZWAN AFIQ BIN SHAHAROM PARITH',ic:'071121060447',kwsp_no:'25861405',jawatan:'',jenis:'hari',kadar:68,kategori:'bawah60',kwsp_rate:'11%',lindung:true},
-{id:'p8',nama:'SALMAH BINTI HUSAIN',ic:'621020025312',kwsp_no:'10084104',jawatan:'',jenis:'tetap',kadar:2000,kategori:'60plus',kwsp_rate:'11%',lindung:true},
-{id:'p9',nama:'SINAR SURIA BINTI BAHARUM',ic:'900607065446',kwsp_no:'18118359',jawatan:'',jenis:'tetap',kadar:1700,kategori:'bawah60',kwsp_rate:'11%',lindung:true}
-]; saveP(); }
+if(!majikan){ majikan={company:'', ssm:'', alamat:'', telefon:'', noKwsp:'', noSocso:'', noEis:'', pengurus:''}; saveM(); }
+if(!pekerja){ pekerja=[]; saveP(); }
 const KWSP_TABLE={1700:{p:187,m:221},1802:{p:201,m:237},1836:{p:203,m:240},2000:{p:220,m:260},2500:{p:275,m:325},3500:{p:385,m:455}};
 const SOCSO_TABLE={1700:{p:8.25,m:28.85},1802:{p:9.25,m:32.35},1836:{p:9.25,m:32.35},2000:{p:9.75,m:34.05},2500:{p:12.25,m:42.85},3500:{p:17.25,m:60.35}};
 const EIS_TABLE={1700:{p:3.3,m:3.3},1802:{p:3.7,m:3.7},1836:{p:3.7,m:3.7},2000:{p:4.0,m:4.0},2500:{p:4.9,m:4.9},3500:{p:6.9,m:6.9}};
@@ -105,39 +95,7 @@ function calc(p, hari, jam, ot, elaun, advance){
   let pot = kwspP+socsoP+eisP+lindungP+advance;
   return {asas,kasar,kwspP,kwspM,socsoP,socsoM,eisP,eisM,lindungP,potongan:pot,bersih:kasar-pot,kos:kasar+kwspM+socsoM+eisM};
 }
-if(!rekod){
-  rekod=[];
-  const months=['2026-01','2026-02','2026-03','2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10','2026-11','2026-12'];
-  months.forEach(bulan=>{
-    pekerja.forEach(p=>{
-      let hari = p.jenis==='hari'?(p.nama==='ASIAH BINTI MURAD'?27:p.nama==='MOHAMAD HAZWAN AFIQ BIN SHAHAROM PARITH'?26.5:26):0, jam = p.jenis==='jam'?0:0;
-      let c = calc(p, hari, jam, 0,0,0);
-      // Override Okt SOCSO total ikut Borang 8A (SOCSO+LINDUNG) & Nov EIS ikut Borang - keep calc for others, but adjust Okt/Nov to match Borang totals
-      if(bulan==='2026-10' && p.jenis!=='jam'){
-        const oct={ 'ASIAH BINTI MURAD':55.45,'MARAHAINI BINTI ZAINON':73.45,'MOHAMAD HAZWAN AFIQ BIN SHAHAROM PARITH':52.55,'MUHAMAD SARIMAN BIN ZAINON':103.45,'MUHAMAD ZUKI BIN ZAINON':103.45,'NOR FATIN SYAFIAH BINTI SHAHAROM PARITH':49.45,'NURUL AKHMA BINTI NURI':73.45,'SALMAH BINTI HUSAIN':39.05,'SINAR SURIA BINTI BAHARUM':49.45 };
-        let total=oct[p.nama];
-        if(total!==undefined){
-          if(p.nama==='SALMAH BINTI HUSAIN'){ c.socsoP=0; c.socsoM=0; c.lindungP=total; }
-          else { let socTotal=c.socsoP+c.socsoM; let ratio=socTotal?c.socsoP/socTotal:0.22; let socP=Math.round(total*0.65*0.22*100)/100; }
-          // Simpler: keep calc SOCSO, set LINDUNG so SOCSO+LINDUNG = Borang total
-          let socTot=c.socsoP+c.socsoM;
-          c.lindungP=Math.round((total-socTot)*100)/100;
-          if(c.lindungP<0) c.lindungP=0;
-          c.potongan=c.kwspP+c.socsoP+c.eisP+c.lindungP;
-          c.bersih=c.kasar-c.potongan;
-        }
-      }
-      if(bulan==='2026-11' && p.jenis!=='jam'){
-        const eisNov={ 'ASIAH BINTI MURAD':7.40,'MARAHAINI BINTI ZAINON':9.80,'MOHAMAD HAZWAN AFIQ BIN SHAHAROM PARITH':7.40,'MUHAMAD SARIMAN BIN ZAINON':13.80,'MUHAMAD ZUKI BIN ZAINON':13.80,'NOR FATIN SYAFIAH BINTI SHAHAROM PARITH':6.60,'NURUL AKHMA BINTI NURI':9.80,'SINAR SURIA BINTI BAHARUM':6.60 };
-        let total=eisNov[p.nama];
-        if(total!==undefined){ c.eisP=Math.round(total/2*100)/100; c.eisM=Math.round((total-c.eisP)*100)/100; c.potongan=c.kwspP+c.socsoP+c.eisP+c.lindungP; c.bersih=c.kasar-c.potongan; c.kos=c.kasar+c.kwspM+c.socsoM+c.eisM; }
-        if(p.nama==='SALMAH BINTI HUSAIN'){ c.eisP=0; c.eisM=0; }
-      }
-      rekod.push({id:uid(),employeeId:p.id,nama:p.nama,ic:p.ic,kwsp_no:p.kwsp_no,jawatan:p.jawatan,jenis:p.jenis,kadar:p.kadar,bulan,hari,jam,ot:0,elaun:0,advance:0,lindung:p.lindung, ...c, status:'bayar'});
-    });
-  });
-  saveR();
-}
+if(!rekod){ rekod=[]; saveR(); }
 function toast(msg){ let d=document.createElement('div'); d.textContent=msg; d.style.cssText='position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 14px;border-radius:999px;z-index:99;font-size:13px'; document.body.appendChild(d); setTimeout(()=>d.remove(),2200); }
 function go(t){ tab=t; render(); }
 function tutup(){ document.getElementById('modal').classList.remove('open'); }
@@ -184,8 +142,8 @@ function bukaFormPekerja(id){
   <div class="row"><div><label>No. IC</label><input id="f_ic" value="${p.ic||''}"></div><div><label>No. KWSP (Member No.)</label><input id="f_kwspno" value="${p.kwsp_no||''}" placeholder="cth: 12225361"></div></div>
   <label>Jawatan</label><input id="f_jawatan" value="${p.jawatan||''}" placeholder="cth: Pekerja Kedai">
   <div class="row"><div><label>Jenis Gaji *</label><select id="f_jenis"><option value="tetap" ${p.jenis==='tetap'?'selected':''}>Tetap — gaji bulanan</option><option value="hari" ${p.jenis==='hari'?'selected':''}>Hari — gaji × hari kerja</option><option value="jam" ${p.jenis==='jam'?'selected':''}>Jam — freelance, takde potongan</option></select></div><div><label>Kadar Gaji (RM) *</label><input id="f_kadar" type="number" value="${p.kadar}"></div></div>
-  <p class="muted">Tetap: kadar = sebulan. Hari: kadar = sehari (cth HAZWAN 68). Jam: kadar = sejam (cth 15).</p>
-  <div class="row"><div><label>Kategori Umur (SOCSO / EIS)</label><select id="f_kategori"><option value="bawah60" ${p.kategori!=='60plus'?'selected':''}>Bawah 60 — SOCSO 0.5/1.75, EIS 0.2/0.2</option><option value="60plus" ${p.kategori==='60plus'?'selected':''}>60+ — SOCSO majikan 1.25% je, EIS 0</option></select></div><div><label>Kadar KWSP Pekerja</label><select id="f_kwsprate"><option value="11%" ${p.kwsp_rate==='11%'?'selected':''}>11% (biasa)</option><option value="9%" ${p.kwsp_rate==='9%'?'selected':''}>9% (pilihan pekerja — MARAHAINI)</option><option value="0%" ${p.kwsp_rate==='0%'?'selected':''}>0% (60+ KWSP — majikan 4%)</option></select></div></div>
+  <p class="muted">Tetap: kadar = sebulan (cth 3500). Hari: kadar = sehari (cth 68). Jam: kadar = sejam (cth 8.50).</p>
+  <div class="row"><div><label>Kategori Umur (SOCSO / EIS)</label><select id="f_kategori"><option value="bawah60" ${p.kategori!=='60plus'?'selected':''}>Bawah 60 — SOCSO 0.5/1.75, EIS 0.2/0.2</option><option value="60plus" ${p.kategori==='60plus'?'selected':''}>60+ — SOCSO majikan 1.25% je, EIS 0</option></select></div><div><label>Kadar KWSP Pekerja</label><select id="f_kwsprate"><option value="11%" ${p.kwsp_rate==='11%'?'selected':''}>11% (biasa)</option><option value="9%" ${p.kwsp_rate==='9%'?'selected':''}>9% (pilihan pekerja)</option><option value="0%" ${p.kwsp_rate==='0%'?'selected':''}>0% (60+ KWSP — majikan 4%)</option></select></div></div>
   <label>LINDUNG 24 Jam (0.75% pekerja)</label><select id="f_lindung"><option value="true" ${p.lindung?'selected':''}>ON — tolak dari gaji (dari Jun 2026)</option><option value="false" ${!p.lindung?'selected':''}>OFF — tak tolak</option></select>
   <button class="btn" onclick="simpanPekerja('${p.id}')">Simpan Pekerja</button>`;
 }
@@ -304,9 +262,9 @@ function simpanMajikan(){
   saveM(); render(); toast('Majikan disimpan ✓');
 }
 function contohHTML(){
-  return `<div class="card"><h2>Kadar Semasa — Disemak (2026)</h2><p style="background:#ecfdf5;border:1px solid #a7f3d0;padding:10px;border-radius:10px;font-size:13px"><b>Nilai Borang kau adalah nilai sebenar yang ditolak.</b> % / jadual kat bawah ni untuk anggaran je. Kalau kiraan % lari sikit dari Borang, Borang yang menang — app ikut nilai Borang yang kau bagi (KWSP 203/240, SOCSO+LINDUNG 55.45, EIS 7.40 dll). Dalam Rekod Gaji, semua potongan boleh edit ikut Borang, dan app simpan apa yang kau taip tu bulat-bulat, tak kira semula.</p>
+  return `<div class="card"><p style="background:#fef3c7;border:1px solid #fcd34d;padding:10px;border-radius:10px;font-size:13px"><b>Contoh kat bawah ni untuk kiraan je — bukan data.</b> App start kosong. Kau masuk sendiri: Gaji Tetap cth 3500, Gaji Hari cth 26.5 hari × 68, Gaji Jam cth 8.50 / jam. App akan kira potongan ikut jadual contoh ni.</p><h2>Kadar Semasa — Disemak (2026)</h2><p style="background:#ecfdf5;border:1px solid #a7f3d0;padding:10px;border-radius:10px;font-size:13px"><b>Nilai Borang kau adalah nilai sebenar yang ditolak.</b> % / jadual kat bawah ni untuk anggaran je. Kalau kiraan % lari sikit dari Borang, Borang yang menang — app ikut nilai Borang yang kau bagi (KWSP 203/240, SOCSO+LINDUNG 55.45, EIS 7.40 dll). Dalam Rekod Gaji, semua potongan boleh edit ikut Borang, dan app simpan apa yang kau taip tu bulat-bulat, tak kira semula.</p>
   <table><tr><th>Caruman</th><th>Pekerja</th><th>Bos (Majikan)</th><th>Nota</th></tr>
-  <tr><td>KWSP (≤ RM5,000)</td><td>11% (atau 9% pilihan — MARAHAINI)</td><td>13%</td><td>Ikut jadual KWSP, bukan % bulat — cth 3500 = 385 / 455, 2500 = 275 / 325 (atau 225 jika 9%), 1802 = 201 / 237</td></tr>
+  <tr><td>KWSP (≤ RM5,000)</td><td>11% (atau 9% pilihan — Pekerja (9%))</td><td>13%</td><td>Ikut jadual KWSP, bukan % bulat — cth 3500 = 385 / 455, 2500 = 275 / 325 (atau 225 jika 9%), 1802 = 201 / 237</td></tr>
   <tr><td>KWSP (> RM5,000)</td><td>11%</td><td>12%</td><td>—</td></tr>
   <tr><td>KWSP 60+ (ikut peraturan)</td><td>0%</td><td>4%</td><td>SALMAH dalam Borang kau masih 11% / 13% (220 / 260) — app ikut Borang, bukan 0% / 4%. Kalau nak tukar, set KWSP Pekerja = 0% kat Pekerja.</td></tr>
   <tr><td>SOCSO Kategori 1 (Bawah 60)</td><td>0.5%</td><td>1.75%</td><td>Jadual PERKESO — cth 3500 = 17.25 / 60.35</td></tr>
@@ -314,11 +272,11 @@ function contohHTML(){
   <tr><td>EIS</td><td>0.2%</td><td>0.2%</td><td>Jadual PERKESO — cth 3500 = 6.90 / 6.90, total 13.80 sama dengan Borang EIS Nov</td></tr>
   <tr><td>LINDUNG 24 Jam / SKBBK (Fasa 1: Jun 2026 - Mei 2028)</td><td>0.75%</td><td>0%</td><td>Pekerja je bayar. Borang 8A Okt tu SOCSO + LINDUNG sekali — cth 3500: SOCSO 77.60 + LINDUNG 25.85 = 103.45</td></tr>
   <tr><td>Gaji Jam (Freelance)</td><td>0%</td><td>0%</td><td>Takde potongan langsung</td></tr></table></div>
-  <div class="card"><h2>Contoh Penolakan — KWSP Form A (Dec 2026)</h2><p class="muted">Majikan: ZAINON BIN HUSSIN • No. Majikan KWSP 019427480 • Total KWSP RM5,007.00 (Majikan RM2,739 + Pekerja RM2,268)</p>
+  <div class="card"><h2>Contoh Penolakan — KWSP Form A (Dec 2026)</h2><p class="muted">Majikan: Contoh sahaja — ikut Borang sebenar • Total KWSP RM5,007.00 (Majikan RM2,739 + Pekerja RM2,268)</p>
   <table><tr><th>Nama</th><th>Gaji</th><th>KWSP Majikan</th><th>KWSP Pekerja</th></tr>
-  <tr><td>ASIAH (Hari 68 × 27 hari)</td><td>1836.00</td><td>240</td><td>203</td></tr><tr><td>NURUL AKHMA</td><td>2500</td><td>325</td><td>275</td></tr><tr><td>ZUKI</td><td>3500</td><td>455</td><td>385</td></tr><tr><td>SARIMAN</td><td>3500</td><td>455</td><td>385</td></tr><tr><td>MARAHAINI (9%)</td><td>2500</td><td>325</td><td>225</td></tr><tr><td>NOR FATIN</td><td>1700</td><td>221</td><td>187</td></tr><tr><td>HAZWAN (Hari 68 × 26.5 hari)</td><td>1802.00</td><td>237</td><td>201</td></tr><tr><td>SALMAH</td><td>2000</td><td>260</td><td>220</td></tr><tr><td>SINAR SURIA</td><td>1700</td><td>221</td><td>187</td></tr></table></div>
+  <tr><td>ASIAH (Hari 68 × 27 hari)</td><td>1836.00</td><td>240</td><td>203</td></tr><tr><td>NURUL AKHMA</td><td>2500</td><td>325</td><td>275</td></tr><tr><td>ZUKI</td><td>3500</td><td>455</td><td>385</td></tr><tr><td>SARIMAN</td><td>3500</td><td>455</td><td>385</td></tr><tr><td>Pekerja (9%) (9%)</td><td>2500</td><td>325</td><td>225</td></tr><tr><td>NOR FATIN</td><td>1700</td><td>221</td><td>187</td></tr><tr><td>HAZWAN (Hari 68 × 26.5 hari)</td><td>1802.00</td><td>237</td><td>201</td></tr><tr><td>SALMAH</td><td>2000</td><td>260</td><td>220</td></tr><tr><td>SINAR SURIA</td><td>1700</td><td>221</td><td>187</td></tr></table></div>
   <div class="card"><h2>Contoh Penolakan — PERKESO Borang 8A</h2><p class="muted">SOCSO Okt 2026 (ACR) Total RM599.75 — ni SOCSO + LINDUNG. EIS Nov 2026 (ECR) Total RM75.20 — SALMAH takde sebab 60+.</p>
-  <table><tr><th>Nama</th><th>SOCSO+LINDUNG Okt</th><th>EIS Nov</th></tr><tr><td>ASIAH</td><td>55.45</td><td>7.40</td></tr><tr><td>MARAHAINI</td><td>73.45</td><td>9.80</td></tr><tr><td>HAZWAN</td><td>52.55</td><td>7.40</td></tr><tr><td>SARIMAN</td><td>103.45</td><td>13.80</td></tr><tr><td>ZUKI</td><td>103.45</td><td>13.80</td></tr><tr><td>NOR FATIN</td><td>49.45</td><td>6.60</td></tr><tr><td>NURUL</td><td>73.45</td><td>9.80</td></tr><tr><td>SALMAH</td><td>39.05</td><td>— (60+)</td></tr><tr><td>SINAR</td><td>49.45</td><td>6.60</td></tr></table>
+  <table><tr><th>Nama</th><th>SOCSO+LINDUNG Okt</th><th>EIS Nov</th></tr><tr><td>ASIAH</td><td>55.45</td><td>7.40</td></tr><tr><td>Pekerja (9%)</td><td>73.45</td><td>9.80</td></tr><tr><td>HAZWAN</td><td>52.55</td><td>7.40</td></tr><tr><td>SARIMAN</td><td>103.45</td><td>13.80</td></tr><tr><td>ZUKI</td><td>103.45</td><td>13.80</td></tr><tr><td>NOR FATIN</td><td>49.45</td><td>6.60</td></tr><tr><td>NURUL</td><td>73.45</td><td>9.80</td></tr><tr><td>SALMAH</td><td>39.05</td><td>— (60+)</td></tr><tr><td>SINAR</td><td>49.45</td><td>6.60</td></tr></table>
   <p class="muted">Dalam app baru ni, LINDUNG dah diasingkan dari SOCSO supaya senang semak — SOCSO Okt dalam Rekod + LINDUNG Okt = jumlah Borang 8A.</p></div>`;
 }
 render();
