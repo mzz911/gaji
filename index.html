@@ -17,7 +17,7 @@ button.small{padding:7px 10px;font-size:12px;border:none;border-radius:8px;color
 .sticky-total{position:fixed;left:0;right:0;bottom:0;background:#12281a;color:#fff;padding:10px 14px;z-index:99;box-shadow:0 -3px 12px rgba(0,0,0,.25)} .sticky-total .row{display:flex;justify-content:space-between;font-size:13px} .sticky-total .row.big{font-size:16px;font-weight:900;border-top:1px solid #444;margin-top:4px;padding-top:4px} .sticky-total .row.big span:last-child{color:#2ec76e}
 @media print{header,.no-print,.sticky-total{display:none!important} body{padding-bottom:0}}
 </style></head><body>
-<header><h2>💰 Gaji Pekerja</h2><p>Edit Kat Senarai Je • MARAHAINI 9% • SALMAH 60+ SOCSO RM24.40 • SOCSO+EIS Ikut ACR/ECR April 2026</p></header>
+<header><h2>💰 Gaji Pekerja</h2><p>Edit Kat Senarai Je • MARAHAINI 9% • SALMAH 60+ Jenis Kedua • PERKESO Ikut Jadual Baharu Jenis Pertama</p></header>
 <div class="card no-print">
 <label>Nama (Untuk Tambah Orang Baru Je)</label><input id="nama" placeholder="Contoh: MARAHAINI BINTI ZAINON">
 <label>Status Pekerja</label>
@@ -28,68 +28,64 @@ button.small{padding:7px 10px;font-size:12px;border:none;border-radius:8px;color
 <div id="boxHari" style="display:none"><label>Berapa Hari Datang? Boleh 26.5</label><input id="hari" type="number" step="0.5" value="26.5"><div style="font-size:12px;color:#777;background:#fff8e1;padding:8px;border-radius:8px;margin-top:5px">Hari x RM68</div></div>
 <div id="boxJam" style="display:none"><label>Berapa Jam Kerja?</label><input id="jam" type="number" step="0.5" value="20"><div style="font-size:12px;color:#777;background:#fff8e1;padding:8px;border-radius:8px;margin-top:5px">Jam x RM8.50</div></div>
 <label>Jenis Caruman KWSP</label>
-<div class="cat-box"><button id="jBiasa" onclick="setJenis('biasa')" class="active">Biasa - Pekerja 11%</button><button id="jMarahaini" onclick="setJenis('marahaini')">MARAHAINI - Pekerja 9%</button><button id="jSalmah" onclick="setJenis('salmah')">SALMAH - KWSP Penuh + SOCSO 60+ RM24.40 + EIS 0</button></div>
-<div id="lindungBox"><label>🛡️ LINDUNG - Untuk Orang Baru Ni Je</label><div class="toggle"><button id="lindungOn" onclick="setLindung(true)">ON - Potong</button><button id="lindungOff" class="active" onclick="setLindung(false)">OFF - Tak Potong</button></div></div>
+<div class="cat-box"><button id="jBiasa" onclick="setJenis('biasa')" class="active">Biasa - Pekerja 11%</button><button id="jMarahaini" onclick="setJenis('marahaini')">MARAHAINI - Pekerja 9%</button><button id="jSalmah" onclick="setJenis('salmah')">SALMAH - KWSP Penuh + SOCSO Jenis Kedua + EIS 0</button></div>
+<div style="font-size:12px;color:#1565c0;background:#e3f2fd;padding:10px;border-radius:10px;margin-top:12px">🛡️ LINDUNG / SKBBK: Ikut Jadual Baharu ni, SKBBK wajib untuk semua Jenis Pertama. Dah termasuk dalam kad pekerja, tak payah tekan ON/OFF lagi.</div>
 <label>Bulan</label><input id="bulan" type="month" value="2026-12">
 <button class="main" onclick="tambah()">+ TAMBAH PEKERJA</button>
 <button class="main2" onclick="isiAuto()">⚡ AUTO - Ikut Gaji Bulan Lepas</button>
 <div style="font-size:11px;color:#777;text-align:center;margin-top:6px">Nak EDIT, jangan edit kat atas ni. Edit kat senarai bawah tu je.</div>
 </div>
 
-<div class="card"><h3 style="margin:0">Senarai Pekerja - EDIT KAT SINI JE</h3><p style="font-size:12px;color:#777;margin:6px 0 0">Taip gaji / hari / jam kat kotak dalam kad tu, terus kira. Tekan LINDUNG kat kad tu kalau pekerja nak tolak.</p><div id="list"></div><div style="display:flex;gap:8px;margin-top:12px" class="no-print"><button class="small" style="background:#0f7a3d;flex:1;padding:12px" onclick="window.print()">🖨️ Print</button><button class="small" style="background:#e53935;flex:1;padding:12px" onclick="padamSemua()">Padam Semua</button></div></div>
+<div class="card"><h3 style="margin:0">Senarai Pekerja - EDIT KAT SINI JE</h3><p style="font-size:12px;color:#777;margin:6px 0 0">Taip gaji / hari / jam kat kotak dalam kad tu, terus kira ikut Jadual Baharu PERKESO.</p><div id="list"></div><div style="display:flex;gap:8px;margin-top:12px" class="no-print"><button class="small" style="background:#0f7a3d;flex:1;padding:12px" onclick="window.print()">🖨️ Print</button><button class="small" style="background:#e53935;flex:1;padding:12px" onclick="padamSemua()">Padam Semua</button></div></div>
 
-<div class="sum" id="sumBox" style="display:none"><div style="font-weight:900;margin-bottom:6px">TOTAL BULAN NI - BAWAH SEKALI</div><div class="sline"><span>🙋 Total Potong Pekerja Tetap</span><span id="sumP"></span></div><div class="sline"><span>🏢 Total Bos Tambah</span><span id="sumB"></span></div><div class="sline"><span>🏦 Total KWSP (Majikan + Pekerja)</span><span id="sumKwsp"></span></div><div class="sline"><span>🛡️ Total SOCSO - Ikut ACR April 2026</span><span id="sumSocso"></span></div><div class="sline"><span>📋 Total EIS - Ikut ECR April 2026</span><span id="sumEis"></span></div><div class="sline"><span>🛡️ Total LINDUNG Sahaja</span><span id="sumLindung"></span></div><div class="sline"><span>🕐 Total Bayar On-Call</span><span id="sumOncall"></span></div><div class="sline"><span>💵 Total Gaji Bersih Bayar Semua</span><span id="sumBersih"></span></div><div class="sline big"><span>TOTAL DUIT KELUAR BOS</span><span id="sumTotal"></span></div></div>
+<div class="sum" id="sumBox" style="display:none"><div style="font-weight:900;margin-bottom:6px">TOTAL BULAN NI - BAWAH SEKALI</div><div class="sline"><span>🙋 Total Potong Pekerja Tetap</span><span id="sumP"></span></div><div class="sline"><span>🏢 Total Bos Tambah</span><span id="sumB"></span></div><div class="sline"><span>🏦 Total KWSP (Majikan + Pekerja)</span><span id="sumKwsp"></span></div><div class="sline"><span>🛡️ Total SOCSO + SKBBK - Ikut Jadual Baharu</span><span id="sumSocso"></span></div><div class="sline"><span>📋 Total EIS - Ikut Akta 800</span><span id="sumEis"></span></div><div class="sline"><span>🛡️ Total LINDUNG / SKBBK Sahaja</span><span id="sumLindung"></span></div><div class="sline"><span>🕐 Total Bayar On-Call</span><span id="sumOncall"></span></div><div class="sline"><span>💵 Total Gaji Bersih Bayar Semua</span><span id="sumBersih"></span></div><div class="sline big"><span>TOTAL DUIT KELUAR BOS</span><span id="sumTotal"></span></div></div>
 
 <div class="sticky-total no-print" id="stickyTotal" style="display:none">
 <div class="row"><span id="stickyLabel">TOTAL BULAN NI</span><span id="stickyBersih"></span></div>
 <div class="row"><span>KWSP</span><span id="stickyKwsp"></span></div>
-<div class="row"><span>LINDUNG</span><span id="stickyLindung"></span></div>
+<div class="row"><span>LINDUNG / SKBBK</span><span id="stickyLindung"></span></div>
 <div class="row big"><span>TOTAL DUIT KELUAR BOS</span><span id="stickyTotalAmt"></span></div>
 </div>
 
 <script>
-let cat='tetap', status='tetap', jenisCaruman='biasa', lindung=false, list=JSON.parse(localStorage.getItem('gajiFinal')||'[]');
+let cat='tetap', status='tetap', jenisCaruman='biasa', list=JSON.parse(localStorage.getItem('gajiFinal')||'[]');
 function setStatus(s){status=s; document.getElementById('stTetap').classList.toggle('active',s=='tetap'); document.getElementById('stOncall').classList.toggle('active',s=='oncall');}
 function setCat(c){cat=c; ['tetap','hari','jam'].forEach(k=>document.getElementById('btn'+k.charAt(0).toUpperCase()+k.slice(1)).classList.toggle('active',c==k)); document.getElementById('boxTetap').style.display=c=='tetap'?'block':'none'; document.getElementById('boxHari').style.display=c=='hari'?'block':'none'; document.getElementById('boxJam').style.display=c=='jam'?'block':'none';}
 function setJenis(j){jenisCaruman=j; document.getElementById('jBiasa').classList.toggle('active',j=='biasa'); document.getElementById('jMarahaini').classList.toggle('active',j=='marahaini'); document.getElementById('jSalmah').classList.toggle('active',j=='salmah');}
-function setLindung(v){lindung=v; document.getElementById('lindungOn').classList.toggle('active',v); document.getElementById('lindungOff').classList.toggle('active',!v);}
 function rm(n){return 'RM'+Number(n||0).toFixed(2)}
 function kwspDariJadual(kasar, jenis){
   let t=[[1700,221,187,153],[1768,230,194,159],[1802,237,201,162],[1836,240,203,165],[2000,260,220,180],[2500,325,275,225],[3500,455,385,315]];
   for(let r of t){ if(Math.abs(kasar-r[0])<0.01) return {bKwsp:r[1], pKwsp: jenis=='marahaini' ? r[3] : r[2]}; }
   return {bKwsp:Math.round(kasar*0.13), pKwsp:Math.round(kasar*(jenis=='marahaini'?0.09:0.11))};
 }
-// BETUL IKUT ACR + ECR APRIL 2026 - [had band, SOCSO Bos, SOCSO Pekerja, EIS sebelah]
+// PERKESO IKUT JADUAL BAHARU JENIS PERTAMA YANG KAU BAGI - SALIN SEBIJIK
+// Format: [had atas band, Syer Majikan, Syer Pekerja Keilatan, Syer Pekerja SKBBK, EIS sebelah Akta 800]
 function socsoEisDariJadual(kasar, jenis){
   if(jenis=='salmah'){
-    // SALMAH 60+ Kategori Kedua - Majikan sahaja, ikut ACR April 2026: RM2000 = RM24.40
-    let t2=[[1700,20.75],[1800,21.95],[1900,23.20],[2000,24.40],[2100,25.60],[2200,26.85],[2300,28.05],[2400,29.25],[2500,30.50],[3000,36.60],[3500,42.70],[4000,48.80],[5000,61.00],[6000,73.20]];
-    for(let r of t2){ if(kasar<=r[0]) return {pSocso:0, bSocso:r[1], pEis:0, bEis:0}; }
-    return {pSocso:0, bSocso:73.20, pEis:0, bEis:0};
+    // SALMAH Jenis Kedua - bukan jadual ni. Kekal ikut Jadual Jenis Kedua: Bos sahaja + SKBBK pekerja
+    // 1900-2000: Bos RM24.40, SKBBK RM14.65
+    let t2=[[30,0.30,0.20],[50,0.50,0.30],[70,0.80,0.50],[100,1.10,0.65],[140,1.50,0.90],[200,2.10,1.25],[300,3.10,1.85],[400,4.40,2.65],[500,5.60,3.35],[600,6.90,4.15],[700,8.10,4.85],[800,9.40,5.65],[900,10.60,6.35],[1000,11.90,7.15],[1100,13.10,7.85],[1200,14.40,8.65],[1300,15.60,9.35],[1400,16.90,10.15],[1500,18.10,10.85],[1600,19.40,11.65],[1700,20.60,12.35],[1800,21.90,13.15],[1900,23.10,13.85],[2000,24.40,14.65],[2100,25.60,15.35],[2200,26.90,16.15],[2300,28.10,16.85],[2400,29.40,17.65],[2500,30.60,18.35],[2600,31.90,19.15],[2700,33.10,19.85],[2800,34.40,20.65],[2900,35.60,21.35],[3000,36.90,22.15],[3100,38.10,22.85],[3200,39.40,23.65],[3300,40.60,24.35],[3400,41.90,25.15],[3500,43.10,25.85],[3600,44.40,26.65],[3700,45.60,27.35],[3800,46.90,28.15],[3900,48.10,28.85],[4000,49.40,29.65],[4100,50.60,30.35],[4200,51.90,31.15],[4300,53.10,31.85],[4400,54.40,32.65],[4500,55.60,33.35],[4600,56.90,34.15],[4700,58.10,34.85],[4800,59.40,35.65],[4900,60.60,36.35],[5000,61.90,37.15],[5100,63.10,37.85],[5200,64.40,38.65],[5300,65.60,39.35],[5400,66.90,40.15],[5500,68.10,40.85],[5600,69.40,41.65],[5700,70.60,42.35],[5800,71.90,43.15],[5900,73.10,43.85],[6000,74.40,44.65]];
+    for(let r of t2){ if(kasar<=r[0]) return {pSocso:0, bSocso:r[1], pSkbbk:r[2], pEis:0, bEis:0}; }
+    return {pSocso:0, bSocso:74.40, pSkbbk:44.65, pEis:0, bEis:0};
   }
   let t=[
-    [30,0.40,0.10,0.10],[50,0.70,0.20,0.10],[70,1.10,0.30,0.10],[100,1.50,0.40,0.20],[140,2.10,0.60,0.30],[200,2.95,0.85,0.40],[300,4.35,1.25,0.50],[400,6.15,1.75,0.70],[500,7.85,2.25,0.90],[600,9.65,2.75,1.10],[700,11.35,3.25,1.30],[800,13.15,3.75,1.50],[900,14.85,4.25,1.70],[1000,16.65,4.75,1.90],[1100,18.35,5.25,2.10],[1200,20.15,5.75,2.30],[1300,21.85,6.25,2.50],[1400,23.65,6.75,2.70],[1500,25.35,7.25,2.90],[1600,27.15,7.75,3.10],[1700,28.85,8.25,3.30],[1800,30.65,8.75,3.50],[1900,32.35,9.25,3.70],[2000,34.15,9.75,3.90],[2100,35.85,10.25,4.10],[2200,37.65,10.75,4.30],[2300,39.35,11.25,4.50],[2400,41.15,11.75,4.70],[2500,42.85,12.25,4.90],[2600,44.65,12.75,5.10],[2700,46.35,13.25,5.30],[2800,48.15,13.75,5.50],[2900,49.85,14.25,5.70],[3000,51.65,14.75,5.90],[3100,53.35,15.25,6.10],[3200,55.15,15.75,6.30],[3300,56.85,16.25,6.50],[3400,58.65,16.75,6.70],[3500,60.35,17.25,6.90],[3600,62.15,17.75,7.10],[3700,63.85,18.25,7.30],[3800,65.65,18.75,7.50],[3900,67.35,19.25,7.70],[4000,69.15,19.75,7.90],[4100,70.85,20.25,8.10],[4200,72.65,20.75,8.30],[4300,74.35,21.25,8.50],[4400,76.15,21.75,8.70],[4500,77.85,22.25,8.90],[4600,79.65,22.75,9.10],[4700,81.35,23.25,9.30],[4800,83.15,23.75,9.50],[4900,84.85,24.25,9.70],[5000,86.65,24.75,9.90],[5100,88.35,25.25,10.10],[5200,90.15,25.75,10.30],[5300,91.85,26.25,10.50],[5400,93.65,26.75,10.70],[5500,95.35,27.25,10.90],[5600,97.15,27.75,11.10],[5700,98.85,28.25,11.30],[5800,100.65,28.75,11.50],[5900,102.35,29.25,11.70],[6000,104.15,29.75,11.90]
+    [30,0.30,0.10,0.20,0.05],[50,0.60,0.20,0.30,0.10],[70,0.90,0.30,0.50,0.15],[100,1.30,0.40,0.65,0.20],[140,1.80,0.60,0.90,0.25],[200,2.50,0.85,1.25,0.35],[300,3.70,1.25,1.85,0.50],[400,5.20,1.75,2.65,0.70],[500,6.70,2.25,3.35,0.90],[600,8.20,2.75,4.15,1.10],[700,9.70,3.25,4.85,1.30],[800,11.20,3.75,5.65,1.50],[900,12.70,4.25,6.35,1.70],[1000,14.20,4.75,7.15,1.90],[1100,15.70,5.25,7.85,2.10],[1200,17.20,5.75,8.65,2.30],[1300,18.70,6.25,9.35,2.50],[1400,20.20,6.75,10.15,2.70],[1500,21.70,7.25,10.85,2.90],[1600,23.20,7.75,11.65,3.10],[1700,24.70,8.25,12.35,3.30],[1800,26.20,8.75,13.15,3.50],[1900,27.70,9.25,13.85,3.70],[2000,29.20,9.75,14.65,3.90],[2100,30.70,10.25,15.35,4.10],[2200,32.20,10.75,16.15,4.30],[2300,33.70,11.25,16.85,4.50],[2400,35.20,11.75,17.65,4.70],[2500,36.70,12.25,18.35,4.90],[2600,38.20,12.75,19.15,5.10],[2700,39.70,13.25,19.85,5.30],[2800,41.20,13.75,20.65,5.50],[2900,42.70,14.25,21.35,5.70],[3000,44.20,14.75,22.15,5.90],[3100,45.70,15.25,22.85,6.10],[3200,47.20,15.75,23.65,6.30],[3300,48.70,16.25,24.35,6.50],[3400,50.20,16.75,25.15,6.70],[3500,51.70,17.25,25.85,6.90],[3600,53.20,17.75,26.65,7.10],[3700,54.70,18.25,27.35,7.30],[3800,56.20,18.75,28.15,7.50],[3900,57.70,19.25,28.85,7.70],[4000,59.20,19.75,29.65,7.90],[4100,60.70,20.25,30.35,8.10],[4200,62.20,20.75,31.15,8.30],[4300,63.70,21.25,31.85,8.50],[4400,65.20,21.75,32.65,8.70],[4500,66.70,22.25,33.35,8.90],[4600,68.20,22.75,34.15,9.10],[4700,69.70,23.25,34.85,9.30],[4800,71.20,23.75,35.65,9.50],[4900,72.70,24.25,36.35,9.70],[5000,74.20,24.75,37.15,9.90],[5100,75.70,25.25,37.85,10.10],[5200,77.20,25.75,38.65,10.30],[5300,78.70,26.25,39.35,10.50],[5400,80.20,26.75,40.15,10.70],[5500,81.70,27.25,40.85,10.90],[5600,83.20,27.75,41.65,11.10],[5700,84.70,28.25,42.35,11.30],[5800,86.20,28.75,43.15,11.50],[5900,87.70,29.25,43.85,11.70],[6000,89.20,29.75,44.65,11.90]
   ];
-  for(let r of t){ if(kasar<=r[0]) return {pSocso:r[2], bSocso:r[1], pEis:r[3], bEis:r[3]}; }
-  return {pSocso:29.75, bSocso:104.15, pEis:11.90, bEis:11.90};
+  for(let r of t){ if(kasar<=r[0]) return {pSocso:r[2], bSocso:r[1], pSkbbk:r[3], pEis:r[4], bEis:r[4]}; }
+  return {pSocso:29.75, bSocso:89.20, pSkbbk:44.65, pEis:11.90, bEis:11.90};
 }
-function lindungDariJadual(kasar){
-  let bands=[[30,0.20],[50,0.30],[70,0.50],[100,0.65],[140,0.90],[200,1.25],[300,1.85],[400,2.65],[500,3.35],[600,4.15],[700,4.85],[800,5.65],[900,6.35],[1000,7.15],[1100,7.85],[1200,8.65],[1300,9.35],[1400,10.15],[1500,10.85],[1600,11.65],[1700,12.35],[1800,13.15],[1900,13.95],[2000,14.65],[2100,15.45],[2200,16.25],[2300,16.95],[2400,17.75],[2500,18.35],[2600,19.15],[2700,19.95],[2800,20.75],[2900,21.45],[3000,22.15],[3100,22.95],[3200,23.75],[3300,24.45],[3400,25.25],[3500,26.15],[3600,26.85],[3700,27.65],[3800,28.45],[3900,29.15],[4000,29.95],[4100,30.65],[4200,31.45],[4300,32.25],[4400,32.95],[4500,33.35],[4600,34.15],[4700,34.95],[4800,35.75],[4900,36.45],[5000,37.25],[5100,38.05],[5200,38.75],[5300,39.55],[5400,40.25],[5500,41.05],[5600,41.85],[5700,42.55],[5800,43.35],[5900,43.85],[6000,44.65]];
-  for(let b of bands){ if(kasar<=b[0]) return b[1]; }
-  return 44.65;
-}
-function kiraDariData(catX, kasarX, statusX, jenisX, lindungX){
+function kiraDariData(catX, kasarX, statusX, jenisX){
   let kasar=kasarX, kiraText='';
   if(catX=='tetap') kiraText='Tetap '+rm(kasar);
   if(catX=='hari') kiraText=(Math.round(kasar/68*100)/100)+' hari x RM68';
   if(catX=='jam') kiraText=(Math.round(kasar/8.5*100)/100)+' jam x RM8.50';
   if(statusX=='oncall' || catX=='jam') return {kasar,kiraText,status:statusX,jenis:jenisX,lindung:false,pKwsp:0,pSocso:0,pEis:0,pLindung:0,totalP:0,bKwsp:0,bSocso:0,bEis:0,totalB:0,bersih:kasar,kos:kasar};
   let kw=kwspDariJadual(kasar, jenisX); let se=socsoEisDariJadual(kasar, jenisX);
-  let pLindung = lindungX ? lindungDariJadual(kasar) : 0;
+  let pLindung = se.pSkbbk;
   let totalP=kw.pKwsp+se.pSocso+se.pEis+pLindung; let totalB=kw.bKwsp+se.bSocso+se.bEis; let bersih=kasar-totalP; let kos=kasar+totalB;
-  return {kasar,kiraText,status:statusX,pKwsp:kw.pKwsp,pSocso:se.pSocso,pEis:se.pEis,pLindung,totalP,bKwsp:kw.bKwsp,bSocso:se.bSocso,bEis:se.bEis,totalB,bersih,kos,jenis:jenisX,lindung:lindungX};
+  return {kasar,kiraText,status:statusX,pKwsp:kw.pKwsp,pSocso:se.pSocso,pEis:se.pEis,pLindung,totalP,bKwsp:kw.bKwsp,bSocso:se.bSocso,bEis:se.bEis,totalB,bersih,kos,jenis:jenisX,lindung:true};
 }
-function tambah(){let nama=(document.getElementById('nama').value||'').trim(); if(!nama){alert('Isi nama');return;} let kasar=0; if(cat=='tetap') kasar=parseFloat(document.getElementById('gajiTetap').value||0); if(cat=='hari') kasar=parseFloat(document.getElementById('hari').value||0)*68; if(cat=='jam') kasar=parseFloat(document.getElementById('jam').value||0)*8.5; if(!kasar){alert('Isi gaji');return;} let d=kiraDariData(cat,kasar,status,jenisCaruman,lindung); let bulan=document.getElementById('bulan').value||'2026-12'; list.push({nama,cat,bulan,...d}); localStorage.setItem('gajiFinal',JSON.stringify(list)); document.getElementById('nama').value=''; render();}
+function tambah(){let nama=(document.getElementById('nama').value||'').trim(); if(!nama){alert('Isi nama');return;} let kasar=0; if(cat=='tetap') kasar=parseFloat(document.getElementById('gajiTetap').value||0); if(cat=='hari') kasar=parseFloat(document.getElementById('hari').value||0)*68; if(cat=='jam') kasar=parseFloat(document.getElementById('jam').value||0)*8.5; if(!kasar){alert('Isi gaji');return;} let d=kiraDariData(cat,kasar,status,jenisCaruman); let bulan=document.getElementById('bulan').value||'2026-12'; list.push({nama,cat,bulan,...d}); localStorage.setItem('gajiFinal',JSON.stringify(list)); document.getElementById('nama').value=''; render();}
 function bulanLepas(b){let y=parseInt(b.slice(0,4)), m=parseInt(b.slice(5,7)); m--; if(m==0){m=12; y--;} return y+'-'+String(m).padStart(2,'0');}
 function isiAuto(){
   let bulan=document.getElementById('bulan').value||'2026-12';
@@ -98,7 +94,7 @@ function isiAuto(){
   let lepas=list.filter(x=>x.bulan==bl);
   if(lepas.length){
     lepas.forEach(w=>{
-      let d=kiraDariData(w.cat, w.kasar, w.status, w.jenis, w.lindung||false);
+      let d=kiraDariData(w.cat, w.kasar, w.status, w.jenis);
       list.push({nama:w.nama, cat:w.cat, bulan, ...d});
     });
     localStorage.setItem('gajiFinal',JSON.stringify(list)); render(); return;
@@ -114,29 +110,25 @@ function isiAuto(){
     {nama:'SALMAH BINTI HUSAIN', cat:'tetap', kasar:2000, jenis:'salmah'},
     {nama:'SINAR SURIA BINTI BAHARUM', cat:'tetap', kasar:1700, jenis:'biasa'},
   ];
-  data.forEach(w=>{ let d=kiraDariData(w.cat, w.kasar, 'tetap', w.jenis, false); list.push({nama:w.nama, cat:w.cat, bulan, ...d}); });
+  data.forEach(w=>{ let d=kiraDariData(w.cat, w.kasar, 'tetap', w.jenis); list.push({nama:w.nama, cat:w.cat, bulan, ...d}); });
   localStorage.setItem('gajiFinal',JSON.stringify(list)); render();
 }
 function simpanGajiBaru(i, nilaiBaru){
   let w=list[i]; let baru=parseFloat(nilaiBaru); if(isNaN(baru)||baru<0){render(); return;}
-  let d=kiraDariData(w.cat, baru, w.status, w.jenis, w.lindung||false);
+  let d=kiraDariData(w.cat, baru, w.status, w.jenis);
   list[i]={...w, ...d}; localStorage.setItem('gajiFinal',JSON.stringify(list)); render();
 }
 function simpanHariBaru(i, nilaiBaru){
   let w=list[i]; let hariBaru=parseFloat(nilaiBaru); if(isNaN(hariBaru)||hariBaru<0||hariBaru>31){render(); return;}
-  let d=kiraDariData('hari', hariBaru*68, w.status, w.jenis, w.lindung||false);
+  let d=kiraDariData('hari', hariBaru*68, w.status, w.jenis);
   list[i]={...w, ...d}; localStorage.setItem('gajiFinal',JSON.stringify(list)); render();
 }
 function simpanJamBaru(i, nilaiBaru){
   let w=list[i]; let jamBaru=parseFloat(nilaiBaru); if(isNaN(jamBaru)||jamBaru<0){render(); return;}
-  let d=kiraDariData('jam', jamBaru*8.5, w.status, w.jenis, false);
+  let d=kiraDariData('jam', jamBaru*8.5, w.status, w.jenis);
   list[i]={...w, ...d}; localStorage.setItem('gajiFinal',JSON.stringify(list)); render();
 }
-function toggleLindungPekerja(i){
-  let w=list[i]; let d=kiraDariData(w.cat, w.kasar, w.status, w.jenis, !w.lindung);
-  list[i]={...w, ...d}; localStorage.setItem('gajiFinal',JSON.stringify(list)); render();
-}
-function render(){let div=document.getElementById('list'); let bulan=document.getElementById('bulan').value; let f=list.filter(x=>x.bulan==bulan); if(!f.length){div.innerHTML='<p style="color:#888;text-align:center">Belum ada pekerja. Tekan AUTO untuk ikut bulan lepas.</p>'; document.getElementById('sumBox').style.display='none'; document.getElementById('stickyTotal').style.display='none'; return;} let out='',sP=0,sB=0,sKwsp=0,sSoc=0,sEis=0,sLind=0,sOn=0,sBersih=0,sT=0; f.forEach(w=>{let ri=list.indexOf(w); sP+=w.totalP; sB+=w.totalB; sKwsp+=w.pKwsp+w.bKwsp; sSoc+=w.pSocso+w.bSocso; sEis+=w.pEis+w.bEis; sLind+=(w.pLindung||0); if(w.status=='oncall'||w.cat=='jam') sOn+=w.kos; sBersih+=w.bersih; sT+=w.kos; let labelJenis = w.jenis=='marahaini' ? ' • MARAHAINI 9%' : w.jenis=='salmah' ? ' • SALMAH 60+ SOCSO 24.40 + EIS 0' : ''; let lindungBtn = (w.status=='tetap'&&w.cat!='jam') ? `<button class="small" style="background:${w.lindung?'#1565c0':'#999'};padding:10px 12px" onclick="toggleLindungPekerja(${ri})">🛡️ LINDUNG ${w.lindung?'ON '+rm(w.pLindung):'OFF'}</button>` : '';
+function render(){let div=document.getElementById('list'); let bulan=document.getElementById('bulan').value; let f=list.filter(x=>x.bulan==bulan); if(!f.length){div.innerHTML='<p style="color:#888;text-align:center">Belum ada pekerja. Tekan AUTO untuk ikut bulan lepas.</p>'; document.getElementById('sumBox').style.display='none'; document.getElementById('stickyTotal').style.display='none'; return;} let out='',sP=0,sB=0,sKwsp=0,sSoc=0,sEis=0,sLind=0,sOn=0,sBersih=0,sT=0; f.forEach(w=>{let ri=list.indexOf(w); sP+=w.totalP; sB+=w.totalB; sKwsp+=w.pKwsp+w.bKwsp; sSoc+=w.pSocso+w.bSocso+w.pLindung; sEis+=w.pEis+w.bEis; sLind+=(w.pLindung||0); if(w.status=='oncall'||w.cat=='jam') sOn+=w.kos; sBersih+=w.bersih; sT+=w.kos; let labelJenis = w.jenis=='marahaini' ? ' • MARAHAINI 9%' : w.jenis=='salmah' ? ' • SALMAH 60+ Jenis Kedua SOCSO Bos RM24.40 + EIS 0' : '';
   let editBox='';
   if(w.cat=='tetap'){
     editBox=`<div class="edit-gaji"><label>✏️ Edit Gaji Kat Sini:</label><input type="number" value="${w.kasar}" onchange="simpanGajiBaru(${ri}, this.value)"></div>`;
@@ -145,7 +137,7 @@ function render(){let div=document.getElementById('list'); let bulan=document.ge
   } else if(w.cat=='jam'){
     editBox=`<div class="edit-hari"><label>✏️ Edit Jam Kat Sini:</label><input type="number" step="0.5" value="${Math.round(w.kasar/8.5*100)/100}" onchange="simpanJamBaru(${ri}, this.value)"></div><div style="font-size:12px;color:#777;margin-top:4px">Gaji sekarang: ${rm(w.kasar)}</div>`;
   }
-  if(w.status=='oncall'||w.cat=='jam'){out+='<div class="worker" style="border-left:5px solid #ff9800"><div style="display:flex;justify-content:space-between"><b>'+w.nama.toUpperCase()+' 🕐 ON-CALL / JAM</b><span>'+w.kiraText+'</span></div>'+editBox+'<div style="background:#fff3e0;padding:8px;border-radius:8px;margin-top:8px;text-align:center">Takde Potongan • Gaji Bersih = <b>'+rm(w.bersih)+'</b></div><div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="small" style="background:#e53935" onclick="buang('+ri+')">Buang</button></div></div>';} else {out+='<div class="worker"><div style="display:flex;justify-content:space-between"><b>'+w.nama.toUpperCase()+' ✅ TETAP'+labelJenis+'</b><span>'+w.kiraText+'</span></div>'+editBox+'<div class="wsplit"><div class="wp"><b>🙋 PEKERJA</b><br>KWSP '+rm(w.pKwsp)+(w.jenis=='marahaini'?' (9%)':' (11%)')+'<br>SOCSO '+rm(w.pSocso)+'<br>EIS '+rm(w.pEis)+'<br>LINDUNG '+rm(w.pLindung||0)+(w.lindung?' (ON)':' (OFF)')+'<br><b>Total: '+rm(w.totalP)+'</b></div><div class="wb"><b>🏢 BOS</b><br>KWSP '+rm(w.bKwsp)+'<br>SOCSO '+rm(w.bSocso)+'<br>EIS '+rm(w.bEis)+'<br>LINDUNG RM0<br><b>Total: '+rm(w.totalB)+'</b></div></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap;gap:6px"><span>Bersih: <b>'+rm(w.bersih)+'</b> | Keluar Bos: <b>'+rm(w.kos)+'</b></span><div style="display:flex;gap:6px;flex-wrap:wrap">'+lindungBtn+'<button class="small" style="background:#e53935" onclick="buang('+ri+')">Buang</button></div></div></div>';}}); div.innerHTML=out; document.getElementById('sumBox').style.display='block'; document.getElementById('sumP').innerText=rm(sP); document.getElementById('sumB').innerText=rm(sB); document.getElementById('sumKwsp').innerText=rm(sKwsp); document.getElementById('sumSocso').innerText=rm(sSoc); document.getElementById('sumEis').innerText=rm(sEis); document.getElementById('sumLindung').innerText=rm(sLind); document.getElementById('sumOncall').innerText=rm(sOn); document.getElementById('sumBersih').innerText=rm(sBersih); document.getElementById('sumTotal').innerText=rm(sT); document.getElementById('stickyTotal').style.display='block'; document.getElementById('stickyLabel').innerText='TOTAL '+bulan+' - Gaji Bersih'; document.getElementById('stickyBersih').innerText=rm(sBersih); document.getElementById('stickyKwsp').innerText=rm(sKwsp); document.getElementById('stickyLindung').innerText=rm(sLind); document.getElementById('stickyTotalAmt').innerText=rm(sT);}
+  if(w.status=='oncall'||w.cat=='jam'){out+='<div class="worker" style="border-left:5px solid #ff9800"><div style="display:flex;justify-content:space-between"><b>'+w.nama.toUpperCase()+' 🕐 ON-CALL / JAM</b><span>'+w.kiraText+'</span></div>'+editBox+'<div style="background:#fff3e0;padding:8px;border-radius:8px;margin-top:8px;text-align:center">Takde Potongan • Gaji Bersih = <b>'+rm(w.bersih)+'</b></div><div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="small" style="background:#e53935" onclick="buang('+ri+')">Buang</button></div></div>';} else {out+='<div class="worker"><div style="display:flex;justify-content:space-between"><b>'+w.nama.toUpperCase()+' ✅ TETAP'+labelJenis+'</b><span>'+w.kiraText+'</span></div>'+editBox+'<div class="wsplit"><div class="wp"><b>🙋 PEKERJA</b><br>KWSP '+rm(w.pKwsp)+(w.jenis=='marahaini'?' (9%)':' (11%)')+'<br>SOCSO Keilatan '+rm(w.pSocso)+'<br>EIS '+rm(w.pEis)+'<br>LINDUNG / SKBBK '+rm(w.pLindung||0)+' (Wajib Jadual Baharu)<br><b>Total: '+rm(w.totalP)+'</b></div><div class="wb"><b>🏢 BOS</b><br>KWSP '+rm(w.bKwsp)+'<br>SOCSO '+rm(w.bSocso)+'<br>EIS '+rm(w.bEis)+'<br>LINDUNG / SKBBK RM0<br><b>Total: '+rm(w.totalB)+'</b></div></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap;gap:6px"><span>Bersih: <b>'+rm(w.bersih)+'</b> | Keluar Bos: <b>'+rm(w.kos)+'</b></span><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="small" style="background:#e53935" onclick="buang('+ri+')">Buang</button></div></div></div>';}}); div.innerHTML=out; document.getElementById('sumBox').style.display='block'; document.getElementById('sumP').innerText=rm(sP); document.getElementById('sumB').innerText=rm(sB); document.getElementById('sumKwsp').innerText=rm(sKwsp); document.getElementById('sumSocso').innerText=rm(sSoc); document.getElementById('sumEis').innerText=rm(sEis); document.getElementById('sumLindung').innerText=rm(sLind); document.getElementById('sumOncall').innerText=rm(sOn); document.getElementById('sumBersih').innerText=rm(sBersih); document.getElementById('sumTotal').innerText=rm(sT); document.getElementById('stickyTotal').style.display='block'; document.getElementById('stickyLabel').innerText='TOTAL '+bulan+' - Gaji Bersih'; document.getElementById('stickyBersih').innerText=rm(sBersih); document.getElementById('stickyKwsp').innerText=rm(sKwsp); document.getElementById('stickyLindung').innerText=rm(sLind); document.getElementById('stickyTotalAmt').innerText=rm(sT);}
 function buang(i){if(!confirm('Buang?'))return; list.splice(i,1); localStorage.setItem('gajiFinal',JSON.stringify(list)); render();}
 function padamSemua(){if(!confirm('Padam semua bulan ni?'))return; let b=document.getElementById('bulan').value; list=list.filter(x=>x.bulan!=b); localStorage.setItem('gajiFinal',JSON.stringify(list)); render();}
 document.getElementById('bulan').addEventListener('change',render); render();
