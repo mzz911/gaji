@@ -34,6 +34,9 @@ label{font-size:12px;color:#666;display:block;margin:10px 0 4px}input,select,tex
 .row{display:flex;gap:10px}.row>*{flex:1}
 button{border:0;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600;cursor:pointer}
 .btn{background:#111;color:#fff;width:100%}.btn2{background:#eef0f2;color:#111}.btn2.on{background:#111;color:#fff}
+.swipeRow{position:relative;overflow:hidden;border-radius:14px;background:#fff}
+.swipeDel{position:absolute;right:0;top:0;bottom:0;width:88px;background:#d92d20;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;z-index:1;border:none;border-radius:0}
+.swipeInner{position:relative;z-index:2;background:#fff;transition:transform .18s ease;touch-action:pan-y}
 .btnSmall{padding:8px 10px;font-size:12px}
 .muted{color:#666;font-size:12px}.green{color:#137333}.red{color:#c00}
 .hidden{display:none!important}.flex{display:flex;gap:8px;align-items:center}
@@ -72,33 +75,28 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
 <div class="notice">💡 <b>Cara baru:</b> Semua kira gaji dalam tab <b>Gaji</b> je. Tekan nama pekerja → edit Hari / OT kat situ → Simpan. Takde lagi Kira Gaji asing dengan Kira Semua asing.</div>
 <div id="v-gaji">
   <div class="card">
-    <div class="monthBar"><button onclick="shiftMonth(-1)">‹</button><div class="mid"><b id="g-monthLabel">Disember 2026</b><span id="g-subLabel">9 pekerja • 0 dibayar</span></div><button onclick="shiftMonth(1)">›</button></div>
+    <div class="monthBar"><button onclick="shiftMonth(-1)">‹</button><div class="mid"><b id="g-monthLabel">Disember 2026</b><span id="g-subLabel">0 rekod • 0 dibayar</span></div><button onclick="shiftMonth(1)">›</button></div>
     <div class="hidden"><select id="g-month" onchange="onMonthChange()"><option value="0">Semua Bulan</option><option value="1">Januari</option><option value="2">Februari</option><option value="3">Mac</option><option value="4">April</option><option value="5">Mei</option><option value="6">Jun</option><option value="7">Julai</option><option value="8">Ogos</option><option value="9">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12" selected="">Disember</option></select><input id="g-year" value="2026" inputmode="numeric" oninput="onMonthChange()"></div>
-    <div style="margin-top:10px"><button class="btn2 btnSmall" id="g-allBtn" onclick="toggleGajiAll()">Semua Bulan</button></div>
-    <div class="sumGrid"><div class="sum"><span>Gaji Bersih</span><b id="g-net">RM 15522.55</b></div><div class="sum"><span>Kos Majikan</span><b id="g-cost">RM 19800.70</b></div><div class="sum"><span>Dibayar</span><b id="g-paid">0 / 9</b></div></div>
+    <div class="row" style="margin-top:10px"><div><button class="btn2 btnSmall" id="g-allBtn" onclick="toggleGajiAll()">Semua Bulan</button></div><div><label>Pekerja</label><select id="g-emp" onchange="render()"><option value="all">Semua Pekerja</option><option value="e1">ASIAH BINTI MURAD</option><option value="e7">MOHAMAD HAZWAN AFIQ BIN SHAHAROM PARITH</option><option value="e2">NURUL AKHMA BINTI NURI</option><option value="e3">MUHAMAD ZUKI BIN ZAINON</option><option value="e4">MUHAMAD SARIMAN BIN ZAINON</option><option value="e5">MARAHAINI BINTI ZAINON</option><option value="e6">NOR FATIN SYAFIAH BINTI SHAHAROM PARITH</option><option value="e8">SALMAH BINTI HUSAIN</option><option value="e9">SINAR SURIA BINTI BAHARUM</option></select></div></div>
+    <div class="sumGrid"><div class="sum"><span>Gaji Bersih</span><b id="g-net">RM 0.00</b></div><div class="sum"><span>Kos Majikan</span><b id="g-cost">RM 0.00</b></div><div class="sum"><span>Dibayar</span><b id="g-paid">0 / 0</b></div></div>
     <div class="progress"><i id="g-prog" style="width:0%"></i></div>
-
   </div>
-  <div id="gajiList"><div class="payCard"><div class="payTop" onclick="toggleExpand('e1')"><div class="avatar hari">AB</div><div class="payInfo"><b>ASIAH BINTI MURAD</b><small>Ikut Hari RM 68.00/hari • Kasar RM 0.00</small></div><div class="payNet"><b>RM 0.00</b><span class="badge belum">Belum</span></div><div style="font-size:18px;color:#999">▸</div></div>
-    
-    </div><div class="payCard"><div class="payTop" onclick="toggleExpand('e7')"><div class="avatar hari">MH</div><div class="payInfo"><b>MOHAMAD HAZWAN AFIQ BIN SHAHAROM PARITH</b><small>Ikut Hari RM 68.00/hari • Kasar RM 0.00</small></div><div class="payNet"><b>RM 0.00</b><span class="badge belum">Belum</span></div><div style="font-size:18px;color:#999">▸</div></div>
-    
-    </div><div class="payCard"><div class="payTop" onclick="toggleExpand('e2')"><div class="avatar tetap">NA</div><div class="payInfo"><b>NURUL AKHMA BINTI NURI</b><small>Gaji Tetap RM 2500.00 • Kasar RM 2500.00</small></div><div class="payNet"><b>RM 2189.50</b><span class="badge belum">Belum</span></div><div style="font-size:18px;color:#999">▸</div></div>
-    
-    </div><div class="payCard"><div class="payTop" onclick="toggleExpand('e3')"><div class="avatar tetap">MZ</div><div class="payInfo"><b>MUHAMAD ZUKI BIN ZAINON</b><small>Gaji Tetap RM 3500.00 • Kasar RM 3500.00</small></div><div class="payNet"><b>RM 3065.00</b><span class="badge belum">Belum</span></div><div style="font-size:18px;color:#999">▸</div></div>
-    
-    </div><div class="payCard"><div class="payTop" onclick="toggleExpand('e4')"><div class="avatar tetap">MS</div><div class="payInfo"><b>MUHAMAD SARIMAN BIN ZAINON</b><small>Gaji Tetap RM 3500.00 • Kasar RM 3500.00</small></div><div class="payNet"><b>RM 3065.00</b><span class="badge belum">Belum</span></div><div style="font-size:18px;color:#999">▸</div></div>
-    
-    </div><div class="payCard"><div class="payTop" onclick="toggleExpand('e5')"><div class="avatar tetap">MB</div><div class="payInfo"><b>MARAHAINI BINTI ZAINON</b><small>Gaji Tetap RM 2500.00 • Kasar RM 2500.00</small></div><div class="payNet"><b>RM 2239.50</b><span class="badge belum">Belum</span></div><div style="font-size:18px;color:#999">▸</div></div>
-    
-    </div><div class="payCard"><div class="payTop" onclick="toggleExpand('e6')"><div class="avatar tetap">NF</div><div class="payInfo"><b>NOR FATIN SYAFIAH BINTI SHAHAROM PARITH</b><small>Gaji Tetap RM 1700.00 • Kasar RM 1700.00</small></div><div class="payNet"><b>RM 1489.10</b><span class="badge belum">Belum</span></div><div style="font-size:18px;color:#999">▸</div></div>
-    
-    </div><div class="payCard"><div class="payTop" onclick="toggleExpand('e8')"><div class="avatar tetap">SB</div><div class="payInfo"><b>SALMAH BINTI HUSAIN</b><small>Gaji Tetap RM 2000.00 • Kasar RM 2000.00</small></div><div class="payNet"><b>RM 1985.35</b><span class="badge belum">Belum</span></div><div style="font-size:18px;color:#999">▸</div></div>
-    
-    </div><div class="payCard"><div class="payTop" onclick="toggleExpand('e9')"><div class="avatar tetap">SS</div><div class="payInfo"><b>SINAR SURIA BINTI BAHARUM</b><small>Gaji Tetap RM 1700.00 • Kasar RM 1700.00</small></div><div class="payNet"><b>RM 1489.10</b><span class="badge belum">Belum</span></div><div style="font-size:18px;color:#999">▸</div></div>
-    
-    </div></div>
-  <div class="card" id="g-saveCard"><div id="g-total"><div class="total"><span>Total Kasar Semua</span><span>RM 17400.00</span></div><div class="kv"><span>Total Bersih Semua</span><b>RM 15522.55</b></div><div class="kv"><span>Kos Majikan Semua</span><b>RM 19800.70</b></div><div class="muted" style="margin-top:6px">Tekan nama pekerja untuk edit. Lepas puas hati, tekan Simpan Semua.</div></div><div style="height:10px"></div><button class="btn" id="g-saveBtn" onclick="saveBulk()" style="">Simpan Semua</button><div style="height:8px"></div><button class="btn btn2" onclick="show('sejarah')">Tengok Sejarah →</button></div>
+  <div class="card hidden" id="gajiFormCard">
+    <h2 id="gf-title" style="margin:0 0 10px">Tambah Gaji</h2>
+    <input type="hidden" id="gf-id">
+    <label>Pekerja</label><select id="gf-emp" onchange="onGfEmpChange()"></select>
+    <div class="row"><div><label id="gf-qtyLabel">Hari</label><input id="gf-qty" inputmode="decimal" oninput="updateGfPreview()"></div><div><label>Gaji / Kadar (RM)</label><input id="gf-rate" inputmode="decimal" oninput="updateGfPreview()"></div></div>
+    <div class="row"><div><label>OT</label><input id="gf-ot" inputmode="decimal" oninput="updateGfPreview()"></div><div><label>Elaun</label><input id="gf-all" inputmode="decimal" oninput="updateGfPreview()"></div></div>
+    <div class="row"><div><label>Bonus</label><input id="gf-bonus" inputmode="decimal" oninput="updateGfPreview()"></div><div><label>Advance</label><input id="gf-adv" inputmode="decimal" oninput="updateGfPreview()"></div></div>
+    <label>Potongan Lain</label><input id="gf-other" inputmode="decimal" oninput="updateGfPreview()">
+    <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="gf-lindung" checked="" style="width:auto" onchange="updateGfPreview()"> Lindung / SKBBK pekerja ni</label>
+    <label style="display:flex;gap:8px;align-items:center;margin-top:6px" id="gf-hourlyWrap" class="hidden"><input type="checkbox" id="gf-hourly" style="width:auto" onchange="updateGfPreview()"> Kira potongan gaji jam ni</label>
+    <label style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="gf-paid" style="width:auto"> Tanda Dibayar</label>
+    <div id="gf-preview" style="margin-top:10px"></div>
+    <div style="height:10px"></div><button class="btn" onclick="saveGajiForm()">Simpan Gaji</button><div style="height:8px"></div><button class="btn btn2" onclick="closeGajiForm()">Batal</button>
+  </div>
+  <div id="gajiList"><div class="card"><p class="muted">Tiada gaji untuk Disember 2026. Tekan + Add Gaji atau + Add All kat bawah.</p></div></div>
+  <div class="card" id="g-addCard" style="display: block;"><div class="row"><button class="btn" onclick="openAddGaji()">+ Add Gaji</button><button class="btn btn2" onclick="addAllGaji()">+ Add All (9 Pekerja)</button></div><p class="muted" id="g-addHint" style="margin:8px 0 0">Add Gaji untuk sorang. Add All untuk tambah semua 9 pekerja bulan ni sekali gus, lepas tu tekan nama untuk isi Hari / betulkan.</p></div>
 </div>
 <div id="v-pekerja" class="hidden">
   <div class="card"><div class="flex" style="justify-content:space-between"><h2 style="margin:0">Pekerja</h2><button class="btn2 btnSmall" onclick="toggleEmpForm()">+ Tambah Pekerja</button></div>
@@ -115,9 +113,9 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
 </div>
 <div id="v-majikan" class="hidden">
   <div class="card"><h2>Profil Majikan / Kedai</h2><label>Nama Kedai</label><input id="s-shop"><label>Alamat</label><textarea id="s-addr" rows="2"></textarea><label>No. Telefon</label><input id="s-phone"><label>Nama Pemilik</label><input id="s-owner"><div style="height:10px"></div><button class="btn" onclick="saveShop()">Simpan Profil</button></div>
-  <div class="card"><h2>Caruman Majikan - <span id="mj-monthLabel">Disember 2026</span></h2><p class="muted">Dari kiraan kat tab Gaji bulan ni. Tekan ‹ › kat tab Gaji untuk tukar bulan. Kalau belum tekan Simpan kat tab Gaji, ni anggaran live.</p>
-    <div class="sumGrid"><div class="sum"><span>Kos Majikan</span><b id="mj-cost">RM 19800.70</b></div><div class="sum"><span>Caruman Majikan</span><b id="mj-caruman">RM 2400.70</b></div><div class="sum"><span>Gaji Kasar</span><b id="mj-gross">RM 17400.00</b></div></div>
-    <div style="height:10px"></div><div id="mj-list"><div class="emp"><b>ASIAH BINTI MURAD</b><small>Kasar RM 0.00 • Bersih RM 0.00</small><div class="kv"><span>KWSP Majikan</span><b>RM 0.00</b></div><div class="kv"><span>SOCSO Majikan</span><b>RM 0.00</b></div><div class="kv"><span>EIS Majikan</span><b>RM 0.00</b></div><div class="kv"><span>Caruman</span><b>RM 0.00</b></div><div class="kvTotal"><span>Kos Majikan</span><b>RM 0.00</b></div></div><div class="emp"><b>MOHAMAD HAZWAN AFIQ BIN SHAHAROM PARITH</b><small>Kasar RM 0.00 • Bersih RM 0.00</small><div class="kv"><span>KWSP Majikan</span><b>RM 0.00</b></div><div class="kv"><span>SOCSO Majikan</span><b>RM 0.00</b></div><div class="kv"><span>EIS Majikan</span><b>RM 0.00</b></div><div class="kv"><span>Caruman</span><b>RM 0.00</b></div><div class="kvTotal"><span>Kos Majikan</span><b>RM 0.00</b></div></div><div class="emp"><b>NURUL AKHMA BINTI NURI</b><small>Kasar RM 2500.00 • Bersih RM 2189.50</small><div class="kv"><span>KWSP Majikan</span><b>RM 325.00</b></div><div class="kv"><span>SOCSO Majikan</span><b>RM 42.85</b></div><div class="kv"><span>EIS Majikan</span><b>RM 4.90</b></div><div class="kv"><span>Caruman</span><b>RM 372.75</b></div><div class="kvTotal"><span>Kos Majikan</span><b>RM 2872.75</b></div></div><div class="emp"><b>MUHAMAD ZUKI BIN ZAINON</b><small>Kasar RM 3500.00 • Bersih RM 3065.00</small><div class="kv"><span>KWSP Majikan</span><b>RM 455.00</b></div><div class="kv"><span>SOCSO Majikan</span><b>RM 60.35</b></div><div class="kv"><span>EIS Majikan</span><b>RM 6.90</b></div><div class="kv"><span>Caruman</span><b>RM 522.25</b></div><div class="kvTotal"><span>Kos Majikan</span><b>RM 4022.25</b></div></div><div class="emp"><b>MUHAMAD SARIMAN BIN ZAINON</b><small>Kasar RM 3500.00 • Bersih RM 3065.00</small><div class="kv"><span>KWSP Majikan</span><b>RM 455.00</b></div><div class="kv"><span>SOCSO Majikan</span><b>RM 60.35</b></div><div class="kv"><span>EIS Majikan</span><b>RM 6.90</b></div><div class="kv"><span>Caruman</span><b>RM 522.25</b></div><div class="kvTotal"><span>Kos Majikan</span><b>RM 4022.25</b></div></div><div class="emp"><b>MARAHAINI BINTI ZAINON</b><small>Kasar RM 2500.00 • Bersih RM 2239.50</small><div class="kv"><span>KWSP Majikan</span><b>RM 325.00</b></div><div class="kv"><span>SOCSO Majikan</span><b>RM 42.85</b></div><div class="kv"><span>EIS Majikan</span><b>RM 4.90</b></div><div class="kv"><span>Caruman</span><b>RM 372.75</b></div><div class="kvTotal"><span>Kos Majikan</span><b>RM 2872.75</b></div></div><div class="emp"><b>NOR FATIN SYAFIAH BINTI SHAHAROM PARITH</b><small>Kasar RM 1700.00 • Bersih RM 1489.10</small><div class="kv"><span>KWSP Majikan</span><b>RM 221.00</b></div><div class="kv"><span>SOCSO Majikan</span><b>RM 28.85</b></div><div class="kv"><span>EIS Majikan</span><b>RM 3.30</b></div><div class="kv"><span>Caruman</span><b>RM 253.15</b></div><div class="kvTotal"><span>Kos Majikan</span><b>RM 1953.15</b></div></div><div class="emp"><b>SALMAH BINTI HUSAIN</b><small>Kasar RM 2000.00 • Bersih RM 1985.35</small><div class="kv"><span>KWSP Majikan</span><b>RM 80.00</b></div><div class="kv"><span>SOCSO Majikan</span><b>RM 24.40</b></div><div class="kv"><span>EIS Majikan</span><b>RM 0.00</b></div><div class="kv"><span>Caruman</span><b>RM 104.40</b></div><div class="kvTotal"><span>Kos Majikan</span><b>RM 2104.40</b></div></div><div class="emp"><b>SINAR SURIA BINTI BAHARUM</b><small>Kasar RM 1700.00 • Bersih RM 1489.10</small><div class="kv"><span>KWSP Majikan</span><b>RM 221.00</b></div><div class="kv"><span>SOCSO Majikan</span><b>RM 28.85</b></div><div class="kv"><span>EIS Majikan</span><b>RM 3.30</b></div><div class="kv"><span>Caruman</span><b>RM 253.15</b></div><div class="kvTotal"><span>Kos Majikan</span><b>RM 1953.15</b></div></div></div><div id="mj-total"><div class="total"><span>Jumlah Kos Majikan</span><span>RM 19800.70</span></div><div class="muted">KWSP Majikan: RM 2082.00 • SOCSO Majikan: RM 288.50 • EIS Majikan: RM 30.20 • Jumlah Caruman: RM 2400.70</div></div>
+  <div class="card"><h2>Caruman Majikan - <span id="mj-monthLabel">Disember 2026</span></h2><p class="muted">Dari rekod yang dah Simpan kat tab Gaji bulan ni. Tekan ‹ › kat tab Gaji untuk tukar bulan.</p>
+    <div class="sumGrid"><div class="sum"><span>Kos Majikan</span><b id="mj-cost">RM 0.00</b></div><div class="sum"><span>Caruman Majikan</span><b id="mj-caruman">RM 0.00</b></div><div class="sum"><span>Gaji Kasar</span><b id="mj-gross">RM 0.00</b></div></div>
+    <div style="height:10px"></div><div id="mj-list"><p class="muted">Tiada rekod Simpan untuk bulan ni. Tambah gaji kat tab Gaji dulu.</p></div><div id="mj-total"><div class="total"><span>Jumlah Kos Majikan</span><span>RM 0.00</span></div><div class="muted">KWSP Majikan: RM 0.00 • SOCSO Majikan: RM 0.00 • EIS Majikan: RM 0.00 • Jumlah Caruman: RM 0.00</div></div>
   </div>
   <div class="card"><h2>Setahun - Caruman Majikan</h2><p class="muted">Dari rekod yang dah Simpan je. Kalau bulan tu belum Simpan, tak masuk sini.</p>
     <label>Tahun</label><input id="mj-year" value="2026" inputmode="numeric" oninput="render()">
@@ -135,16 +133,6 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
   </div>
   <div class="card"><h2>Contoh Cepat</h2><p class="muted" style="line-height:1.7">27 hari x RM68 = RM1836 → KWSP pekerja RM203, majikan RM240.<br>26.5 x RM68 = RM1802 → KWSP pekerja RM201, majikan RM237.</p><div class="flex"><button class="btn2 btnSmall" onclick="document.getElementById('checkGross').value='1836';render()">1836</button><button class="btn2 btnSmall" onclick="document.getElementById('checkGross').value='1802';render()">1802</button><button class="btn2 btnSmall" onclick="document.getElementById('checkGross').value='2500';document.getElementById('checkRate').value='9';render()">2500 (9%)</button><button class="btn2 btnSmall" onclick="document.getElementById('checkGross').value='3500';document.getElementById('checkRate').value='11';render()">3500</button></div></div>
 </div>
-<div id="v-sejarah" class="hidden">
-  <div class="card"><h2>Sejarah Gaji</h2>
-    <div class="seg" style="margin-bottom:10px"><button id="seg-bulan" class="on" onclick="setHistMode('bulan')">Ikut Bulan</button><button id="seg-tahun" onclick="setHistMode('tahun')">Ikut Tahun</button></div>
-    <label>Pekerja</label><select id="h-emp" onchange="render()"><option value="all">Semua Pekerja</option><option value="e1">ASIAH BINTI MURAD</option><option value="e7">MOHAMAD HAZWAN AFIQ BIN SHAHAROM PARITH</option><option value="e2">NURUL AKHMA BINTI NURI</option><option value="e3">MUHAMAD ZUKI BIN ZAINON</option><option value="e4">MUHAMAD SARIMAN BIN ZAINON</option><option value="e5">MARAHAINI BINTI ZAINON</option><option value="e6">NOR FATIN SYAFIAH BINTI SHAHAROM PARITH</option><option value="e8">SALMAH BINTI HUSAIN</option><option value="e9">SINAR SURIA BINTI BAHARUM</option></select>
-    <div class="monthBar" style="margin-top:12px"><button onclick="shiftHistMonth(-1)">‹</button><div class="mid"><b id="h-monthLabel">Disember 2026</b><span id="h-subLabel">Pekerja • 0 rekod</span></div><button onclick="shiftHistMonth(1)">›</button></div>
-    <div class="hidden"><div id="h-monthWrap"><select id="h-month" onchange="render()"><option value="0">Semua Bulan</option><option value="1">Januari</option><option value="2">Februari</option><option value="3">Mac</option><option value="4">April</option><option value="5">Mei</option><option value="6">Jun</option><option value="7">Julai</option><option value="8">Ogos</option><option value="9">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12" selected="">Disember</option></select></div><input id="h-year" value="2026" inputmode="numeric" oninput="render()"></div>
-    <div style="margin-top:10px" id="h-allWrap"><button class="btn2 btnSmall" id="h-allBtn" onclick="toggleHistAll()">Semua Bulan</button></div>
-    <div id="histList"><p class="muted">Tiada rekod untuk pilihan ni.</p></div><div id="histTotal"><div class="total"><span>Jumlah Bersih</span><span>RM 0.00</span></div><div class="muted">KWSP Pekerja: RM 0.00 • KWSP Majikan: RM 0.00 • Total KWSP: RM 0.00</div></div>
-  </div>
-</div>
 <div id="v-tetapan" class="hidden">
   <div class="card"><h2>Data</h2><p class="muted">Data simpan dalam phone ni je.</p><button class="btn btn2" onclick="resetAll()">Reset Semua Data</button><div style="height:8px"></div><button class="btn btn2" onclick="loadDefault()">Muat Semula 9 Pekerja Asal</button></div>
   <div class="card"><h2>Cara Kira</h2><p style="font-size:13px;line-height:1.7">KWSP ikut Jadual Ketiga 1 Okt 2025. SOCSO ikut Jadual Akta 4 termasuk SKBBK. EIS ikut Jadual Akta 800. Lindung = SKBBK, dah termasuk dalam SOCSO, tak tolak dua kali.</p></div>
@@ -155,7 +143,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
 <button onclick="show('pekerja')" id="n-pekerja"><span>👥</span>Pekerja</button>
 <button onclick="show('majikan')" id="n-majikan"><span>🏪</span>Majikan</button>
 <button onclick="show('kalkulator')" id="n-kalkulator"><span>🔢</span>Kalkulator</button>
-<button onclick="show('sejarah')" id="n-sejarah"><span>🧾</span>Sejarah</button>
+
 </nav>
 <div id="slipModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;padding:16px;overflow:auto"><div class="card" style="max-width:560px;margin:20px auto"><div class="flex" style="justify-content:space-between"><h2>Slip Gaji</h2><button class="btn2 btnSmall" onclick="closeSlip()">Tutup ✕</button></div><div id="slipBody"></div></div></div>
 <script>
@@ -226,61 +214,138 @@ function bulkSlipHTML(e,d,r){
   return `<div class="kv"><span>Gaji Kasar</span><b>${fmt(r.gross)}</b></div><div class="kvSub">${qtyTxt}</div><div class="kv"><span>KWSP</span><b>${fmt(r.c.kwsp)}</b></div><div class="kv"><span>SOCSO</span><b>${fmt(r.c.socso)}</b></div><div class="kvSub">Termasuk Lindung ${fmt(r.c.skbbk)}</div><div class="kv"><span>EIS</span><b>${fmt(r.c.eis)}</b></div><div class="kv"><span>Advance + Lain</span><b>${fmt(num(d.adv)+num(d.other))}</b></div><div class="kv"><span>Potongan</span><b>${fmt(r.total)}</b></div><div class="kvTotal"><span>Gaji Bersih</span><b>${fmt(r.net)}</b></div><div class="kosLine">Kos Majikan ${fmt(r.gross+r.c.kwspEmp+r.c.socsoEmp+r.c.eisEmp)}<br>KWSP ${fmt(r.c.kwspEmp)} &bull; SOCSO ${fmt(r.c.socsoEmp)} &bull; EIS ${fmt(r.c.eisEmp)}</div>`;
 }
 function initials(name){ return name.split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join(''); }
+function gEmpFilter(){ let el=document.getElementById('g-emp'); return el?el.value:'all'; }
 function renderGaji(){
-  if(Object.keys(BULK).length===0) bulkLoad();
   let m=curMonth(), y=curYear();
-  if(m===0){
-    let yearRows=S.payrolls.filter(p=>p.year===y).sort((a,b)=>(a.month-b.month)||a.employeeName.localeCompare(b.employeeName));
-    let tGross=yearRows.reduce((a,p)=>a+p.gross,0), tNet=yearRows.reduce((a,p)=>a+p.net,0), tCost=yearRows.reduce((a,p)=>a+p.gross+p.kwspEmployer+p.socsoEmployer+p.eisEmployer,0), paid=yearRows.filter(p=>p.status==='dibayar').length;
-    document.getElementById('g-monthLabel').textContent='Semua Bulan '+y;
-    document.getElementById('g-subLabel').textContent=yearRows.length+' rekod setahun \u2022 '+paid+' dibayar';
-    document.getElementById('g-net').textContent=fmt(tNet);
-    document.getElementById('g-cost').textContent=fmt(tCost);
-    document.getElementById('g-paid').textContent=paid+' / '+yearRows.length;
-    document.getElementById('g-prog').style.width=(yearRows.length?Math.round(paid/yearRows.length*100):0)+'%';
-    let _sb=document.getElementById('g-saveBtn'); if(_sb) _sb.style.display='none'; let _ab=document.getElementById('g-allBtn'); if(_ab){ _ab.classList.add('on'); _ab.textContent='Semua Bulan \u2022 ON - Tekan untuk balik ke sebulan'; }
-    document.getElementById('g-total').innerHTML=`<div class="total"><span>Total Kasar ${y}</span><span>${fmt(tGross)}</span></div><div class="kv"><span>Total Bersih ${y}</span><b>${fmt(tNet)}</b></div><div class="kv"><span>Kos Majikan ${y}</span><b>${fmt(tCost)}</b></div><div class="muted" style="margin-top:6px">Tunjuk rekod yang dah Simpan je. Pilih satu bulan kat atas untuk kira & edit gaji, atau tekan Slip kat bulan tu untuk tengok slip.</div>`;
-    let wrap=document.getElementById('gajiList'); if(wrap){
-      wrap.innerHTML=sortEmps(S.employees).map(e=>{
-        let rows=yearRows.filter(p=>p.employeeId===e.id).sort((a,b)=>a.month-b.month);
-        if(!rows.length) return `<div class="payCard"><div class="payTop"><div class="avatar ${e.payType}">${initials(e.name)}</div><div class="payInfo"><b>${e.name}</b><small>Tiada rekod Simpan ${y} - pilih bulan untuk kira</small></div><div class="payNet"><b>${fmt(0)}</b><span class="badge belum">Tiada</span></div></div></div>`;
-        let tN=rows.reduce((a,p)=>a+p.net,0), tG=rows.reduce((a,p)=>a+p.gross,0);
-        let monthsHtml=rows.map(p=>`<div class="kv"><span>${MONTHS[p.month-1]} - ${p.status==='dibayar'?'Dibayar':'Belum'}</span><b>${fmt(p.net)} &nbsp;<button class="btn2 btnSmall" onclick="viewSlip('${p.id}')">Slip</button></b></div>`).join('');
-        return `<div class="payCard"><div class="payTop"><div class="avatar ${e.payType}">${initials(e.name)}</div><div class="payInfo"><b>${e.name}</b><small>${rows.length} bulan &bull; Kasar ${fmt(tG)}</small></div><div class="payNet"><b>${fmt(tN)}</b><span class="badge dibayar">${rows.length} bln</span></div></div><div class="payBody" style="display:block">${monthsHtml}<div class="kvTotal"><span>Total Bersih ${y}</span><b>${fmt(tN)}</b></div></div></div>`;
-      }).join('');
-    }
+  // Init dropdown pekerja filter
+  let gEmpEl=document.getElementById('g-emp');
+  if(gEmpEl){ let cur=gEmpEl.value||'all'; let opts='<option value="all">Semua Pekerja</option>'+sortEmps(S.employees).map(e=>`<option value="${e.id}">${e.name}</option>`).join(''); if(gEmpEl.innerHTML!==opts){ gEmpEl.innerHTML=opts; gEmpEl.value=cur; } }
+  let gEmp=gEmpFilter();
+  let rows=S.payrolls.filter(p=>(m===0||p.month===m)&&p.year===y&&(gEmp==='all'||p.employeeId===gEmp)).sort((a,b)=>(a.year-b.year)||(a.month-b.month)||a.employeeName.localeCompare(b.employeeName));
+  let tGross=rows.reduce((a,p)=>a+p.gross,0), tNet=rows.reduce((a,p)=>a+p.net,0), tCost=rows.reduce((a,p)=>a+p.gross+p.kwspEmployer+p.socsoEmployer+p.eisEmployer,0), paid=rows.filter(p=>p.status==='dibayar').length;
+  document.getElementById('g-monthLabel').textContent=(m===0?'Semua Bulan '+y:MONTHS[m-1]+' '+y);
+  document.getElementById('g-subLabel').textContent=rows.length+' rekod'+(gEmp==='all'?'':(' \u2022 '+(rows[0]?rows[0].employeeName:'Pekerja')))+' \u2022 '+paid+' dibayar';
+  document.getElementById('g-net').textContent=fmt(tNet);
+  document.getElementById('g-cost').textContent=fmt(tCost);
+  document.getElementById('g-paid').textContent=paid+' / '+rows.length;
+  document.getElementById('g-prog').style.width=(rows.length?Math.round(paid/rows.length*100):0)+'%';
+  let _ab=document.getElementById('g-allBtn'); if(_ab){ if(m===0){ _ab.classList.add('on'); _ab.textContent='Semua Bulan \u2022 ON - Tekan untuk balik ke sebulan'; } else { _ab.classList.remove('on'); _ab.textContent='Semua Bulan'; } }
+  let _add=document.getElementById('g-addCard'); if(_add) _add.style.display=(m===0?'none':'block');
+  let _hint=document.getElementById('g-addHint'); if(_hint) _hint.textContent=(m===0?'Pilih satu bulan untuk tambah gaji.':('Add Gaji untuk sorang. Add All untuk tambah semua '+S.employees.length+' pekerja bulan ni sekali gus, lepas tu tekan nama untuk isi Hari / betulkan.'));
+  let wrap=document.getElementById('gajiList'); if(!wrap) return;
+  if(!rows.length){
+    wrap.innerHTML=`<div class="card"><p class="muted">${m===0?'Tiada rekod Simpan untuk tahun '+y+'. Pilih satu bulan untuk tambah gaji.':'Tiada gaji untuk '+(MONTHS[m-1]+' '+y)+'. Tekan + Add Gaji atau + Add All kat bawah.'}</p></div>`;
     return;
   }
-  let _sb2=document.getElementById('g-saveBtn'); if(_sb2) _sb2.style.display=''; let _ab2=document.getElementById('g-allBtn'); if(_ab2){ _ab2.classList.remove('on'); _ab2.textContent='Semua Bulan'; }
-  document.getElementById('g-monthLabel').textContent=MONTHS[m-1]+' '+y;
-  let wrap=document.getElementById('gajiList'); if(!wrap) return;
-  let totGross=0, totNet=0, totCost=0, paid=0;
-  S.employees.forEach(e=>{ let d=BULK[e.id]; if(!d) return; let r=bulkCalcOne(e,d); totGross+=r.gross; totNet+=r.net; totCost+=r.gross+r.c.kwspEmp+r.c.socsoEmp+r.c.eisEmp; if(d.status==='dibayar') paid++; });
-  document.getElementById('g-subLabel').textContent=S.employees.length+' pekerja • '+paid+' dibayar';
-  document.getElementById('g-net').textContent=fmt(totNet);
-  document.getElementById('g-cost').textContent=fmt(totCost);
-  document.getElementById('g-paid').textContent=paid+' / '+S.employees.length;
-  document.getElementById('g-prog').style.width=(S.employees.length?Math.round(paid/S.employees.length*100):0)+'%';
-  document.getElementById('g-total').innerHTML=`<div class="total"><span>Total Kasar Semua</span><span>${fmt(totGross)}</span></div><div class="kv"><span>Total Bersih Semua</span><b>${fmt(totNet)}</b></div><div class="kv"><span>Kos Majikan Semua</span><b>${fmt(totCost)}</b></div><div class="muted" style="margin-top:6px">Tekan nama pekerja untuk edit. Lepas puas hati, tekan Simpan Semua.</div>`;
-  wrap.innerHTML=sortEmps(S.employees).map(e=>{
-    let d=BULK[e.id]||{qty:1,rate:e.defaultRate,ot:0,all:0,bonus:0,adv:0,other:0,status:'belum',lindung:true}; BULK[e.id]=d;
-    let r=bulkCalcOne(e,d);
-    let exists=S.payrolls.some(p=>p.employeeId===e.id&&p.month===m&&p.year===y);
-    let open=!!EXPANDED[e.id];
-    let qtyLabel=e.payType==='tetap'?'Kuantiti (Tetap = 1)':e.payType==='hari'?'Hari':'Jam';
-    let qtyPh=e.payType==='tetap'?'1':e.payType==='hari'?'cth 27 atau 26.5':'cth 160';
-    return `<div class="payCard"><div class="payTop" onclick="toggleExpand('${e.id}')"><div class="avatar ${e.payType}">${initials(e.name)}</div><div class="payInfo"><b>${e.name}</b><small>${e.payType==='tetap'?'Gaji Tetap '+fmt(e.defaultRate):e.payType==='hari'?'Ikut Hari '+fmt(e.defaultRate)+'/hari':'Ikut Jam '+fmt(e.defaultRate)+'/jam'} &bull; Kasar ${fmt(r.gross)}</small></div><div class="payNet"><b>${fmt(r.net)}</b><span class="badge ${d.status==='dibayar'?'dibayar':'belum'}">${d.status==='dibayar'?'Dibayar':'Belum'}</span></div><div style="font-size:18px;color:#999">${open?'&#9662;':'&#9656;'}</div></div>
-    ${open?`<div class="payBody">
-      <div class="chipRow"><label><input type="checkbox" ${d.lindung!==false?'checked':''} onchange="BULK['${e.id}'].lindung=this.checked;updateRow('${e.id}')"> Lindung pekerja ni</label>${e.payType==='jam'?`<label><input type="checkbox" ${d.hourlyCalc?'checked':''} onchange="BULK['${e.id}'].hourlyCalc=this.checked;updateRow('${e.id}')"> Kira potongan gaji jam ni</label><small class="muted" style="width:100%">Kalau tak tick, gaji jam auto RM0 potongan.</small>`:''}<label><input type="checkbox" ${d.status==='dibayar'?'checked':''} onchange="BULK['${e.id}'].status=this.checked?'dibayar':'belum';renderGaji()"> Tanda Dibayar</label>${exists?'<span class="badge baru">Dah ada rekod bulan ni - edit kat sini</span>':''}</div>
-      <div class="row"><div><label>${qtyLabel}</label><input value="${d.qty}" placeholder="${qtyPh}" inputmode="decimal" autocomplete="off" oninput="BULK['${e.id}'].qty=this.value;updateRow('${e.id}')"></div><div><label>Gaji / Kadar (RM)</label><input value="${d.rate}" inputmode="decimal" autocomplete="off" oninput="BULK['${e.id}'].rate=this.value;updateRow('${e.id}')"></div></div>
-      <div class="row"><div><label>OT</label><input value="${d.ot}" inputmode="decimal" autocomplete="off" oninput="BULK['${e.id}'].ot=this.value;updateRow('${e.id}')"></div><div><label>Elaun</label><input value="${d.all}" inputmode="decimal" autocomplete="off" oninput="BULK['${e.id}'].all=this.value;updateRow('${e.id}')"></div></div>
-      <div class="row"><div><label>Bonus</label><input value="${d.bonus}" inputmode="decimal" autocomplete="off" oninput="BULK['${e.id}'].bonus=this.value;updateRow('${e.id}')"></div><div><label>Advance</label><input value="${d.adv}" inputmode="decimal" autocomplete="off" oninput="BULK['${e.id}'].adv=this.value;updateRow('${e.id}')"></div></div>
-      <label>Potongan Lain</label><input value="${d.other}" inputmode="decimal" autocomplete="off" oninput="BULK['${e.id}'].other=this.value;updateRow('${e.id}')">
-      <div id="slip-${e.id}" style="margin-top:10px">${bulkSlipHTML(e,d,r)}</div>
-      <div class="row" style="margin-top:10px"><button class="btn2" onclick="viewSlipBulk('${e.id}')">Slip</button><button class="btn" onclick="saveOne('${e.id}')">Simpan ${e.name.split(' ')[0]}</button><button class="btn2" onclick="toggleExpand('${e.id}')">Tutup</button></div>
-    </div>`:''}
-    </div>`;
+  wrap.innerHTML=rows.map(p=>{
+    let e=S.employees.find(x=>x.id===p.employeeId);
+    return `<div class="swipeRow" style="margin-bottom:8px"><button class="swipeDel" onclick="delPay('${p.id}')">Padam</button><div class="swipeInner" data-pay="${p.id}" ontouchstart="swipeStart(event,'${p.id}')" ontouchmove="swipeMove(event,'${p.id}')" ontouchend="swipeEnd('${p.id}')" onmousedown="swipeStart(event,'${p.id}')" onmousemove="swipeMove(event,'${p.id}')" onmouseup="swipeEnd('${p.id}')" onclick="swipeTap('${p.id}')"><div class="payCard" style="border:none;margin:0"><div class="payTop" onclick="openEditGaji('${p.id}')"><div class="avatar ${p.payType}">${initials(p.employeeName)}</div><div class="payInfo"><b>${p.employeeName}</b><small>${m===0?MONTHS[p.month-1]+' '+p.year+' \u2022 ':''}${p.payType==='tetap'?'Gaji Tetap':p.payType==='hari'?'Ikut Hari':'Ikut Jam'} &bull; Kasar ${fmt(p.gross)}</small></div><div class="payNet"><b>${fmt(p.net)}</b><span class="badge ${p.status==='dibayar'?'dibayar':'belum'}">${p.status==='dibayar'?'Dibayar':'Belum'}</span></div><div style="font-size:18px;color:#999">\u203a</div></div><div class="flex" style="padding:0 12px 12px;gap:6px"><button class="btn2 btnSmall" onclick="event.stopPropagation();viewSlip('${p.id}')">Slip</button><button class="btn2 btnSmall" onclick="event.stopPropagation();togglePay('${p.id}')">Tukar Status</button><button class="btn2 btnSmall" onclick="event.stopPropagation();openEditGaji('${p.id}')">Edit</button><span class="muted" style="font-size:11px;margin-left:4px">Swipe kiri untuk padam</span></div></div></div></div>`;
   }).join('');
+}
+let SWIPE={id:null,startX:0,curX:0,open:null,moved:false};
+function swipeStart(e,pid){ let x=e.touches?e.touches[0].clientX:e.clientX; SWIPE.id=pid; SWIPE.startX=x; SWIPE.curX=x; SWIPE.moved=false; if(SWIPE.open&&SWIPE.open!==pid){ let old=document.querySelector('.swipeInner[data-pay="'+SWIPE.open+'"]'); if(old) old.style.transform=''; SWIPE.open=null; } }
+function swipeMove(e,pid){ if(SWIPE.id!==pid) return; let x=e.touches?e.touches[0].clientX:e.clientX; let dx=x-SWIPE.startX; if(Math.abs(dx)>6) SWIPE.moved=true; if(dx>0) dx=0; if(dx<-88) dx=-88; SWIPE.curX=x; let el=document.querySelector('.swipeInner[data-pay="'+pid+'"]'); if(el) el.style.transform=dx?'translateX('+dx+'px)':''; if(e.cancelable&&Math.abs(dx)>10&&e.touches) e.preventDefault(); }
+function swipeEnd(pid){ if(SWIPE.id!==pid) return; let dx=SWIPE.curX-SWIPE.startX; let el=document.querySelector('.swipeInner[data-pay="'+pid+'"]'); if(dx<-44){ if(el) el.style.transform='translateX(-88px)'; SWIPE.open=pid; } else { if(el) el.style.transform=''; if(SWIPE.open===pid) SWIPE.open=null; } SWIPE.id=null; }
+function swipeTap(pid){ if(SWIPE.moved){ SWIPE.moved=false; return; } }
+function openAddGaji(prefEmpId){
+  if(curMonth()===0){ alert('Pilih satu bulan dulu untuk tambah gaji.'); return; }
+  let card=document.getElementById('gajiFormCard'); if(!card) return;
+  document.getElementById('gf-id').value='';
+  document.getElementById('gf-title').textContent='Tambah Gaji - '+(MONTHS[curMonth()-1]+' '+curYear());
+  let sel=document.getElementById('gf-emp');
+  let m=curMonth(), y=curYear();
+  let opts=sortEmps(S.employees).map(e=>{ let has=S.payrolls.some(p=>p.employeeId===e.id&&p.month===m&&p.year===y); return `<option value="${e.id}">${e.name}${has?' (dah ada - akan edit)':''}</option>`; }).join('');
+  sel.innerHTML=opts;
+  if(prefEmpId&&S.employees.some(e=>e.id===prefEmpId)) sel.value=prefEmpId;
+  onGfEmpChange(true);
+  card.classList.remove('hidden'); card.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function openEditGaji(pid){
+  let p=S.payrolls.find(x=>x.id===pid); if(!p) return;
+  let card=document.getElementById('gajiFormCard'); if(!card) return;
+  document.getElementById('gf-id').value=p.id;
+  document.getElementById('gf-title').textContent='Edit Gaji - '+p.employeeName+' - '+MONTHS[p.month-1]+' '+p.year;
+  let sel=document.getElementById('gf-emp');
+  sel.innerHTML=sortEmps(S.employees).map(e=>`<option value="${e.id}">${e.name}</option>`).join('');
+  sel.value=p.employeeId;
+  document.getElementById('gf-qty').value=p.quantity;
+  document.getElementById('gf-rate').value=p.rate;
+  document.getElementById('gf-ot').value=p.ot;
+  document.getElementById('gf-all').value=p.allowance;
+  document.getElementById('gf-bonus').value=p.bonus;
+  document.getElementById('gf-adv').value=p.advance;
+  document.getElementById('gf-other').value=p.otherDeduction;
+  let e=S.employees.find(x=>x.id===p.employeeId);
+  document.getElementById('gf-lindung').checked=(e?e.lindung!==false:true);
+  let hw=document.getElementById('gf-hourlyWrap'); if(hw) hw.classList.toggle('hidden',!(e&&e.payType==='jam'));
+  document.getElementById('gf-hourly').checked=false;
+  document.getElementById('gf-paid').checked=(p.status==='dibayar');
+  onGfEmpChange(false);
+  // Kekalkan nilai asal lepas onGfEmpChange (dia isi default) - isi balik nilai rekod
+  document.getElementById('gf-qty').value=p.quantity; document.getElementById('gf-rate').value=p.rate; document.getElementById('gf-ot').value=p.ot; document.getElementById('gf-all').value=p.allowance; document.getElementById('gf-bonus').value=p.bonus; document.getElementById('gf-adv').value=p.advance; document.getElementById('gf-other').value=p.otherDeduction;
+  updateGfPreview();
+  card.classList.remove('hidden'); card.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function onGfEmpChange(isNew){
+  let empId=document.getElementById('gf-emp').value; let e=S.employees.find(x=>x.id===empId); if(!e) return;
+  let ql=document.getElementById('gf-qtyLabel'); if(ql) ql.textContent=(e.payType==='tetap'?'Kuantiti (Tetap = 1)':e.payType==='hari'?'Hari':'Jam');
+  let hw=document.getElementById('gf-hourlyWrap'); if(hw) hw.classList.toggle('hidden',e.payType!=='jam');
+  if(isNew){
+    let m=curMonth(), y=curYear();
+    let old=S.payrolls.find(p=>p.employeeId===e.id&&p.month===m&&p.year===y);
+    if(old){ document.getElementById('gf-id').value=old.id; document.getElementById('gf-qty').value=old.quantity; document.getElementById('gf-rate').value=old.rate; document.getElementById('gf-ot').value=old.ot; document.getElementById('gf-all').value=old.allowance; document.getElementById('gf-bonus').value=old.bonus; document.getElementById('gf-adv').value=old.advance; document.getElementById('gf-other').value=old.otherDeduction; document.getElementById('gf-paid').checked=(old.status==='dibayar'); }
+    else { document.getElementById('gf-id').value=''; document.getElementById('gf-qty').value=(e.payType==='tetap'?1:''); document.getElementById('gf-rate').value=e.defaultRate; document.getElementById('gf-ot').value=0; document.getElementById('gf-all').value=0; document.getElementById('gf-bonus').value=0; document.getElementById('gf-adv').value=0; document.getElementById('gf-other').value=0; document.getElementById('gf-paid').checked=false; }
+    document.getElementById('gf-lindung').checked=(e.lindung!==false);
+    document.getElementById('gf-hourly').checked=false;
+  }
+  updateGfPreview();
+}
+function calcGfPreview(){
+  let empId=document.getElementById('gf-emp').value; let e=S.employees.find(x=>x.id===empId); if(!e) return null;
+  let qty=num(document.getElementById('gf-qty').value), rate=num(document.getElementById('gf-rate').value);
+  let base=e.payType==='tetap'?r2(rate):r2((qty||0)*rate);
+  let gross=r2(base+num(document.getElementById('gf-ot').value)+num(document.getElementById('gf-all').value)+num(document.getElementById('gf-bonus').value));
+  let isHourly=e.payType==='jam'; let active=isHourly?document.getElementById('gf-hourly').checked:true;
+  let c=calcAll(gross,e,{kwsp:active,socso:active,eis:active,lindung:active,lindungActive:isLindungActive(curMonth(),curYear()),lindungOptIn:document.getElementById('gf-lindung').checked&&(e.lindung!==false),month:curMonth(),year:curYear()});
+  let total=r2(c.kwsp+c.socso+c.eis+num(document.getElementById('gf-adv').value)+num(document.getElementById('gf-other').value));
+  let net=Math.max(0,r2(gross-total));
+  return {e,base,gross,c,total,net};
+}
+function updateGfPreview(){
+  let r=calcGfPreview(); let el=document.getElementById('gf-preview'); if(!el) return;
+  if(!r){ el.innerHTML=''; return; }
+  el.innerHTML=`<div class="kv"><span>Gaji Kasar</span><b>${fmt(r.gross)}</b></div><div class="kv"><span>KWSP</span><b>${fmt(r.c.kwsp)}</b></div><div class="kv"><span>SOCSO</span><b>${fmt(r.c.socso)}</b></div><div class="kvSub">Termasuk Lindung ${fmt(r.c.skbbk)}</div><div class="kv"><span>EIS</span><b>${fmt(r.c.eis)}</b></div><div class="kv"><span>Potongan</span><b>${fmt(r.total)}</b></div><div class="kvTotal"><span>Gaji Bersih</span><b>${fmt(r.net)}</b></div><div class="kosLine">Kos Majikan ${fmt(r.gross+r.c.kwspEmp+r.c.socsoEmp+r.c.eisEmp)}</div>`;
+}
+function closeGajiForm(){ let c=document.getElementById('gajiFormCard'); if(c) c.classList.add('hidden'); }
+function saveGajiForm(){
+  let m=curMonth(), y=curYear(); if(m===0){ alert('Pilih satu bulan dulu.'); return; }
+  let empId=document.getElementById('gf-emp').value; let e=S.employees.find(x=>x.id===empId); if(!e){ alert('Pilih pekerja dulu.'); return; }
+  let r=calcGfPreview(); if(!r) return;
+  let pid=document.getElementById('gf-id').value;
+  let oldIdx=pid?S.payrolls.findIndex(p=>p.id===pid):S.payrolls.findIndex(p=>p.employeeId===e.id&&p.month===m&&p.year===y);
+  let qty=num(document.getElementById('gf-qty').value)||0, rate=num(document.getElementById('gf-rate').value);
+  let p={id:oldIdx>=0?S.payrolls[oldIdx].id:('p'+Date.now()+'_'+e.id),employeeId:e.id,employeeName:e.name,position:e.position,payType:e.payType,month:m,year:y,quantity:qty,rate:rate,baseAmount:r.base,ot:num(document.getElementById('gf-ot').value),allowance:num(document.getElementById('gf-all').value),bonus:num(document.getElementById('gf-bonus').value),advance:num(document.getElementById('gf-adv').value),otherDeduction:num(document.getElementById('gf-other').value),gross:r.gross,kwsp:r.c.kwsp,socso:r.c.socso,eis:r.c.eis,skbbk:r.c.skbbk,totalDeduction:r.total,net:r.net,kwspEmployer:r.c.kwspEmp,socsoEmployer:r.c.socsoEmp,eisEmployer:r.c.eisEmp,kwspCategory:r.c.cat,ageGroup:(ageGroupFromIC(e.ic,m,y)||e.ageGroup),citizenship:e.citizenship,status:document.getElementById('gf-paid').checked?'dibayar':'belum',note:oldIdx>=0?(S.payrolls[oldIdx].note||''):''};
+  if(oldIdx>=0) S.payrolls[oldIdx]=p; else S.payrolls.push(p);
+  save(); closeGajiForm(); render(); alert('Gaji disimpan.');
+}
+function addAllGaji(){
+  let m=curMonth(), y=curYear(); if(m===0){ alert('Pilih satu bulan dulu untuk Add All.'); return; }
+  let added=0, skipped=0;
+  sortEmps(S.employees).forEach(e=>{
+    let exists=S.payrolls.some(p=>p.employeeId===e.id&&p.month===m&&p.year===y);
+    if(exists){ skipped++; return; }
+    let qty=(e.payType==='tetap'?1:0), rate=e.defaultRate;
+    let base=e.payType==='tetap'?r2(rate):0;
+    let gross=r2(base);
+    let isHourly=e.payType==='jam'; let active=!isHourly;
+    let c=calcAll(gross,e,{kwsp:active,socso:active,eis:active,lindung:active,lindungActive:isLindungActive(m,y),lindungOptIn:(e.lindung!==false),month:m,year:y});
+    let total=r2(c.kwsp+c.socso+c.eis);
+    let net=Math.max(0,r2(gross-total));
+    S.payrolls.push({id:('p'+Date.now()+'_'+e.id),employeeId:e.id,employeeName:e.name,position:e.position,payType:e.payType,month:m,year:y,quantity:qty,rate:rate,baseAmount:base,ot:0,allowance:0,bonus:0,advance:0,otherDeduction:0,gross: gross,kwsp:c.kwsp,socso:c.socso,eis:c.eis,skbbk:c.skbbk,totalDeduction:total,net:net,kwspEmployer:c.kwspEmp,socsoEmployer:c.socsoEmp,eisEmployer:c.eisEmp,kwspCategory:c.cat,ageGroup:(ageGroupFromIC(e.ic,m,y)||e.ageGroup),citizenship:e.citizenship,status:'belum',note:''});
+    added++;
+  });
+  save(); render();
+  alert(added?added+' pekerja ditambah. '+(skipped?skipped+' dah ada, tak tambah dua kali.':'')+' Tekan nama untuk isi Hari / betulkan.':('Semua '+skipped+' pekerja dah ada gaji bulan ni.'));
 }
 function toggleExpand(id){ EXPANDED[id]=!EXPANDED[id]; renderGaji(); }
 function updateRow(id){
@@ -289,13 +354,12 @@ function updateRow(id){
   let totGross=0, totNet=0, totCost=0, paid=0;
   S.employees.forEach(x=>{ let dd=BULK[x.id]; if(!dd) return; let rr=bulkCalcOne(x,dd); totGross+=rr.gross; totNet+=rr.net; totCost+=rr.gross+rr.c.kwspEmp+rr.c.socsoEmp+rr.c.eisEmp; if(dd.status==='dibayar') paid++; });
   document.getElementById('g-net').textContent=fmt(totNet); document.getElementById('g-cost').textContent=fmt(totCost); document.getElementById('g-paid').textContent=paid+' / '+S.employees.length; document.getElementById('g-prog').style.width=Math.round(paid/S.employees.length*100)+'%';
-  document.getElementById('g-total').innerHTML=`<div class="total"><span>Total Kasar Semua</span><span>${fmt(totGross)}</span></div><div class="kv"><span>Total Bersih Semua</span><b>${fmt(totNet)}</b></div><div class="kv"><span>Kos Majikan Semua</span><b>${fmt(totCost)}</b></div><div class="muted" style="margin-top:6px">Tekan nama pekerja untuk edit. Lepas puas hati, tekan Simpan Semua.</div>`;
+  let _gt=document.getElementById('g-total'); if(_gt) _gt.innerHTML=`<div class="total"><span>Total Kasar Semua</span><span>${fmt(totGross)}</span></div><div class="kv"><span>Total Bersih Semua</span><b>${fmt(totNet)}</b></div><div class="kv"><span>Kos Majikan Semua</span><b>${fmt(totCost)}</b></div><div class="muted" style="margin-top:6px">Tekan nama pekerja untuk edit. Lepas puas hati, tekan Simpan Semua.</div>`;
 }
 function refreshAllRows(){ renderGaji(); }
-function onMonthChange(){ bulkLoad(); render(); }
+function onMonthChange(){ closeGajiForm(); render(); }
 let LAST_G_MONTH=null, LAST_H_MONTH=null;
 function toggleGajiAll(){ if(curMonth()===0){ let back=LAST_G_MONTH||new Date().getMonth()+1; document.getElementById('g-month').value=String(back); } else { LAST_G_MONTH=curMonth(); document.getElementById('g-month').value='0'; } onMonthChange(); }
-function toggleHistAll(){ if(HIST_MODE==='tahun') return; let _hv=document.getElementById('h-month').value; let hm=(_hv===''||_hv===null)?1:num(_hv); if(hm===0){ let back=LAST_H_MONTH||new Date().getMonth()+1; document.getElementById('h-month').value=String(back); } else { LAST_H_MONTH=hm; document.getElementById('h-month').value='0'; } render(); }
 function shiftMonth(delta){ if(curMonth()===0){ document.getElementById('g-year').value=String(curYear()+delta); onMonthChange(); return; } let m=curMonth()+delta, y=curYear(); if(m<1){m=12;y--;} if(m>12){m=1;y++;} document.getElementById('g-month').value=String(m); document.getElementById('g-year').value=String(y); onMonthChange(); }
 function saveOne(id){
   let m=curMonth(), y=curYear(); let e=S.employees.find(x=>x.id===id); if(!e) return; let d=BULK[id]; if(!d) return;
@@ -310,13 +374,13 @@ function saveBulk(){
   S.employees.forEach(e=>{ let d=BULK[e.id]; if(!d) return; let r=bulkCalcOne(e,d); let oldIdx=S.payrolls.findIndex(p=>p.employeeId===e.id&&p.month===m&&p.year===y); let p={id:oldIdx>=0?S.payrolls[oldIdx].id:('p'+Date.now()+'_'+e.id),employeeId:e.id,employeeName:e.name,position:e.position,payType:e.payType,month:m,year:y,quantity:num(d.qty)||0,rate:num(d.rate),baseAmount:r.base,ot:num(d.ot),allowance:num(d.all),bonus:num(d.bonus),advance:num(d.adv),otherDeduction:num(d.other),gross:r.gross,kwsp:r.c.kwsp,socso:r.c.socso,eis:r.c.eis,skbbk:r.c.skbbk,totalDeduction:r.total,net:r.net,kwspEmployer:r.c.kwspEmp,socsoEmployer:r.c.socsoEmp,eisEmployer:r.c.eisEmp,kwspCategory:r.c.cat,ageGroup:(ageGroupFromIC(e.ic,curMonth(),curYear())||e.ageGroup),citizenship:e.citizenship,status:d.status,note:oldIdx>=0?(S.payrolls[oldIdx].note||''):''}; if(oldIdx>=0) S.payrolls[oldIdx]=p; else S.payrolls.push(p); saved++; });
   save(); render(); alert('Siap! '+saved+' rekod disimpan untuk '+MONTHS[m-1]+' '+y+'.');
 }
-function show(v){ ['gaji','pekerja','majikan','kalkulator','sejarah','tetapan'].forEach(x=>{ let el=document.getElementById('v-'+x); if(el) el.classList.toggle('hidden',x!==v); let n=document.getElementById('n-'+x); if(n) n.classList.toggle('on',x===v); }); render(); window.scrollTo(0,0); }
+function show(v){ ['gaji','pekerja','majikan','kalkulator','tetapan'].forEach(x=>{ let el=document.getElementById('v-'+x); if(el) el.classList.toggle('hidden',x!==v); let n=document.getElementById('n-'+x); if(n) n.classList.toggle('on',x===v); }); render(); window.scrollTo(0,0); }
 function toggleEmpForm(forceClose){ let f=document.getElementById('empForm'); if(forceClose){ f.classList.add('hidden'); return; } f.classList.toggle('hidden'); }
 function resetEmpForm(){ document.getElementById('f-id').value=''; ['f-name','f-member','f-ic','f-rate','f-pos'].forEach(id=>document.getElementById(id).value=''); document.getElementById('f-type').value='tetap'; document.getElementById('f-cit').value='warganegara'; updateAgeDisplay(); document.getElementById('f-kwsp').value='11'; let fl=document.getElementById('f-lindung'); if(fl) fl.checked=true; }
 function saveEmp(){ let id=document.getElementById('f-id').value; let name=document.getElementById('f-name').value.trim(); if(!name){ alert('Nama diperlukan'); return; } let _ic=document.getElementById('f-ic').value.trim(); let _old=id?S.employees.find(x=>x.id===id):null; let _ag=ageGroupFromIC(_ic,curMonth(),curYear())||(_old?_old.ageGroup:'bawah60'); let e={id:id||('e'+Date.now()),name,memberNo:document.getElementById('f-member').value.trim(),ic:_ic,payType:document.getElementById('f-type').value,defaultRate:num(document.getElementById('f-rate').value),ageGroup:_ag,citizenship:document.getElementById('f-cit').value,kwspEmployeeRate:num(document.getElementById('f-kwsp').value),lindung:document.getElementById('f-lindung')?document.getElementById('f-lindung').checked:true,position:document.getElementById('f-pos').value||'Pekerja'}; if(id){ let i=S.employees.findIndex(x=>x.id===id); S.employees[i]=e; } else S.employees.push(e); save(); resetEmpForm(); toggleEmpForm(true); bulkLoad(); render(); alert('Pekerja disimpan.'); }
 function editEmp(id){ let e=S.employees.find(x=>x.id===id); if(!e) return; document.getElementById('f-id').value=e.id; document.getElementById('f-name').value=e.name; document.getElementById('f-member').value=e.memberNo||''; document.getElementById('f-ic').value=e.ic||''; document.getElementById('f-type').value=e.payType; document.getElementById('f-rate').value=e.defaultRate; updateAgeDisplay(); document.getElementById('f-cit').value=e.citizenship; document.getElementById('f-kwsp').value=e.kwspEmployeeRate||11; let fle=document.getElementById('f-lindung'); if(fle) fle.checked=(e.lindung!==false); document.getElementById('f-pos').value=e.position||''; show('pekerja'); document.getElementById('empForm').classList.remove('hidden'); window.scrollTo(0,0); }
 function delEmp(id){ if(!confirm('Padam pekerja ni?')) return; S.employees=S.employees.filter(x=>x.id!==id); save(); bulkLoad(); render(); }
-function pickForPay(id){ EXPANDED[id]=true; show('gaji'); }
+function pickForPay(id){ show('gaji'); setTimeout(()=>openAddGaji(id),50); }
 function showSlipForPayroll(p){ let e=S.employees.find(x=>x.id===p.employeeId); document.getElementById('slipBody').innerHTML=`<div style="text-align:center"><b>${S.employer.shopName||'Payroll Kedai'}</b><br><small>${S.employer.address||''}<br>${S.employer.phone||''}</small><hr><b>SLIP GAJI - ${MONTHS[p.month-1]} ${p.year}</b></div><div style="margin-top:10px"><b>${p.employeeName}</b><br><small>No. Ahli KWSP: ${e?e.memberNo||'-':'-'} &bull; MyKad: ${e?e.ic||'-':'-'}</small></div><div class="kv"><span>Gaji Pokok</span><b>${p.payType==='tetap'?fmt(p.rate):p.quantity+' x '+fmt(p.rate)+' = '+fmt(p.baseAmount)}</b></div>${p.ot>0?`<div class="kv"><span>OT</span><b>${fmt(p.ot)}</b></div>`:''}${p.allowance>0?`<div class="kv"><span>Elaun</span><b>${fmt(p.allowance)}</b></div>`:''}${p.bonus>0?`<div class="kv"><span>Bonus</span><b>${fmt(p.bonus)}</b></div>`:''}<div class="kv"><span>Gaji Kasar</span><b>${fmt(p.gross)}</b></div>${p.kwsp>0?`<div class="kv"><span>KWSP</span><b>${fmt(p.kwsp)}</b></div>`:''}${p.socso>0?`<div class="kv"><span>SOCSO</span><b>${fmt(p.socso)}</b></div>${(p.skbbk||0)>0?`<div style="font-size:11px;color:#666;margin:-4px 0 6px;padding-left:2px">Termasuk Lindung ${fmt(p.skbbk||0)} - dah termasuk dalam SOCSO kat atas</div>`:''}`:''}${p.eis>0?`<div class="kv"><span>EIS</span><b>${fmt(p.eis)}</b></div>`:''}${p.advance>0?`<div class="kv"><span>Advance</span><b>${fmt(p.advance)}</b></div>`:''}${p.otherDeduction>0?`<div class="kv"><span>Lain-lain</span><b>${fmt(p.otherDeduction)}</b></div>`:''}<div class="kv"><span>Jumlah Potongan</span><b>${fmt(p.totalDeduction)}</b></div><div class="total"><span>Gaji Bersih</span><span>${fmt(p.net)}</span></div><div style="margin-top:10px;font-size:12px;color:#666">Kos Majikan: KWSP ${fmt(p.kwspEmployer)} + SOCSO ${fmt(p.socsoEmployer)} + EIS ${fmt(p.eisEmployer)} = ${fmt(p.kwspEmployer+p.socsoEmployer+p.eisEmployer)}<br>Status: ${p.status} &bull; Nota: ${p.note||'-'}</div>`; document.getElementById('slipModal').classList.remove('hidden'); }
 function closeSlip(){ document.getElementById('slipModal').classList.add('hidden'); }
 function viewSlip(id){ let p=S.payrolls.find(x=>x.id===id); if(!p) return; showSlipForPayroll(p); }
@@ -326,9 +390,7 @@ function delPay(id){ if(!confirm('Padam rekod gaji ni?')) return; S.payrolls=S.p
 function saveShop(){ S.employer={shopName:document.getElementById('s-shop').value,address:document.getElementById('s-addr').value,phone:document.getElementById('s-phone').value,owner:document.getElementById('s-owner').value}; save(); alert('Profil disimpan.'); }
 function resetAll(){ if(!confirm('Padam SEMUA data?')) return; localStorage.removeItem(KEY); S={employees:[],payrolls:[],employer:{shopName:'',address:'',phone:'',owner:''}}; save(); bulkLoad(); render(); }
 function loadDefault(){ if(!confirm('Muat semula 9 pekerja asal?')) return; DEFAULT_EMPS.forEach(d=>{ if(!S.employees.find(e=>e.memberNo===d.memberNo)) S.employees.push(JSON.parse(JSON.stringify(d))) }); save(); bulkLoad(); render(); }
-let HIST_MODE='bulan';
-function shiftHistMonth(delta){ let hy=num(document.getElementById('h-year').value)||new Date().getFullYear(); let _hv=document.getElementById('h-month').value; let hm=(_hv===''||_hv===null)?1:num(_hv); if(HIST_MODE==='tahun'||hm===0){ document.getElementById('h-year').value=String(hy+delta); } else { let m=hm+delta, y=hy; if(m<1){m=12;y--;} if(m>12){m=1;y++;} document.getElementById('h-month').value=String(m); document.getElementById('h-year').value=String(y); } render(); }
-function setHistMode(m){ HIST_MODE=m; document.getElementById('seg-bulan').classList.toggle('on',m==='bulan'); document.getElementById('seg-tahun').classList.toggle('on',m==='tahun'); document.getElementById('h-monthWrap').style.display=(m==='tahun'?'none':'block'); let _haw=document.getElementById('h-allWrap'); if(_haw) _haw.style.display=(m==='tahun'?'none':'block'); render(); }
+
 function renderMajikan(){
   let m=curMonth(), y=curYear();
   let labelEl=document.getElementById('mj-monthLabel'); if(labelEl) labelEl.textContent=(m===0?'Semua Bulan '+y:MONTHS[m-1]+' '+y);
@@ -337,27 +399,23 @@ function renderMajikan(){
     let by={}; yr.forEach(p=>{ if(!by[p.employeeId]) by[p.employeeId]={name:p.employeeName,count:0,gross:0,kwE:0,soE:0,eiE:0,car:0,cost:0}; let b=by[p.employeeId]; b.count++; b.gross+=p.gross; b.kwE+=p.kwspEmployer; b.soE+=p.socsoEmployer; b.eiE+=p.eisEmployer; let cc=p.kwspEmployer+p.socsoEmployer+p.eisEmployer; b.car+=cc; b.cost+=p.gross+cc; });
     let list2=Object.values(by).sort((a,b)=>a.name.localeCompare(b.name));
     let tg=list2.reduce((a,b)=>a+b.gross,0), tc=list2.reduce((a,b)=>a+b.car,0), tco=list2.reduce((a,b)=>a+b.cost,0);
-    let el2=document.getElementById('mj-list'); if(el2) el2.innerHTML=list2.map(b=>`<div class="emp"><b>${b.name}</b><small>${b.count} bulan &bull; Kasar ${fmt(b.gross)}</small><div class="kv"><span>KWSP Majikan</span><b>${fmt(b.kwE)}</b></div><div class="kv"><span>SOCSO Majikan</span><b>${fmt(b.soE)}</b></div><div class="kv"><span>EIS Majikan</span><b>${fmt(b.eiE)}</b></div><div class="kv"><span>Caruman</span><b>${fmt(b.car)}</b></div><div class="kvTotal"><span>Kos Majikan ${y}</span><b>${fmt(b.cost)}</b></div></div>`).join('')||'<p class="muted">Tiada rekod Simpan untuk tahun ni. Pilih satu bulan kat tab Gaji untuk kira live.</p>';
+    let el2=document.getElementById('mj-list'); if(el2) el2.innerHTML=list2.map(b=>`<div class="emp"><b>${b.name}</b><small>${b.count} bulan &bull; Kasar ${fmt(b.gross)}</small><div class="kv"><span>KWSP Majikan</span><b>${fmt(b.kwE)}</b></div><div class="kv"><span>SOCSO Majikan</span><b>${fmt(b.soE)}</b></div><div class="kv"><span>EIS Majikan</span><b>${fmt(b.eiE)}</b></div><div class="kv"><span>Caruman</span><b>${fmt(b.car)}</b></div><div class="kvTotal"><span>Kos Majikan ${y}</span><b>${fmt(b.cost)}</b></div></div>`).join('')||'<p class="muted">Tiada rekod Simpan untuk tahun ni. Tambah gaji kat tab Gaji dulu.</p>';
     let cEl2=document.getElementById('mj-cost'); if(cEl2) cEl2.textContent=fmt(tco);
     let caEl2=document.getElementById('mj-caruman'); if(caEl2) caEl2.textContent=fmt(tc);
     let gEl2=document.getElementById('mj-gross'); if(gEl2) gEl2.textContent=fmt(tg);
     let tEl2=document.getElementById('mj-total'); if(tEl2) tEl2.innerHTML=`<div class="total"><span>Jumlah Kos Majikan ${y}</span><span>${fmt(tco)}</span></div><div class="muted">Dari rekod yang dah Simpan je.</div>`;
   } else {
-  if(Object.keys(BULK).length===0) bulkLoad();
-  let totGross=0, totCaruman=0, totCost=0, totKwE=0, totSoE=0, totEiE=0;
-  let rows=sortEmps(S.employees).map(e=>{
-    let d=BULK[e.id]; if(!d) return '';
-    let r=bulkCalcOne(e,d);
-    let caruman=r.c.kwspEmp+r.c.socsoEmp+r.c.eisEmp;
-    totGross+=r.gross; totCaruman+=caruman; totCost+=r.gross+caruman; totKwE+=r.c.kwspEmp; totSoE+=r.c.socsoEmp; totEiE+=r.c.eisEmp;
-    return `<div class="emp"><b>${e.name}</b><small>Kasar ${fmt(r.gross)} &bull; Bersih ${fmt(r.net)}</small><div class="kv"><span>KWSP Majikan</span><b>${fmt(r.c.kwspEmp)}</b></div><div class="kv"><span>SOCSO Majikan</span><b>${fmt(r.c.socsoEmp)}</b></div><div class="kv"><span>EIS Majikan</span><b>${fmt(r.c.eisEmp)}</b></div><div class="kv"><span>Caruman</span><b>${fmt(caruman)}</b></div><div class="kvTotal"><span>Kos Majikan</span><b>${fmt(r.gross+caruman)}</b></div></div>`;
-  }).join('');
-  let el=document.getElementById('mj-list'); if(el) el.innerHTML=rows||'<p class="muted">Tiada pekerja.</p>';
-  let cEl=document.getElementById('mj-cost'); if(cEl) cEl.textContent=fmt(totCost);
-  let caEl=document.getElementById('mj-caruman'); if(caEl) caEl.textContent=fmt(totCaruman);
-  let gEl=document.getElementById('mj-gross'); if(gEl) gEl.textContent=fmt(totGross);
-  let tEl=document.getElementById('mj-total'); if(tEl) tEl.innerHTML=`<div class="total"><span>Jumlah Kos Majikan</span><span>${fmt(totCost)}</span></div><div class="muted">KWSP Majikan: ${fmt(totKwE)} &bull; SOCSO Majikan: ${fmt(totSoE)} &bull; EIS Majikan: ${fmt(totEiE)} &bull; Jumlah Caruman: ${fmt(totCaruman)}</div>`;
-    }
+  let monthRows=S.payrolls.filter(p=>p.month===m&&p.year===y);
+  let totGross2=monthRows.reduce((a,p)=>a+p.gross,0), totCar2=monthRows.reduce((a,p)=>a+p.kwspEmployer+p.socsoEmployer+p.eisEmployer,0), totCost2=totGross2+totCar2;
+  let totKwE2=monthRows.reduce((a,p)=>a+p.kwspEmployer,0), totSoE2=monthRows.reduce((a,p)=>a+p.socsoEmployer,0), totEiE2=monthRows.reduce((a,p)=>a+p.eisEmployer,0);
+  let byM={}; monthRows.forEach(p=>{ if(!byM[p.employeeId]) byM[p.employeeId]={name:p.employeeName,gross:0,net:0,kwE:0,soE:0,eiE:0,car:0,cost:0}; let b=byM[p.employeeId]; b.gross+=p.gross; b.net+=p.net; b.kwE+=p.kwspEmployer; b.soE+=p.socsoEmployer; b.eiE+=p.eisEmployer; let cc=p.kwspEmployer+p.socsoEmployer+p.eisEmployer; b.car+=cc; b.cost+=p.gross+cc; });
+  let rows2=Object.values(byM).sort((a,b)=>a.name.localeCompare(b.name));
+  let el=document.getElementById('mj-list'); if(el) el.innerHTML=rows2.map(b=>`<div class="emp"><b>${b.name}</b><small>Kasar ${fmt(b.gross)} &bull; Bersih ${fmt(b.net)}</small><div class="kv"><span>KWSP Majikan</span><b>${fmt(b.kwE)}</b></div><div class="kv"><span>SOCSO Majikan</span><b>${fmt(b.soE)}</b></div><div class="kv"><span>EIS Majikan</span><b>${fmt(b.eiE)}</b></div><div class="kv"><span>Caruman</span><b>${fmt(b.car)}</b></div><div class="kvTotal"><span>Kos Majikan</span><b>${fmt(b.cost)}</b></div></div>`).join('')||'<p class="muted">Tiada rekod Simpan untuk bulan ni. Tambah gaji kat tab Gaji dulu.</p>';
+  let cEl=document.getElementById('mj-cost'); if(cEl) cEl.textContent=fmt(totCost2);
+  let caEl=document.getElementById('mj-caruman'); if(caEl) caEl.textContent=fmt(totCar2);
+  let gEl=document.getElementById('mj-gross'); if(gEl) gEl.textContent=fmt(totGross2);
+  let tEl=document.getElementById('mj-total'); if(tEl) tEl.innerHTML=`<div class="total"><span>Jumlah Kos Majikan</span><span>${fmt(totCost2)}</span></div><div class="muted">KWSP Majikan: ${fmt(totKwE2)} &bull; SOCSO Majikan: ${fmt(totSoE2)} &bull; EIS Majikan: ${fmt(totEiE2)} &bull; Jumlah Caruman: ${fmt(totCar2)}</div>`;
+  }
   // Setahun - dari rekod dah Simpan
   let yy=num(document.getElementById('mj-year').value)||y;
   let yearRows=S.payrolls.filter(p=>p.year===yy);
@@ -373,30 +431,6 @@ function render(){
   document.getElementById('empList').innerHTML=emps.map(e=>`<div class="emp"><b>${e.name}</b> <span class="badge ${e.kwspEmployeeRate==9?'belum':''}">KWSP ${e.kwspEmployeeRate||11}%</span><span class="badge ${e.lindung===false?'belum':'dibayar'}">${e.lindung===false?'Lindung OFF':'Lindung ON'}</span><small>Ahli KWSP: ${e.memberNo||'-'} &bull; MyKad: ${e.ic||'-'}<br>${e.payType==='tetap'?'Gaji Tetap '+fmt(e.defaultRate):e.payType==='hari'?'Ikut Hari '+fmt(e.defaultRate)+'/hari':'Ikut Jam '+fmt(e.defaultRate)+'/jam'} &bull; ${empAgeLabel(e)} &bull; ${e.citizenship}</small><div class="flex" style="margin-top:8px"><button class="btn2 btnSmall" onclick="editEmp('${e.id}')">Edit</button><button class="btn2 btnSmall" onclick="delEmp('${e.id}')">Padam</button><button class="btn2 btnSmall" onclick="pickForPay('${e.id}')">Kira Gaji &rarr;</button></div></div>`).join('')||'<p class="muted">Tiada pekerja.</p>';
   renderGaji();
   try{renderMajikan();}catch(e){}
-  // Sejarah - ikut Bulan atau ikut Tahun
-  let _hv2=document.getElementById('h-month').value; let hmVal=(_hv2===''||_hv2===null||_hv2===undefined)?(new Date().getMonth()+1):num(_hv2), hy=num(document.getElementById('h-year').value); let _hab=document.getElementById('h-allBtn'); if(_hab){ if(HIST_MODE==='tahun'){ _hab.classList.remove('on'); _hab.textContent='Semua Bulan'; } else if(hmVal===0){ _hab.classList.add('on'); _hab.textContent='Semua Bulan \u2022 ON - Tekan untuk balik ke sebulan'; } else { _hab.classList.remove('on'); _hab.textContent='Semua Bulan'; } }
-  let hEmpEl=document.getElementById('h-emp'); let hEmp=hEmpEl?hEmpEl.value:'all';
-  if(hEmpEl){ let curH=hEmpEl.value; let opts='<option value="all">Semua Pekerja</option>'+sortEmps(S.employees).map(e=>`<option value="${e.id}">${e.name}</option>`).join(''); if(hEmpEl.innerHTML!==opts){ hEmpEl.innerHTML=opts; hEmpEl.value=curH; } hEmp=hEmpEl.value; }
-  if(HIST_MODE==='tahun'){
-    // Kumpul ikut pekerja untuk tahun dipilih
-    let yearRows=S.payrolls.filter(p=>p.year===hy&&(hEmp==='all'||p.employeeId===hEmp));
-    let byEmp={};
-    yearRows.forEach(p=>{ if(!byEmp[p.employeeId]) byEmp[p.employeeId]={name:p.employeeName,count:0,gross:0,net:0,kwsp:0,kwspE:0,socso:0,eis:0,cost:0,months:[]}; let b=byEmp[p.employeeId]; b.count++; b.gross+=p.gross; b.net+=p.net; b.kwsp+=p.kwsp; b.kwspE+=p.kwspEmployer; b.socso+=p.socso; b.eis+=p.eis; b.cost+=p.gross+p.kwspEmployer+p.socsoEmployer+p.eisEmployer; b.months.push(p); });
-    let list=Object.values(byEmp).sort((a,b)=>a.name.localeCompare(b.name));
-    document.getElementById('histList').innerHTML=list.map(b=>{
-      let monthsHtml=b.months.sort((a,b)=>a.month-b.month).map(p=>`<div class="kv"><span>${MONTHS[p.month-1]} - ${p.status==='dibayar'?'Dibayar':'Belum'}</span><b>${fmt(p.net)}</b></div>`).join('');
-      return `<div class="emp"><b>${b.name} - ${hy}</b> <span class="badge dibayar">${b.count} bulan</span><small>Jumlah Kasar ${fmt(b.gross)} &bull; KWSP Pekerja ${fmt(b.kwsp)} &bull; KWSP Majikan ${fmt(b.kwspE)} &bull; SOCSO ${fmt(b.socso)} &bull; EIS ${fmt(b.eis)}</small><div style="margin-top:8px"><div class="kvTotal"><span>Total Bersih ${hy}</span><b>${fmt(b.net)}</b></div>${monthsHtml}<div class="muted" style="margin-top:6px">Kos Majikan setahun: ${fmt(b.cost)}</div></div></div>`;
-    }).join('')||'<p class="muted">Tiada rekod untuk tahun ni.</p>';
-    let tNet=list.reduce((s,b)=>s+b.net,0), tGross=list.reduce((s,b)=>s+b.gross,0), tKw=list.reduce((s,b)=>s+b.kwsp,0), tKwE=list.reduce((s,b)=>s+b.kwspE,0);
-    document.getElementById('histTotal').innerHTML=`<div class="total"><span>Jumlah Bersih ${hy}</span><span>${fmt(tNet)}</span></div><div class="muted">Jumlah Kasar: ${fmt(tGross)} &bull; KWSP Pekerja: ${fmt(tKw)} &bull; KWSP Majikan: ${fmt(tKwE)} &bull; Total KWSP: ${fmt(tKw+tKwE)}</div>`;
-    let _hLab=document.getElementById('h-monthLabel'); if(_hLab) _hLab.textContent='Tahun '+hy; let _hSub=document.getElementById('h-subLabel'); if(_hSub) _hSub.textContent=(hEmp==='all'?'Semua Pekerja':(list[0]?list[0].name:'Pekerja'))+' \u2022 '+list.reduce((a,b)=>a+b.count,0)+' rekod';
-  } else {
-  let hist=S.payrolls.filter(p=>(hmVal===0||p.month===hmVal)&&p.year===hy&&(hEmp==='all'||p.employeeId===hEmp)).sort((a,b)=>(a.year-b.year)||(a.month-b.month)||a.employeeName.localeCompare(b.employeeName));
-  document.getElementById('histList').innerHTML=hist.map(p=>`<div class="emp"><b>${p.employeeName}</b> <span class="muted" style="font-size:12px">${MONTHS[p.month-1]} ${p.year}</span> <span class="badge ${p.status==='dibayar'?'dibayar':'belum'}">${p.status==='dibayar'?'Dibayar':'Belum'}</span><small>Gaji Kasar ${fmt(p.gross)} &bull; KWSP ${fmt(p.kwsp)} &bull; SOCSO ${fmt(p.socso)} (termasuk Lindung ${fmt(p.skbbk||0)}) &bull; EIS ${fmt(p.eis)}<br><b>Gaji Bersih ${fmt(p.net)}</b> &bull; Kos Majikan ${fmt(p.kwspEmployer+p.socsoEmployer+p.eisEmployer)}</small><div class="flex" style="margin-top:8px"><button class="btn2 btnSmall" onclick="viewSlip('${p.id}')">Slip</button><button class="btn2 btnSmall" onclick="togglePay('${p.id}')">Tukar Status</button><button class="btn2 btnSmall" onclick="delPay('${p.id}')">Padam</button></div></div>`).join('')||'<p class="muted">Tiada rekod untuk pilihan ni.</p>';
-  let tNet=hist.reduce((s,p)=>s+p.net,0), tKw=hist.reduce((s,p)=>s+p.kwsp,0), tKwE=hist.reduce((s,p)=>s+p.kwspEmployer,0);
-  document.getElementById('histTotal').innerHTML=`<div class="total"><span>Jumlah Bersih</span><span>${fmt(tNet)}</span></div><div class="muted">KWSP Pekerja: ${fmt(tKw)} &bull; KWSP Majikan: ${fmt(tKwE)} &bull; Total KWSP: ${fmt(tKw+tKwE)}</div>`;
-  let _hLab2=document.getElementById('h-monthLabel'); if(_hLab2) _hLab2.textContent=(hmVal===0?'Semua Bulan '+hy:MONTHS[hmVal-1]+' '+hy); let _hSub2=document.getElementById('h-subLabel'); if(_hSub2) _hSub2.textContent=(hEmp==='all'?'Semua Pekerja':(hist[0]?hist[0].employeeName:'Pekerja'))+' \u2022 '+hist.length+' rekod';
-  }
   document.getElementById('s-shop').value=S.employer.shopName||''; document.getElementById('s-addr').value=S.employer.address||''; document.getElementById('s-phone').value=S.employer.phone||''; document.getElementById('s-owner').value=S.employer.owner||'';
   let cg=num(document.getElementById('checkGross').value), ca=document.getElementById('checkAge').value, cc=document.getElementById('checkCit').value, cr=num(document.getElementById('checkRate').value);
   let dummy={ageGroup:ca,citizenship:cc,kwspEmployeeRate:cr}; let c=calcAll(cg,dummy,{kwsp:true,socso:true,eis:true,lindung:document.getElementById('checkLindung').checked,lindungActive:isLindungActive(document.getElementById('checkMonth').value,document.getElementById('checkYear').value),lindungOptIn:true,month:num(document.getElementById('checkMonth').value),year:num(document.getElementById('checkYear').value)});;
@@ -407,8 +441,7 @@ document.getElementById('g-month').innerHTML='<option value="0">Semua Bulan</opt
 document.getElementById('g-year').value=String(_y);
 document.getElementById('checkMonth').innerHTML=MONTHS.map((n,i)=>`<option value="${i+1}" ${i+1===_m?'selected':''}>${n}</option>`).join('');
 document.getElementById('checkYear').value=String(_y);
-document.getElementById('h-month').innerHTML='<option value="0">Semua Bulan</option>'+MONTHS.map((n,i)=>`<option value="${i+1}" ${i+1===_m?'selected':''}>${n}</option>`).join('');
-document.getElementById('h-year').value=String(_y);
+
 let _mjY=document.getElementById('mj-year'); if(_mjY) _mjY.value=String(_y);
 ['checkGross','checkAge','checkCit','checkRate','checkMonth','checkYear','checkLindung'].forEach(id=>{ let el=document.getElementById(id); if(el) el.addEventListener('input',render); });
 bulkLoad(); render();
