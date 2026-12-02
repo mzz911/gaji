@@ -33,7 +33,8 @@ h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:12px 0 8px}
 label{font-size:12px;color:#666;display:block;margin:10px 0 4px}input,select,textarea{width:100%;padding:11px;border:1px solid #e2e3e6;border-radius:12px;font-size:15px;background:#fff}
 .row{display:flex;gap:10px}.row>*{flex:1}
 button{border:0;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600;cursor:pointer}
-.btn{background:#111;color:#fff;width:100%}.btn2{background:#eef0f2;color:#111}.btnSmall{padding:8px 10px;font-size:12px}
+.btn{background:#111;color:#fff;width:100%}.btn2{background:#eef0f2;color:#111}.btn2.on{background:#111;color:#fff}
+.btnSmall{padding:8px 10px;font-size:12px}
 .muted{color:#666;font-size:12px}.green{color:#137333}.red{color:#c00}
 .hidden{display:none!important}.flex{display:flex;gap:8px;align-items:center}
 .monthBar{display:flex;align-items:center;gap:8px}
@@ -72,7 +73,8 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
 <div id="v-gaji">
   <div class="card">
     <div class="monthBar"><button onclick="shiftMonth(-1)">‹</button><div class="mid"><b id="g-monthLabel">Disember 2026</b><span id="g-subLabel">9 pekerja • 0 dibayar</span></div><button onclick="shiftMonth(1)">›</button></div>
-    <div class="row" style="margin-top:10px"><div><label>Bulan</label><select id="g-month" onchange="onMonthChange()"><option value="0">Semua Bulan</option><option value="1">Januari</option><option value="2">Februari</option><option value="3">Mac</option><option value="4">April</option><option value="5">Mei</option><option value="6">Jun</option><option value="7">Julai</option><option value="8">Ogos</option><option value="9">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12" selected="">Disember</option></select></div><div><label>Tahun</label><input id="g-year" value="2026" inputmode="numeric" oninput="onMonthChange()"></div></div>
+    <div class="hidden"><select id="g-month" onchange="onMonthChange()"><option value="0">Semua Bulan</option><option value="1">Januari</option><option value="2">Februari</option><option value="3">Mac</option><option value="4">April</option><option value="5">Mei</option><option value="6">Jun</option><option value="7">Julai</option><option value="8">Ogos</option><option value="9">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12" selected="">Disember</option></select><input id="g-year" value="2026" inputmode="numeric" oninput="onMonthChange()"></div>
+    <div style="margin-top:10px"><button class="btn2 btnSmall" id="g-allBtn" onclick="toggleGajiAll()">Semua Bulan</button></div>
     <div class="sumGrid"><div class="sum"><span>Gaji Bersih</span><b id="g-net">RM 15522.55</b></div><div class="sum"><span>Kos Majikan</span><b id="g-cost">RM 19800.70</b></div><div class="sum"><span>Dibayar</span><b id="g-paid">0 / 9</b></div></div>
     <div class="progress"><i id="g-prog" style="width:0%"></i></div>
 
@@ -96,7 +98,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
     </div><div class="payCard"><div class="payTop" onclick="toggleExpand('e9')"><div class="avatar tetap">SS</div><div class="payInfo"><b>SINAR SURIA BINTI BAHARUM</b><small>Gaji Tetap RM 1700.00 • Kasar RM 1700.00</small></div><div class="payNet"><b>RM 1489.10</b><span class="badge belum">Belum</span></div><div style="font-size:18px;color:#999">▸</div></div>
     
     </div></div>
-  <div class="card" id="g-saveCard"><div id="g-total"><div class="total"><span>Total Kasar Semua</span><span>RM 17400.00</span></div><div class="kv"><span>Total Bersih Semua</span><b>RM 15522.55</b></div><div class="kv"><span>Kos Majikan Semua</span><b>RM 19800.70</b></div><div class="muted" style="margin-top:6px">Tekan nama pekerja untuk edit. Lepas puas hati, tekan Simpan Semua.</div></div><div style="height:10px"></div><button class="btn" id="g-saveBtn" onclick="saveBulk()">Simpan Semua</button><div style="height:8px"></div><button class="btn btn2" onclick="show('sejarah')">Tengok Sejarah →</button></div>
+  <div class="card" id="g-saveCard"><div id="g-total"><div class="total"><span>Total Kasar Semua</span><span>RM 17400.00</span></div><div class="kv"><span>Total Bersih Semua</span><b>RM 15522.55</b></div><div class="kv"><span>Kos Majikan Semua</span><b>RM 19800.70</b></div><div class="muted" style="margin-top:6px">Tekan nama pekerja untuk edit. Lepas puas hati, tekan Simpan Semua.</div></div><div style="height:10px"></div><button class="btn" id="g-saveBtn" onclick="saveBulk()" style="">Simpan Semua</button><div style="height:8px"></div><button class="btn btn2" onclick="show('sejarah')">Tengok Sejarah →</button></div>
 </div>
 <div id="v-pekerja" class="hidden">
   <div class="card"><div class="flex" style="justify-content:space-between"><h2 style="margin:0">Pekerja</h2><button class="btn2 btnSmall" onclick="toggleEmpForm()">+ Tambah Pekerja</button></div>
@@ -119,7 +121,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
   </div>
   <div class="card"><h2>Setahun - Caruman Majikan</h2><p class="muted">Dari rekod yang dah Simpan je. Kalau bulan tu belum Simpan, tak masuk sini.</p>
     <label>Tahun</label><input id="mj-year" value="2026" inputmode="numeric" oninput="render()">
-    <div id="mj-yearList" style="margin-top:10px"><div class="emp"><b>ASIAH BINTI MURAD - 2026</b> <span class="badge dibayar">1 bulan</span><small>Kasar setahun RM 0.00</small><div class="kv"><span>KWSP Majikan</span><b>RM 0.00</b></div><div class="kv"><span>SOCSO Majikan</span><b>RM 0.00</b></div><div class="kv"><span>EIS Majikan</span><b>RM 0.00</b></div><div class="kv"><span>Caruman Setahun</span><b>RM 0.00</b></div><div class="kvTotal"><span>Kos Majikan 2026</span><b>RM 0.00</b></div></div></div><div id="mj-yearTotal"><div class="total"><span>Jumlah Kos Majikan 2026</span><span>RM 0.00</span></div><div class="muted">Jumlah Kasar: RM 0.00 • Jumlah Caruman Majikan: RM 0.00</div></div>
+    <div id="mj-yearList" style="margin-top:10px"><p class="muted">Tiada rekod Simpan untuk tahun ni. Simpan kat tab Gaji dulu.</p></div><div id="mj-yearTotal"><div class="total"><span>Jumlah Kos Majikan 2026</span><span>RM 0.00</span></div><div class="muted">Jumlah Kasar: RM 0.00 • Jumlah Caruman Majikan: RM 0.00</div></div>
   </div>
 </div>
 <div id="v-kalkulator" class="hidden">
@@ -138,8 +140,8 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
     <div class="seg" style="margin-bottom:10px"><button id="seg-bulan" class="on" onclick="setHistMode('bulan')">Ikut Bulan</button><button id="seg-tahun" onclick="setHistMode('tahun')">Ikut Tahun</button></div>
     <label>Pekerja</label><select id="h-emp" onchange="render()"><option value="all">Semua Pekerja</option><option value="e1">ASIAH BINTI MURAD</option><option value="e7">MOHAMAD HAZWAN AFIQ BIN SHAHAROM PARITH</option><option value="e2">NURUL AKHMA BINTI NURI</option><option value="e3">MUHAMAD ZUKI BIN ZAINON</option><option value="e4">MUHAMAD SARIMAN BIN ZAINON</option><option value="e5">MARAHAINI BINTI ZAINON</option><option value="e6">NOR FATIN SYAFIAH BINTI SHAHAROM PARITH</option><option value="e8">SALMAH BINTI HUSAIN</option><option value="e9">SINAR SURIA BINTI BAHARUM</option></select>
     <div class="monthBar" style="margin-top:12px"><button onclick="shiftHistMonth(-1)">‹</button><div class="mid"><b id="h-monthLabel">Disember 2026</b><span id="h-subLabel">Pekerja • 0 rekod</span></div><button onclick="shiftHistMonth(1)">›</button></div>
-    <div class="row" style="margin-top:10px"><div id="h-monthWrap"><label>Bulan</label><select id="h-month" onchange="render()"><option value="0">Semua Bulan</option><option value="1">Januari</option><option value="2">Februari</option><option value="3">Mac</option><option value="4">April</option><option value="5">Mei</option><option value="6">Jun</option><option value="7">Julai</option><option value="8">Ogos</option><option value="9">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12" selected="">Disember</option></select></div><div><label>Tahun</label><input id="h-year" value="2026" inputmode="numeric" oninput="render()"></div></div>
-    <p class="muted" id="h-hint" style="margin:8px 0 0">Tekan ‹ › untuk tukar bulan, macam tab Gaji.</p>
+    <div class="hidden"><div id="h-monthWrap"><select id="h-month" onchange="render()"><option value="0">Semua Bulan</option><option value="1">Januari</option><option value="2">Februari</option><option value="3">Mac</option><option value="4">April</option><option value="5">Mei</option><option value="6">Jun</option><option value="7">Julai</option><option value="8">Ogos</option><option value="9">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12" selected="">Disember</option></select></div><input id="h-year" value="2026" inputmode="numeric" oninput="render()"></div>
+    <div style="margin-top:10px" id="h-allWrap"><button class="btn2 btnSmall" id="h-allBtn" onclick="toggleHistAll()">Semua Bulan</button></div>
     <div id="histList"><p class="muted">Tiada rekod untuk pilihan ni.</p></div><div id="histTotal"><div class="total"><span>Jumlah Bersih</span><span>RM 0.00</span></div><div class="muted">KWSP Pekerja: RM 0.00 • KWSP Majikan: RM 0.00 • Total KWSP: RM 0.00</div></div>
   </div>
 </div>
@@ -236,7 +238,7 @@ function renderGaji(){
     document.getElementById('g-cost').textContent=fmt(tCost);
     document.getElementById('g-paid').textContent=paid+' / '+yearRows.length;
     document.getElementById('g-prog').style.width=(yearRows.length?Math.round(paid/yearRows.length*100):0)+'%';
-    let _sb=document.getElementById('g-saveBtn'); if(_sb) _sb.style.display='none';
+    let _sb=document.getElementById('g-saveBtn'); if(_sb) _sb.style.display='none'; let _ab=document.getElementById('g-allBtn'); if(_ab){ _ab.classList.add('on'); _ab.textContent='Semua Bulan \u2022 ON - Tekan untuk balik ke sebulan'; }
     document.getElementById('g-total').innerHTML=`<div class="total"><span>Total Kasar ${y}</span><span>${fmt(tGross)}</span></div><div class="kv"><span>Total Bersih ${y}</span><b>${fmt(tNet)}</b></div><div class="kv"><span>Kos Majikan ${y}</span><b>${fmt(tCost)}</b></div><div class="muted" style="margin-top:6px">Tunjuk rekod yang dah Simpan je. Pilih satu bulan kat atas untuk kira & edit gaji, atau tekan Slip kat bulan tu untuk tengok slip.</div>`;
     let wrap=document.getElementById('gajiList'); if(wrap){
       wrap.innerHTML=sortEmps(S.employees).map(e=>{
@@ -249,7 +251,7 @@ function renderGaji(){
     }
     return;
   }
-  let _sb2=document.getElementById('g-saveBtn'); if(_sb2) _sb2.style.display='';
+  let _sb2=document.getElementById('g-saveBtn'); if(_sb2) _sb2.style.display=''; let _ab2=document.getElementById('g-allBtn'); if(_ab2){ _ab2.classList.remove('on'); _ab2.textContent='Semua Bulan'; }
   document.getElementById('g-monthLabel').textContent=MONTHS[m-1]+' '+y;
   let wrap=document.getElementById('gajiList'); if(!wrap) return;
   let totGross=0, totNet=0, totCost=0, paid=0;
@@ -291,6 +293,9 @@ function updateRow(id){
 }
 function refreshAllRows(){ renderGaji(); }
 function onMonthChange(){ bulkLoad(); render(); }
+let LAST_G_MONTH=null, LAST_H_MONTH=null;
+function toggleGajiAll(){ if(curMonth()===0){ let back=LAST_G_MONTH||new Date().getMonth()+1; document.getElementById('g-month').value=String(back); } else { LAST_G_MONTH=curMonth(); document.getElementById('g-month').value='0'; } onMonthChange(); }
+function toggleHistAll(){ if(HIST_MODE==='tahun') return; let _hv=document.getElementById('h-month').value; let hm=(_hv===''||_hv===null)?1:num(_hv); if(hm===0){ let back=LAST_H_MONTH||new Date().getMonth()+1; document.getElementById('h-month').value=String(back); } else { LAST_H_MONTH=hm; document.getElementById('h-month').value='0'; } render(); }
 function shiftMonth(delta){ if(curMonth()===0){ document.getElementById('g-year').value=String(curYear()+delta); onMonthChange(); return; } let m=curMonth()+delta, y=curYear(); if(m<1){m=12;y--;} if(m>12){m=1;y++;} document.getElementById('g-month').value=String(m); document.getElementById('g-year').value=String(y); onMonthChange(); }
 function saveOne(id){
   let m=curMonth(), y=curYear(); let e=S.employees.find(x=>x.id===id); if(!e) return; let d=BULK[id]; if(!d) return;
@@ -323,7 +328,7 @@ function resetAll(){ if(!confirm('Padam SEMUA data?')) return; localStorage.remo
 function loadDefault(){ if(!confirm('Muat semula 9 pekerja asal?')) return; DEFAULT_EMPS.forEach(d=>{ if(!S.employees.find(e=>e.memberNo===d.memberNo)) S.employees.push(JSON.parse(JSON.stringify(d))) }); save(); bulkLoad(); render(); }
 let HIST_MODE='bulan';
 function shiftHistMonth(delta){ let hy=num(document.getElementById('h-year').value)||new Date().getFullYear(); let _hv=document.getElementById('h-month').value; let hm=(_hv===''||_hv===null)?1:num(_hv); if(HIST_MODE==='tahun'||hm===0){ document.getElementById('h-year').value=String(hy+delta); } else { let m=hm+delta, y=hy; if(m<1){m=12;y--;} if(m>12){m=1;y++;} document.getElementById('h-month').value=String(m); document.getElementById('h-year').value=String(y); } render(); }
-function setHistMode(m){ HIST_MODE=m; document.getElementById('seg-bulan').classList.toggle('on',m==='bulan'); document.getElementById('seg-tahun').classList.toggle('on',m==='tahun'); document.getElementById('h-monthWrap').style.display=(m==='tahun'?'none':'block'); document.getElementById('h-hint').textContent=(m==='tahun'?'Tekan \u2039 \u203a untuk tukar tahun. Keluar total setahun untuk pekerja tu, dengan pecahan ikut bulan.':'Tekan \u2039 \u203a untuk tukar bulan, macam tab Gaji.'); render(); }
+function setHistMode(m){ HIST_MODE=m; document.getElementById('seg-bulan').classList.toggle('on',m==='bulan'); document.getElementById('seg-tahun').classList.toggle('on',m==='tahun'); document.getElementById('h-monthWrap').style.display=(m==='tahun'?'none':'block'); let _haw=document.getElementById('h-allWrap'); if(_haw) _haw.style.display=(m==='tahun'?'none':'block'); render(); }
 function renderMajikan(){
   let m=curMonth(), y=curYear();
   let labelEl=document.getElementById('mj-monthLabel'); if(labelEl) labelEl.textContent=(m===0?'Semua Bulan '+y:MONTHS[m-1]+' '+y);
@@ -369,7 +374,7 @@ function render(){
   renderGaji();
   try{renderMajikan();}catch(e){}
   // Sejarah - ikut Bulan atau ikut Tahun
-  let _hv2=document.getElementById('h-month').value; let hmVal=(_hv2===''||_hv2===null||_hv2===undefined)?(new Date().getMonth()+1):num(_hv2), hy=num(document.getElementById('h-year').value);
+  let _hv2=document.getElementById('h-month').value; let hmVal=(_hv2===''||_hv2===null||_hv2===undefined)?(new Date().getMonth()+1):num(_hv2), hy=num(document.getElementById('h-year').value); let _hab=document.getElementById('h-allBtn'); if(_hab){ if(HIST_MODE==='tahun'){ _hab.classList.remove('on'); _hab.textContent='Semua Bulan'; } else if(hmVal===0){ _hab.classList.add('on'); _hab.textContent='Semua Bulan \u2022 ON - Tekan untuk balik ke sebulan'; } else { _hab.classList.remove('on'); _hab.textContent='Semua Bulan'; } }
   let hEmpEl=document.getElementById('h-emp'); let hEmp=hEmpEl?hEmpEl.value:'all';
   if(hEmpEl){ let curH=hEmpEl.value; let opts='<option value="all">Semua Pekerja</option>'+sortEmps(S.employees).map(e=>`<option value="${e.id}">${e.name}</option>`).join(''); if(hEmpEl.innerHTML!==opts){ hEmpEl.innerHTML=opts; hEmpEl.value=curH; } hEmp=hEmpEl.value; }
   if(HIST_MODE==='tahun'){
