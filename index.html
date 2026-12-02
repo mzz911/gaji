@@ -50,10 +50,10 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
 <!-- DASHBOARD -->
 <div id="v-dashboard">
   <div class="card"><h2>Pilih Bulan - Dashboard</h2>
-    <div class="row"><div><label>Bulan</label><select id="d-month" onchange="render()"></select></div><div><label>Tahun</label><input id="d-year" value="2026" inputmode="numeric" oninput="render()"></div></div>
+    <div class="row"><div><label>Bulan</label><select id="d-month" onchange="render()"><option value="1">Januari</option><option value="2">Februari</option><option value="3">Mac</option><option value="4">April</option><option value="5">Mei</option><option value="6">Jun</option><option value="7">Julai</option><option value="8">Ogos</option><option value="9">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12">Disember</option></select></div><div><label>Tahun</label><input id="d-year" value="2026" inputmode="numeric" oninput="render()"></div></div>
     <p class="muted" style="margin:8px 0 0">Tukar bulan kat sini untuk tengok gaji bulan lain. Contoh nak tengok Oktober 2026, pilih Oktober 2026.</p>
   </div>
-  <div class="grid"><div class="stat"><span>Pekerja Berdaftar</span><b id="d-emp">9</b></div><div class="stat"><span><span id="d-net-label">Gaji Bersih Bulan Ini</span></span><b id="d-net">RM 0.00</b></div><div class="stat"><span><span id="d-kwsp-label">KWSP Pekerja Bulan Ini</span></span><b id="d-kwsp">RM 0.00</b></div><div class="stat"><span><span id="d-cost-label">Kos Majikan Bulan Ini</span></span><b id="d-cost">RM 0.00</b></div></div>
+  <div class="grid"><div class="stat"><span>Pekerja Berdaftar</span><b id="d-emp">9</b></div><div class="stat"><span><span id="d-net-label">Gaji Bersih - Disember 2026</span></span><b id="d-net">RM 0.00</b></div><div class="stat"><span><span id="d-kwsp-label">KWSP Pekerja - Disember 2026</span></span><b id="d-kwsp">RM 0.00</b></div><div class="stat"><span><span id="d-cost-label">Kos Majikan - Disember 2026</span></span><b id="d-cost">RM 0.00</b></div></div>
   <div class="card"><h2>Semak Jadual Pantas</h2>
     <label>Gaji Kasar (RM)</label><input id="checkGross" value="1836" inputmode="decimal">
     <div class="row"><div><label>Umur</label><select id="checkAge"><option value="bawah60">Bawah 60</option><option value="atas60">60 ke atas</option></select></div><div><label>Status</label><select id="checkCit"><option value="warganegara">Warganegara</option><option value="pr">PR</option><option value="bukan-pr">Bukan PR</option></select></div></div>
@@ -105,7 +105,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
 <div id="v-bulk" class="hidden">
   <div class="card"><h2>Kira Gaji Semua Pekerja</h2>
     <p class="muted" style="line-height:1.6">Kira sekali gus untuk semua pekerja bulan ni. Kalau bulan tu dah pernah dikira, data lama akan naik balik - kau edit kat situ je, pastu tekan Simpan Semua. Takkan jadi double.</p>
-    <div class="row"><div><label>Bulan</label><select id="b-month" onchange="bulkLoad()"><option value="1">Januari</option><option value="2">Februari</option><option value="3">Mac</option><option value="4">April</option><option value="5">Mei</option><option value="6">Jun</option><option value="7">Julai</option><option value="8">Ogos</option><option value="9">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12" selected="">Disember</option></select></div><div><label>Tahun</label><input id="b-year" value="2026" inputmode="numeric" oninput="bulkLoad()"></div></div>
+    <div class="row"><div><label>Bulan</label><select id="b-month" onchange="bulkLoad()"><option value="1">Januari</option><option value="2">Februari</option><option value="3">Mac</option><option value="4">April</option><option value="5">Mei</option><option value="6">Jun</option><option value="7">Julai</option><option value="8">Ogos</option><option value="9">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12">Disember</option></select></div><div><label>Tahun</label><input id="b-year" value="2026" inputmode="numeric" oninput="bulkLoad()"></div></div>
     <div class="row" style="margin-top:6px"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="b-kwsp" checked="" style="width:auto" onchange="S.employees.forEach(e=&gt;updateBulkRow(e.id))"> KWSP</label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="b-socso" checked="" style="width:auto" onchange="S.employees.forEach(e=&gt;updateBulkRow(e.id))"> SOCSO</label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="b-eis" checked="" style="width:auto" onchange="S.employees.forEach(e=&gt;updateBulkRow(e.id))"> EIS</label></div>
     <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="b-hourly" style="width:auto" onchange="S.employees.forEach(e=&gt;updateBulkRow(e.id))"> Gaji jam pun kira potongan (default gaji jam tiada potongan)</label>
     <div style="height:10px"></div><button class="btn btn2" onclick="bulkLoad()">Muat Semula Bulan Ni / Isi Dari Gaji Asal</button>
@@ -217,7 +217,7 @@ const DEFAULT_EMPS=[
 {id:'e9',name:'SINAR SURIA BINTI BAHARUM',memberNo:'18118359',ic:'900607065446',payType:'tetap',defaultRate:1700,ageGroup:'bawah60',citizenship:'warganegara',kwspEmployeeRate:11,position:'Pekerja'},
 ];
 let S=load();
-function load(){try{let v=JSON.parse(localStorage.getItem(KEY)); if(v&&v.employees){ let sal=v.employees.find(x=>x.memberNo==='10084104'||x.name.includes('SALMAH')); if(sal&&sal.ageGroup==='bawah60'){ sal.ageGroup='atas60'; localStorage.setItem(KEY,JSON.stringify(v)); } return v; }}catch(e){} return {employees:JSON.parse(JSON.stringify(DEFAULT_EMPS)),payrolls:[],employer:{shopName:'',address:'',phone:'',owner:''}};}
+function load(){try{let v=JSON.parse(localStorage.getItem(KEY)); if(v&&v.employees) return v;}catch(e){} return {employees:JSON.parse(JSON.stringify(DEFAULT_EMPS)),payrolls:[],employer:{shopName:'',address:'',phone:'',owner:''}};}
 function save(){localStorage.setItem(KEY,JSON.stringify(S));}
 const num=v=>{let n=parseFloat(String(v).replace(/,/g,''));return isNaN(n)?0:n}; const r2=n=>Math.round((n+Number.EPSILON)*100)/100; const fmt=n=>'RM '+r2(n).toFixed(2);
 function kwspCat(age,cit){if(cit==='bukan-pr')return 'F'; if(age==='atas60'){return cit==='warganegara'?'E':'C'} return 'A';}
@@ -238,9 +238,17 @@ function render(){
  let emps=S.employees.filter(e=>(e.name+' '+e.memberNo+' '+e.ic).toLowerCase().includes(q));
  document.getElementById('empList').innerHTML=emps.map(e=>`<div class="emp"><b>${e.name}</b> <span class="badge ${e.kwspEmployeeRate==9?'badge9':''}">KWSP ${e.kwspEmployeeRate||11}%</span><small>Ahli KWSP: ${e.memberNo||'-'} • MyKad: ${e.ic||'-'}<br>${e.payType==='tetap'?'Gaji Tetap '+fmt(e.defaultRate):e.payType==='hari'?'Ikut Hari '+fmt(e.defaultRate)+'/hari':'Ikut Jam '+fmt(e.defaultRate)+'/jam'} • ${e.ageGroup==='bawah60'?'Bawah 60':'60 ke atas'} • ${e.citizenship}</small><div class="flex" style="margin-top:8px"><button class="btn2 btnSmall" onclick="editEmp('${e.id}')">Edit</button><button class="btn2 btnSmall" onclick="delEmp('${e.id}')">Padam</button><button class="btn2 btnSmall" onclick="pickForPay('${e.id}')">Kira Gaji →</button></div></div>`).join('')||'<p class="muted">Tiada pekerja.</p>';
  document.getElementById('dashEmp').innerHTML=S.employees.map(e=>`<div style="padding:8px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between"><span><b style="font-size:13px">${e.name}</b><br><small class="muted">Ahli ${e.memberNo} • KWSP ${e.kwspEmployeeRate||11}% • ${e.payType==='tetap'?fmt(e.defaultRate):fmt(e.defaultRate)+'/'+(e.payType==='hari'?'hari':'jam')}</small></span><button class="btn2 btnSmall" onclick="pickForPay('${e.id}')">Kira</button></div>`).join('');
- // dashboard totals current month
+ // dashboard totals - ikut bulan dipilih kat Dashboard
  let now=new Date(), m=now.getMonth()+1, y=now.getFullYear();
- let cur=S.payrolls.filter(p=>p.month===m&&p.year===y);
+ let _dmEl=document.getElementById('d-month'), _dyEl=document.getElementById('d-year');
+ let dm=_dmEl&&_dmEl.value?num(_dmEl.value):m;
+ let dy=_dyEl&&_dyEl.value?num(_dyEl.value):y;
+ let cur=S.payrolls.filter(p=>p.month===dm&&p.year===dy);
+ let _months2=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+ let _lbl=_months2[dm-1]+' '+dy;
+ let _nl=document.getElementById('d-net-label'); if(_nl) _nl.textContent='Gaji Bersih - '+_lbl;
+ let _kl=document.getElementById('d-kwsp-label'); if(_kl) _kl.textContent='KWSP Pekerja - '+_lbl;
+ let _cl=document.getElementById('d-cost-label'); if(_cl) _cl.textContent='Kos Majikan - '+_lbl;
  let net=cur.reduce((s,p)=>s+p.net,0), kw=cur.reduce((s,p)=>s+p.kwsp,0), cost=cur.reduce((s,p)=>s+p.gross+p.kwspEmployer+p.socsoEmployer+p.eisEmployer,0);
  document.getElementById('d-emp').textContent=S.employees.length; document.getElementById('d-net').textContent=fmt(net); document.getElementById('d-kwsp').textContent=fmt(kw); document.getElementById('d-cost').textContent=fmt(cost);
  // gaji select
@@ -358,7 +366,9 @@ function saveBulk(){
 // ===== INIT BULK MONTHS =====
 // init
 document.getElementById('p-year').value=new Date().getFullYear(); document.getElementById('h-year').value=new Date().getFullYear();
-let _months=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember']; let _now=new Date(); document.getElementById('b-month').innerHTML=_months.map((n,i)=>`<option value="${i+1}" ${i+1===_now.getMonth()+1?'selected':''}>${n}</option>`).join(''); document.getElementById('b-year').value=_now.getFullYear();
+let _now2=new Date(); let _m2=_now2.getMonth()+1; let _y2=_now2.getFullYear();
+['d-month','p-month','h-month','b-month'].forEach(id=>{ let el=document.getElementById(id); if(el&&el.options.length>=12){ el.value=String(_m2); }});
+['d-year','b-year'].forEach(id=>{ let el=document.getElementById(id); if(el) el.value=String(_y2); });
 ['checkGross','checkAge','checkCit','checkRate'].forEach(id=>document.getElementById(id).addEventListener('input',render));
 render(); onPickEmp();
 </script>
