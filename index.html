@@ -24,16 +24,16 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:-apple-system,system-ui,Segoe UI,Roboto,Arial;background:#f1f2f4;color:#111;padding-bottom:96px}
-header{background:#111;color:#fff;padding:16px 16px 14px;position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:flex-start}
+header{background:linear-gradient(135deg,#0f5132,#137333 60%,#1a9a4a);color:#fff;padding:18px 16px 16px;position:sticky;top:0;z-index:20;box-shadow:0 4px 16px rgba(15,81,50,.25)} header h1{color:#fff} header p{color:rgba(255,255,255,.85)}
 header h1{margin:0;font-size:21px;letter-spacing:-.02em}header p{margin:4px 0 0;opacity:.65;font-size:12px}
 .iconBtn{background:#222;color:#fff;border:0;border-radius:99px;width:38px;height:38px;font-size:18px;cursor:pointer}
 .wrap{padding:12px;max-width:720px;margin:0 auto}
-.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card{background:#fff;border:1px solid #eef0f2;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
 h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:12px 0 8px}
 label{font-size:12px;color:#666;display:block;margin:10px 0 4px}input,select,textarea{width:100%;padding:11px;border:1px solid #e2e3e6;border-radius:12px;font-size:15px;background:#fff}
 .row{display:flex;gap:10px}.row>*{flex:1}
 button{border:0;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600;cursor:pointer}
-.btn{background:#111;color:#fff;width:100%}.btn2{background:#eef0f2;color:#111}.btn2.on{background:#111;color:#fff}
+.btn{background:#111;color:#fff;border:none;border-radius:12px;padding:13px;font-size:15px;font-weight:700;width:100%;box-shadow:0 2px 8px rgba(0,0,0,.12)}.btn2{background:#fff;color:#111;border:1px solid #e2e5ea;border-radius:12px;padding:13px;font-size:15px;font-weight:600;width:100%}.btn2.on{background:#111;color:#fff}
 .syncPill{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:99px;font-size:12px;font-weight:600}
 .syncPill.syncGreen{background:#e6f4ea;color:#137333}
 .syncPill.syncYellow{background:#fff3cd;color:#7a5b00}
@@ -49,12 +49,12 @@ button{border:0;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:
 .btnSmall{padding:8px 10px;font-size:12px}
 .muted{color:#666;font-size:12px}.green{color:#137333}.red{color:#c00}
 .hidden{display:none!important}.flex{display:flex;gap:8px;align-items:center}
-.monthBar{display:flex;align-items:center;gap:8px}
+.monthBar{display:flex;align-items:center;justify-content:space-between;background:#f7f8fa;border-radius:14px;padding:8px}
 .monthBar button{width:38px;height:38px;padding:0;background:#f1f2f4;color:#111;font-size:18px;border-radius:99px}
 .monthBar .mid{flex:1;text-align:center}
 .monthBar .mid b{font-size:18px;display:block}.monthBar .mid span{font-size:12px;color:#666}
 .sumGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
-.sum{border-radius:12px;padding:10px 8px;background:#f8f8f9;min-width:0}.sum span{font-size:11px;color:#666;display:block}.sum b{font-size:14px;display:block;margin-top:2px;white-space:nowrap;letter-spacing:-.02em}
+.sum{background:#f7f8fa;border-radius:14px;padding:12px}.sum span{font-size:11px;color:#666;display:block}.sum b{font-size:14px;display:block;margin-top:2px;white-space:nowrap;letter-spacing:-.02em}
 .progress{height:6px;background:#eee;border-radius:99px;margin-top:10px;overflow:hidden}.progress i{display:block;height:100%;background:#137333;border-radius:99px}
 .payCard{border:1px solid #eee;border-radius:16px;padding:12px;margin-bottom:10px;background:#fff}
 .payTop{display:flex;gap:10px;align-items:center;cursor:pointer}
@@ -74,14 +74,22 @@ button{border:0;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:
 .emp{border:1px solid #eee;border-radius:14px;padding:12px;margin-bottom:10px}.emp b{font-size:15px}.emp small{color:#666;display:block;margin-top:3px;line-height:1.5}
 .slip{background:#fff;border:1px dashed #ccc;padding:14px;border-radius:12px;font-size:14px;line-height:1.7}
 .total{font-weight:800;font-size:16px;display:flex;justify-content:space-between;padding:10px 0;border-top:2px solid #111;margin-top:8px}
-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eee;display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:20}nav button{flex:1;background:none;color:#888;font-size:11px;padding:6px}nav button.on{color:#111}nav button span{display:block;font-size:20px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee;display:flex;z-index:30;box-shadow:0 -4px 16px rgba(0,0,0,.06);padding-bottom:env(safe-area-inset-bottom)}nav button{flex:1;background:none;color:#888;font-size:11px;padding:6px}nav button.on{color:#111}nav button span{display:block;font-size:20px}
 .seg{display:flex;background:#f1f2f4;border-radius:99px;padding:3px}.seg button{flex:1;background:none;padding:8px;font-size:13px;color:#666}.seg button.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.1)}
-.notice{background:#fff8d6;border:1px solid #f0d95a;border-radius:12px;padding:12px;font-size:13px;line-height:1.6;margin-bottom:12px}
+
+.btnSmall{padding:9px 12px;font-size:13px;border-radius:10px}
+.seg{display:flex;background:#f0f2f5;border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;border:none;background:transparent;padding:9px;border-radius:9px;font-weight:600;font-size:13px}
+.seg button.on{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.avatar{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex-shrink:0}
+.payCard{background:#fff;border:1px solid #eef0f2;border-radius:16px}
+.monthBar button{width:36px;height:36px;border-radius:50%;border:none;background:#fff;font-size:20px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+h2{font-size:17px;letter-spacing:-.2px}
+label{font-size:12px;font-weight:600;color:#555;margin-bottom:6px;display:block}
 </style></head>
 <body>
-<header><div><h1>Payroll Kedai</h1><p>Flow baru • Kiraan ikut Jadual Rasmi</p><div id="supa-pill-header" class="syncPill syncGrey" style="margin-top:6px"><span class="syncDot"></span><span id="supa-header-text">Belum sambung</span></div></div><button class="iconBtn" onclick="show('tetapan')">⚙️</button></header>
+<header><div><h1>Payroll Kedai</h1><div id="supa-pill-header" class="syncPill syncGrey" style="margin-top:6px"><span class="syncDot"></span><span id="supa-header-text">Belum sambung</span></div></div><button class="iconBtn" onclick="show('tetapan')">⚙️</button></header>
 <div class="wrap">
-<div class="notice">💡 <b>Cara baru:</b> Semua kira gaji dalam tab <b>Gaji</b> je. Tekan nama pekerja → edit Hari / OT kat situ → Simpan. Takde lagi Kira Gaji asing dengan Kira Semua asing.</div>
 <div id="v-gaji">
   <div class="card">
     <div class="monthBar"><button onclick="shiftMonth(-1)">‹</button><div class="mid"><b id="g-monthLabel">Disember 2026</b><span id="g-subLabel">0 rekod • 0 dibayar</span></div><button onclick="shiftMonth(1)">›</button></div>
@@ -92,7 +100,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
     <div id="supa-pill-gaji" class="syncPill syncGrey" style="margin-top:8px"><span class="syncDot"></span><span id="supa-status-gaji">Belum sambung</span></div>
   </div>
   <div class="card hidden" id="gajiFormCard">
-    <h2 id="gf-title" style="margin:0 0 10px">Tambah Gaji</h2>
+    <h2 id="gf-title" style="margin:0 0 10px">Tambah</h2>
     <input type="hidden" id="gf-id">
     <label>Pekerja</label><select id="gf-emp" onchange="onGfEmpChange()"></select>
     <div class="row"><div><label id="gf-qtyLabel">Hari</label><input id="gf-qty" inputmode="decimal" oninput="updateGfPreview()"></div><div><label>Gaji / Kadar (RM)</label><input id="gf-rate" inputmode="decimal" oninput="updateGfPreview()"></div></div>
@@ -103,17 +111,17 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
     <label style="display:flex;gap:8px;align-items:center;margin-top:6px" id="gf-hourlyWrap" class="hidden"><input type="checkbox" id="gf-hourly" style="width:auto" onchange="updateGfPreview()"> Kira potongan gaji jam ni</label>
     <label style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="gf-paid" style="width:auto"> Tanda Dibayar</label>
     <div id="gf-preview" style="margin-top:10px"></div>
-    <div style="height:10px"></div><button class="btn" onclick="saveGajiForm()">Simpan Gaji</button><div style="height:8px"></div><button class="btn btn2" onclick="closeGajiForm()">Batal</button>
+    <div style="height:10px"></div><button class="btn" onclick="saveGajiForm()">Simpan</button><div style="height:8px"></div><button class="btn btn2" onclick="closeGajiForm()">Batal</button>
   </div>
-  <div id="gajiList"><div class="card"><p class="muted">Tiada gaji untuk Disember 2026. Tekan + Add Gaji atau + Add All kat bawah.</p></div></div>
-  <div class="card" id="g-addCard" style="display: block;"><div class="row"><button class="btn" onclick="openAddGaji()">+ Add Gaji</button><button class="btn btn2" onclick="addAllGaji()">+ Add All (9 Pekerja)</button></div><p class="muted" id="g-addHint" style="margin:8px 0 0">Add Gaji untuk sorang. Add All untuk tambah semua 9 pekerja bulan ni sekali gus, lepas tu tekan nama untuk isi Hari / betulkan.</p></div>
+  <div id="gajiList"><div class="card"><p class="muted">Tiada gaji</p></div></div>
+  <div class="card" id="g-addCard" style="display: block;"><div class="row"><button class="btn" onclick="openAddGaji()">Tambah</button><button class="btn btn2" onclick="addAllGaji()">Tambah Semua</button></div></div>
 </div>
 <div id="v-pekerja" class="hidden">
   <div class="card"><div class="flex" style="justify-content:space-between"><h2 style="margin:0">Pekerja</h2><button class="btn2 btnSmall" onclick="toggleEmpForm()">+ Tambah Pekerja</button></div>
     <div id="empForm" class="hidden">
       <input type="hidden" id="f-id"><label>Nama Penuh</label><input id="f-name" placeholder="cth ASIAH BINTI MURAD"><label>No. Ahli KWSP</label><input id="f-member" placeholder="cth 12225361" inputmode="numeric"><label>No. MyKad</label><input id="f-ic" placeholder="cth 750402026282" inputmode="numeric" oninput="updateAgeDisplay()">
       <div class="row"><div><label>Jenis Gaji</label><select id="f-type"><option value="tetap">Gaji Tetap</option><option value="hari">Gaji Ikut Hari</option><option value="jam">Gaji Ikut Jam</option></select></div><div><label>Gaji / Kadar (RM)</label><input id="f-rate" inputmode="decimal" placeholder="3500 atau 68"></div></div>
-      <div class="row"><div><label>Umur (auto dari MyKad)</label><div id="f-ageDisplay" style="border:1px solid #ddd;border-radius:12px;padding:12px;background:#f8f8f9;font-size:16px">\u2014</div><small id="f-ageNote" class="muted">Isi MyKad 12 digit, umur kira sendiri.</small></div><div><label>Status</label><select id="f-cit"><option value="warganegara">Warganegara</option><option value="pr">PR</option><option value="bukan-pr">Bukan PR</option></select></div></div>
+      <div class="row"><div><label>Umur (auto dari MyKad)</label><div id="f-ageDisplay" style="border:1px solid #ddd;border-radius:12px;padding:12px;background:#f8f8f9;font-size:16px">\u2014</div></div><div><label>Status</label><select id="f-cit"><option value="warganegara">Warganegara</option><option value="pr">PR</option><option value="bukan-pr">Bukan PR</option></select></div></div>
       <label>Kadar KWSP Pekerja</label><select id="f-kwsp"><option value="11">11% (Standard)</option><option value="9">9% (Pilihan)</option></select>
       <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="f-lindung" checked="" style="width:auto"> Lindung / SKBBK - untick kalau pekerja taknak Lindung</label><label>Jawatan</label><input id="f-pos" value="Pekerja">
       <div style="height:10px"></div><button class="btn" onclick="saveEmp()">Simpan Pekerja</button><div style="height:8px"></div><button class="btn btn2" onclick="resetEmpForm();toggleEmpForm(true)">Batal</button>
@@ -123,17 +131,17 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
 </div>
 <div id="v-majikan" class="hidden">
   <div class="card"><h2>Profil Majikan / Kedai</h2><label>Nama Kedai</label><input id="s-shop"><label>Alamat</label><textarea id="s-addr" rows="2"></textarea><label>No. Telefon</label><input id="s-phone"><label>Nama Pemilik</label><input id="s-owner"><div style="height:10px"></div><button class="btn" onclick="saveShop()">Simpan Profil</button></div>
-  <div class="card"><h2>Caruman Majikan - <span id="mj-monthLabel">Disember 2026</span></h2><p class="muted">Dari rekod yang dah Simpan kat tab Gaji bulan ni. Tekan ‹ › kat tab Gaji untuk tukar bulan.</p>
+  <div class="card"><h2>Caruman Majikan - <span id="mj-monthLabel">Disember 2026</span></h2>
     <div class="sumGrid"><div class="sum"><span>Kos Majikan</span><b id="mj-cost">RM 0.00</b></div><div class="sum"><span>Caruman Majikan</span><b id="mj-caruman">RM 0.00</b></div><div class="sum"><span>Gaji Kasar</span><b id="mj-gross">RM 0.00</b></div></div>
-    <div style="height:10px"></div><div id="mj-list"><p class="muted">Tiada rekod Simpan untuk bulan ni. Tambah gaji kat tab Gaji dulu.</p></div><div id="mj-total"><div class="total"><span>Jumlah Kos Majikan</span><span>RM 0.00</span></div><div class="muted">KWSP Majikan: RM 0.00 • SOCSO Majikan: RM 0.00 • EIS Majikan: RM 0.00 • Jumlah Caruman: RM 0.00</div></div>
+    <div style="height:10px"></div><div id="mj-list"><p class="muted">Tiada rekod</p></div><div id="mj-total"><div class="total"><span>Jumlah Kos Majikan</span><span>RM 0.00</span></div><div class="muted">KWSP Majikan: RM 0.00 • SOCSO Majikan: RM 0.00 • EIS Majikan: RM 0.00 • Jumlah Caruman: RM 0.00</div></div>
   </div>
-  <div class="card"><h2>Setahun - Caruman Majikan</h2><p class="muted">Dari rekod yang dah Simpan je. Kalau bulan tu belum Simpan, tak masuk sini.</p>
+  <div class="card"><h2>Setahun - Caruman Majikan</h2>
     <label>Tahun</label><input id="mj-year" value="2026" inputmode="numeric" oninput="render()">
-    <div id="mj-yearList" style="margin-top:10px"><p class="muted">Tiada rekod Simpan untuk tahun ni. Simpan kat tab Gaji dulu.</p></div><div id="mj-yearTotal"><div class="total"><span>Jumlah Kos Majikan 2026</span><span>RM 0.00</span></div><div class="muted">Jumlah Kasar: RM 0.00 • Jumlah Caruman Majikan: RM 0.00</div></div>
+    <div id="mj-yearList" style="margin-top:10px"><p class="muted">Tiada rekod</p></div><div id="mj-yearTotal"><div class="total"><span>Jumlah Kos Majikan 2026</span><span>RM 0.00</span></div><div class="muted">Jumlah Kasar: RM 0.00 • Jumlah Caruman Majikan: RM 0.00</div></div>
   </div>
 </div>
 <div id="v-kalkulator" class="hidden">
-  <div class="card"><h2>Kalkulator Gaji</h2><p class="muted" style="line-height:1.6">Semak cepat tanpa simpan rekod.</p>
+  <div class="card"><h2>Kalkulator Gaji</h2>
     <label>Gaji Kasar (RM)</label><input id="checkGross" value="1836" inputmode="decimal">
     <div class="row"><div><label>Bulan</label><select id="checkMonth"><option value="1">Januari</option><option value="2">Februari</option><option value="3">Mac</option><option value="4">April</option><option value="5">Mei</option><option value="6">Jun</option><option value="7">Julai</option><option value="8">Ogos</option><option value="9">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12" selected="">Disember</option></select></div><div><label>Tahun</label><input id="checkYear" value="2026" inputmode="numeric"></div></div>
     <div class="row"><div><label>Umur</label><select id="checkAge"><option value="bawah60">Bawah 60</option><option value="atas60">60 ke atas</option></select></div><div><label>Status</label><select id="checkCit"><option value="warganegara">Warganegara</option><option value="pr">PR</option><option value="bukan-pr">Bukan PR</option></select></div></div>
@@ -141,12 +149,10 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
     <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="checkLindung" checked="" style="width:auto"> Lindung / SKBBK (dalam SOCSO)</label>
     <div id="checkOut" style="margin-top:10px"><div class="slip"><div class="kv"><span>KWSP Pekerja (11%)</span><b>RM 203.00</b></div><div class="kv"><span>KWSP Majikan</span><b>RM 240.00</b></div><div class="kv"><span>SOCSO Pekerja</span><b>RM 23.10</b></div><div class="kv"><span>SOCSO Majikan</span><b>RM 32.35</b></div><div style="font-size:12px;color:#666;margin:-2px 0 8px">Termasuk Lindung RM 13.85 - dah termasuk dalam SOCSO kat atas. Pecahan: Keilatan RM 9.25 + Lindung RM 13.85 = SOCSO RM 23.10</div><div class="kv"><span>EIS Pekerja</span><b>RM 3.70</b></div><div class="kv"><span>EIS Majikan</span><b>RM 3.70</b></div><div class="kv"><span>Jumlah Potongan</span><b>RM 229.80</b></div><div class="kv"><span>Gaji Bersih</span><b>RM 1606.20</b></div></div></div>
   </div>
-  <div class="card"><h2>Contoh Cepat</h2><p class="muted" style="line-height:1.7">27 hari x RM68 = RM1836 → KWSP pekerja RM203, majikan RM240.<br>26.5 x RM68 = RM1802 → KWSP pekerja RM201, majikan RM237.</p><div class="flex"><button class="btn2 btnSmall" onclick="document.getElementById('checkGross').value='1836';render()">1836</button><button class="btn2 btnSmall" onclick="document.getElementById('checkGross').value='1802';render()">1802</button><button class="btn2 btnSmall" onclick="document.getElementById('checkGross').value='2500';document.getElementById('checkRate').value='9';render()">2500 (9%)</button><button class="btn2 btnSmall" onclick="document.getElementById('checkGross').value='3500';document.getElementById('checkRate').value='11';render()">3500</button></div></div>
 </div>
 <div id="v-tetapan" class="hidden">
-  <div class="card"><h2>Supabase - Barcode Project</h2><div id="supa-pill-tetapan" class="syncPill syncGrey"><span class="syncDot"></span><span id="supa-status-tetapan">Belum sambung</span></div><p class="muted">Masuk URL dengan anon key project barcode kat bawah ni. Invoice tak usik.</p><label>Supabase URL (project barcode)</label><input id="s-supa-url" placeholder="https://xyzcompany.supabase.co"><label>Anon Key (project barcode)</label><input id="s-supa-key" placeholder="eyJhbGciOi..." type="password"><div style="height:10px"></div><button class="btn" onclick="saveSupaConfig()">Simpan &amp; Sambung</button><div style="height:8px"></div><button class="btn btn2" onclick="supaTest()">Test Sambungan</button><div style="height:8px"></div><button class="btn btn2" onclick="supaPush()">Sync Sekarang (Hantar Phone ke Supabase)</button><div style="height:8px"></div><button class="btn btn2" onclick="supaPull()">Tarik Dari Supabase (Supabase ke Phone)</button><div style="height:8px"></div><button class="btn btn2" onclick="supaDisconnect()">Putus Sambungan</button><p class="muted" style="margin:8px 0 0">URL dengan key ni simpan dalam phone ni je. Jangan paste service_role key, anon key je.</p></div>
-  <div class="card"><h2>Data</h2><p class="muted">Kalau dah sambung Supabase, data simpan kat Supabase + phone ni. Kalau belum, simpan dalam phone ni je.</p><button class="btn btn2" onclick="resetAll()">Reset Semua Data</button><div style="height:8px"></div><button class="btn btn2" onclick="loadDefault()">Muat Semula 9 Pekerja Asal</button></div>
-  <div class="card"><h2>Cara Kira</h2><p style="font-size:13px;line-height:1.7">KWSP ikut Jadual Ketiga 1 Okt 2025. SOCSO ikut Jadual Akta 4 termasuk SKBBK. EIS ikut Jadual Akta 800. Lindung = SKBBK, dah termasuk dalam SOCSO, tak tolak dua kali.</p></div>
+  <div class="card"><h2>Supabase</h2><div id="supa-pill-tetapan" class="syncPill syncGrey"><span class="syncDot"></span><span id="supa-status-tetapan">Belum sambung</span></div><label>Supabase URL</label><input id="s-supa-url" placeholder="https://xyzcompany.supabase.co"><label>Anon Key</label><input id="s-supa-key" placeholder="eyJhbGciOi..." type="password"><div style="height:10px"></div><button class="btn" onclick="saveSupaConfig()">Simpan</button><div style="height:8px"></div><button class="btn btn2" onclick="supaTest()">Test Sambungan</button><div style="height:8px"></div><button class="btn btn2" onclick="supaPush()">Sync Sekarang</button><div style="height:8px"></div><button class="btn btn2" onclick="supaPull()">Tarik Dari Supabase</button><div style="height:8px"></div><button class="btn btn2" onclick="supaDisconnect()">Putus Sambungan</button></div>
+  <div class="card"><h2>Data</h2><button class="btn btn2" onclick="resetAll()">Reset Semua Data</button><div style="height:8px"></div><button class="btn btn2" onclick="loadDefault()">Muat Semula 9 Pekerja Asal</button></div>
 </div>
 </div>
 <nav>
@@ -188,7 +194,7 @@ async function supaGet(table){ let c=getSupaConfig(); if(!c) return null; let re
 async function supaUpsert(table,rows){ if(!rows.length) return; let c=getSupaConfig(); if(!c) return; let res=await fetch(c.url+'/rest/v1/'+table,{method:'POST',headers:{...supaHeaders(),Prefer:'resolution=merge-duplicates'},body:JSON.stringify(rows)}); if(!res.ok){ let t=await res.text(); throw new Error(table+' upsert '+res.status+' '+t.slice(0,200)); } }
 async function supaDelete(table,id){ let c=getSupaConfig(); if(!c) return; await fetch(c.url+'/rest/v1/'+table+'?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:supaHeaders()}); }
 async function supaPush(silent){ let c=getSupaConfig(); if(!c) return; try{ if(!silent) supaSetStatus('Syncing...','yellow'); await supaUpsert('gaji_employees',S.employees.map(empToDB)); await supaUpsert('gaji_payrolls',S.payrolls.map(payToDB)); await supaUpsert('gaji_employer',[{id:1,shop_name:S.employer.shopName||'',address:S.employer.address||'',phone:S.employer.phone||'',owner:S.employer.owner||''}]); supaSetStatus('Tersimpan '+new Date().toLocaleTimeString('ms-MY',{hour:'2-digit',minute:'2-digit'}),'green'); }catch(e){ console.error(e); supaSetStatus('Sync gagal: '+e.message,'red'); if(!silent) alert('Sync gagal: '+e.message); } }
-async function supaPull(){ let c=getSupaConfig(); if(!c){ alert('Masuk Supabase URL dengan anon key dulu kat Tetapan (gear atas).'); return; } try{ supaSetStatus('Tarik dari Supabase...','yellow'); let emps=await supaGet('gaji_employees'); let pays=await supaGet('gaji_payrolls'); let empSet=await supaGet('gaji_employer'); SUPA_PULLING=true; if(emps&&emps.length) S.employees=emps.map(empFromDB); if(pays) S.payrolls=pays.map(payFromDB); if(empSet&&empSet.length){ let e0=empSet[0]; S.employer={shopName:e0.shop_name||'',address:e0.address||'',phone:e0.phone||'',owner:e0.owner||''}; } saveLocalOnly(); SUPA_PULLING=false; render(); supaSetStatus('Tersimpan - ditarik '+new Date().toLocaleTimeString('ms-MY',{hour:'2-digit',minute:'2-digit'}),'green'); if(emps&&!emps.length&&S.employees.length) { await supaPush(true); } }catch(e){ SUPA_PULLING=false; console.error(e); supaSetStatus('Tarik gagal: '+e.message,'red'); alert('Tarik gagal: '+e.message+'\nPastikan kau Run SQL gaji_ tu kat project barcode, dan URL / anon key betul.'); } }
+async function supaPull(){ let c=getSupaConfig(); if(!c){ alert('Masuk Supabase URL dengan anon key dulu.'); return; } try{ supaSetStatus('Tarik dari Supabase...','yellow'); let emps=await supaGet('gaji_employees'); let pays=await supaGet('gaji_payrolls'); let empSet=await supaGet('gaji_employer'); SUPA_PULLING=true; if(emps&&emps.length) S.employees=emps.map(empFromDB); if(pays) S.payrolls=pays.map(payFromDB); if(empSet&&empSet.length){ let e0=empSet[0]; S.employer={shopName:e0.shop_name||'',address:e0.address||'',phone:e0.phone||'',owner:e0.owner||''}; } saveLocalOnly(); SUPA_PULLING=false; render(); supaSetStatus('Tersimpan - ditarik '+new Date().toLocaleTimeString('ms-MY',{hour:'2-digit',minute:'2-digit'}),'green'); if(emps&&!emps.length&&S.employees.length) { await supaPush(true); } }catch(e){ SUPA_PULLING=false; console.error(e); supaSetStatus('Tarik gagal: '+e.message,'red'); alert('Tarik gagal: '+e.message+'\nPastikan kau Run SQL gaji_ tu kat project barcode, dan URL / anon key betul.'); } }
 function saveSupaConfig(){ let url=document.getElementById('s-supa-url').value.trim(); let key=document.getElementById('s-supa-key').value.trim(); if(!url||!key){ alert('Masuk URL dengan anon key dulu.'); return; } localStorage.setItem(SUPA_KEY,JSON.stringify({url:url,key:key})); supaSetStatus('Simpan - cuba sambung...','yellow'); supaPull(); alert('Disimpan. App akan tarik data dari Supabase sekarang.'); }
 async function supaTest(){ let c=getSupaConfig(); if(!c){ alert('Masuk URL dengan anon key dulu kat Tetapan.'); return; } try{ let emps=await supaGet('gaji_employees'); alert('Sambung OK. Jumpa '+emps.length+' pekerja dalam gaji_employees.'); supaSetStatus('Tersambung - test OK','green'); }catch(e){ alert('Test gagal: '+e.message); supaSetStatus('Test gagal: '+e.message,'red'); } }
 function supaDisconnect(){ if(!confirm('Putus sambungan Supabase? Data dalam phone kekal.')) return; localStorage.removeItem(SUPA_KEY); document.getElementById('s-supa-url').value=''; document.getElementById('s-supa-key').value=''; supaSetStatus('Belum sambung','grey'); alert('Dah putus. App simpan dalam phone je lepas ni.'); }
@@ -260,15 +266,14 @@ function renderGaji(){
   document.getElementById('g-prog').style.width=(rows.length?Math.round(paid/rows.length*100):0)+'%';
   let _ab=document.getElementById('g-allBtn'); if(_ab){ if(m===0){ _ab.classList.add('on'); _ab.textContent='Semua Bulan \u2022 ON - Tekan untuk balik ke sebulan'; } else { _ab.classList.remove('on'); _ab.textContent='Semua Bulan'; } }
   let _add=document.getElementById('g-addCard'); if(_add) _add.style.display=(m===0?'none':'block');
-  let _hint=document.getElementById('g-addHint'); if(_hint) _hint.textContent=(m===0?'Pilih satu bulan untuk tambah gaji.':('Add Gaji untuk sorang. Add All untuk tambah semua '+S.employees.length+' pekerja bulan ni sekali gus, lepas tu tekan nama untuk isi Hari / betulkan.'));
   let wrap=document.getElementById('gajiList'); if(!wrap) return;
   if(!rows.length){
-    wrap.innerHTML=`<div class="card"><p class="muted">${m===0?'Tiada rekod Simpan untuk tahun '+y+'. Pilih satu bulan untuk tambah gaji.':'Tiada gaji untuk '+(MONTHS[m-1]+' '+y)+'. Tekan + Add Gaji atau + Add All kat bawah.'}</p></div>`;
+    wrap.innerHTML=`<div class="card"><p class="muted">Tiada gaji</p></div>`;
     return;
   }
   wrap.innerHTML=rows.map(p=>{
     let e=S.employees.find(x=>x.id===p.employeeId);
-    return `<div class="swipeRow" style="margin-bottom:8px"><button class="swipeDel" onclick="delPay('${p.id}')">Padam</button><div class="swipeInner" data-pay="${p.id}" ontouchstart="swipeStart(event,'${p.id}')" ontouchmove="swipeMove(event,'${p.id}')" ontouchend="swipeEnd('${p.id}')" onmousedown="swipeStart(event,'${p.id}')" onmousemove="swipeMove(event,'${p.id}')" onmouseup="swipeEnd('${p.id}')" onclick="swipeTap('${p.id}')"><div class="payCard" style="border:none;margin:0"><div class="payTop" onclick="openEditGaji('${p.id}')"><div class="avatar ${p.payType}">${initials(p.employeeName)}</div><div class="payInfo"><b>${p.employeeName}</b><small>${m===0?MONTHS[p.month-1]+' '+p.year+' \u2022 ':''}${p.payType==='tetap'?'Gaji Tetap':p.payType==='hari'?'Ikut Hari':'Ikut Jam'} &bull; Kasar ${fmt(p.gross)}</small></div><div class="payNet"><b>${fmt(p.net)}</b><span class="badge ${p.status==='dibayar'?'dibayar':'belum'}">${p.status==='dibayar'?'Dibayar':'Belum'}</span></div><div style="font-size:18px;color:#999">\u203a</div></div><div class="flex" style="padding:0 12px 12px;gap:6px"><button class="btn2 btnSmall" onclick="event.stopPropagation();viewSlip('${p.id}')">Slip</button><button class="btn2 btnSmall" onclick="event.stopPropagation();togglePay('${p.id}')">Tukar Status</button><button class="btn2 btnSmall" onclick="event.stopPropagation();openEditGaji('${p.id}')">Edit</button><span class="muted" style="font-size:11px;margin-left:4px">Swipe kiri untuk padam</span></div></div></div></div>`;
+    return `<div class="swipeRow" style="margin-bottom:8px"><button class="swipeDel" onclick="delPay('${p.id}')">Padam</button><div class="swipeInner" data-pay="${p.id}" ontouchstart="swipeStart(event,'${p.id}')" ontouchmove="swipeMove(event,'${p.id}')" ontouchend="swipeEnd('${p.id}')" onmousedown="swipeStart(event,'${p.id}')" onmousemove="swipeMove(event,'${p.id}')" onmouseup="swipeEnd('${p.id}')" onclick="swipeTap('${p.id}')"><div class="payCard" style="border:none;margin:0"><div class="payTop" onclick="openEditGaji('${p.id}')"><div class="avatar ${p.payType}">${initials(p.employeeName)}</div><div class="payInfo"><b>${p.employeeName}</b><small>${m===0?MONTHS[p.month-1]+' '+p.year+' \u2022 ':''}${p.payType==='tetap'?'Gaji Tetap':p.payType==='hari'?'Ikut Hari':'Ikut Jam'} &bull; Kasar ${fmt(p.gross)}</small></div><div class="payNet"><b>${fmt(p.net)}</b><span class="badge ${p.status==='dibayar'?'dibayar':'belum'}">${p.status==='dibayar'?'Dibayar':'Belum'}</span></div><div style="font-size:18px;color:#999">\u203a</div></div><div class="flex" style="padding:0 12px 12px;gap:6px"><button class="btn2 btnSmall" onclick="event.stopPropagation();viewSlip('${p.id}')">Slip</button><button class="btn2 btnSmall" onclick="event.stopPropagation();togglePay('${p.id}')">Tukar Status</button><button class="btn2 btnSmall" onclick="event.stopPropagation();openEditGaji('${p.id}')">Edit</button></div></div></div></div>`;
   }).join('');
 }
 let SWIPE={id:null,startX:0,curX:0,open:null,moved:false};
@@ -277,10 +282,10 @@ function swipeMove(e,pid){ if(SWIPE.id!==pid) return; let x=e.touches?e.touches[
 function swipeEnd(pid){ if(SWIPE.id!==pid) return; let dx=SWIPE.curX-SWIPE.startX; let el=document.querySelector('.swipeInner[data-pay="'+pid+'"]'); if(dx<-44){ if(el) el.style.transform='translateX(-88px)'; SWIPE.open=pid; } else { if(el) el.style.transform=''; if(SWIPE.open===pid) SWIPE.open=null; } SWIPE.id=null; }
 function swipeTap(pid){ if(SWIPE.moved){ SWIPE.moved=false; return; } }
 function openAddGaji(prefEmpId){
-  if(curMonth()===0){ alert('Pilih satu bulan dulu untuk tambah gaji.'); return; }
+  if(curMonth()===0){ alert('Pilih satu bulan dulu.'); return; }
   let card=document.getElementById('gajiFormCard'); if(!card) return;
   document.getElementById('gf-id').value='';
-  document.getElementById('gf-title').textContent='Tambah Gaji - '+(MONTHS[curMonth()-1]+' '+curYear());
+  document.getElementById('gf-title').textContent='Tambah - '+(MONTHS[curMonth()-1]+' '+curYear());
   let sel=document.getElementById('gf-emp');
   let m=curMonth(), y=curYear();
   let opts=sortEmps(S.employees).map(e=>{ let has=S.payrolls.some(p=>p.employeeId===e.id&&p.month===m&&p.year===y); return `<option value="${e.id}">${e.name}${has?' (dah ada - akan edit)':''}</option>`; }).join('');
@@ -358,7 +363,7 @@ function saveGajiForm(){
   save(); closeGajiForm(); render(); alert('Gaji disimpan.');
 }
 function addAllGaji(){
-  let m=curMonth(), y=curYear(); if(m===0){ alert('Pilih satu bulan dulu untuk Add All.'); return; }
+  let m=curMonth(), y=curYear(); if(m===0){ alert('Pilih satu bulan dulu.'); return; }
   let added=0, skipped=0;
   sortEmps(S.employees).forEach(e=>{
     let exists=S.payrolls.some(p=>p.employeeId===e.id&&p.month===m&&p.year===y);
@@ -374,7 +379,7 @@ function addAllGaji(){
     added++;
   });
   save(); render();
-  alert(added?added+' pekerja ditambah. '+(skipped?skipped+' dah ada, tak tambah dua kali.':'')+' Tekan nama untuk isi Hari / betulkan.':('Semua '+skipped+' pekerja dah ada gaji bulan ni.'));
+  alert(added?added+' pekerja ditambah. '+(skipped?skipped+' dah ada.':''):('Semua '+skipped+' pekerja dah ada gaji bulan ni.'));
 }
 function toggleExpand(id){ EXPANDED[id]=!EXPANDED[id]; renderGaji(); }
 function updateRow(id){
@@ -383,7 +388,7 @@ function updateRow(id){
   let totGross=0, totNet=0, totCost=0, paid=0;
   S.employees.forEach(x=>{ let dd=BULK[x.id]; if(!dd) return; let rr=bulkCalcOne(x,dd); totGross+=rr.gross; totNet+=rr.net; totCost+=rr.gross+rr.c.kwspEmp+rr.c.socsoEmp+rr.c.eisEmp; if(dd.status==='dibayar') paid++; });
   document.getElementById('g-net').textContent=fmt(totNet); document.getElementById('g-cost').textContent=fmt(totCost); document.getElementById('g-paid').textContent=paid+' / '+S.employees.length; document.getElementById('g-prog').style.width=Math.round(paid/S.employees.length*100)+'%';
-  let _gt=document.getElementById('g-total'); if(_gt) _gt.innerHTML=`<div class="total"><span>Total Kasar Semua</span><span>${fmt(totGross)}</span></div><div class="kv"><span>Total Bersih Semua</span><b>${fmt(totNet)}</b></div><div class="kv"><span>Kos Majikan Semua</span><b>${fmt(totCost)}</b></div><div class="muted" style="margin-top:6px">Tekan nama pekerja untuk edit. Lepas puas hati, tekan Simpan Semua.</div>`;
+  let _gt=document.getElementById('g-total'); if(_gt) _gt.innerHTML=`<div class="total"><span>Total Kasar Semua</span><span>${fmt(totGross)}</span></div><div class="kv"><span>Total Bersih Semua</span><b>${fmt(totNet)}</b></div><div class="kv"><span>Kos Majikan Semua</span><b>${fmt(totCost)}</b></div>`;
 }
 function refreshAllRows(){ renderGaji(); }
 function onMonthChange(){ closeGajiForm(); render(); }
@@ -429,7 +434,7 @@ function renderMajikan(){
     let by={}; yr.forEach(p=>{ if(!by[p.employeeId]) by[p.employeeId]={name:p.employeeName,count:0,gross:0,kwE:0,soE:0,eiE:0,car:0,cost:0}; let b=by[p.employeeId]; b.count++; b.gross+=p.gross; b.kwE+=p.kwspEmployer; b.soE+=p.socsoEmployer; b.eiE+=p.eisEmployer; let cc=p.kwspEmployer+p.socsoEmployer+p.eisEmployer; b.car+=cc; b.cost+=p.gross+cc; });
     let list2=Object.values(by).sort((a,b)=>a.name.localeCompare(b.name));
     let tg=list2.reduce((a,b)=>a+b.gross,0), tc=list2.reduce((a,b)=>a+b.car,0), tco=list2.reduce((a,b)=>a+b.cost,0);
-    let el2=document.getElementById('mj-list'); if(el2) el2.innerHTML=list2.map(b=>`<div class="emp"><b>${b.name}</b><small>${b.count} bulan &bull; Kasar ${fmt(b.gross)}</small><div class="kv"><span>KWSP Majikan</span><b>${fmt(b.kwE)}</b></div><div class="kv"><span>SOCSO Majikan</span><b>${fmt(b.soE)}</b></div><div class="kv"><span>EIS Majikan</span><b>${fmt(b.eiE)}</b></div><div class="kv"><span>Caruman</span><b>${fmt(b.car)}</b></div><div class="kvTotal"><span>Kos Majikan ${y}</span><b>${fmt(b.cost)}</b></div></div>`).join('')||'<p class="muted">Tiada rekod Simpan untuk tahun ni. Tambah gaji kat tab Gaji dulu.</p>';
+    let el2=document.getElementById('mj-list'); if(el2) el2.innerHTML=list2.map(b=>`<div class="emp"><b>${b.name}</b><small>${b.count} bulan &bull; Kasar ${fmt(b.gross)}</small><div class="kv"><span>KWSP Majikan</span><b>${fmt(b.kwE)}</b></div><div class="kv"><span>SOCSO Majikan</span><b>${fmt(b.soE)}</b></div><div class="kv"><span>EIS Majikan</span><b>${fmt(b.eiE)}</b></div><div class="kv"><span>Caruman</span><b>${fmt(b.car)}</b></div><div class="kvTotal"><span>Kos Majikan ${y}</span><b>${fmt(b.cost)}</b></div></div>`).join('')||'<p class="muted">Tiada rekod</p>';
     let cEl2=document.getElementById('mj-cost'); if(cEl2) cEl2.textContent=fmt(tco);
     let caEl2=document.getElementById('mj-caruman'); if(caEl2) caEl2.textContent=fmt(tc);
     let gEl2=document.getElementById('mj-gross'); if(gEl2) gEl2.textContent=fmt(tg);
@@ -440,7 +445,7 @@ function renderMajikan(){
   let totKwE2=monthRows.reduce((a,p)=>a+p.kwspEmployer,0), totSoE2=monthRows.reduce((a,p)=>a+p.socsoEmployer,0), totEiE2=monthRows.reduce((a,p)=>a+p.eisEmployer,0);
   let byM={}; monthRows.forEach(p=>{ if(!byM[p.employeeId]) byM[p.employeeId]={name:p.employeeName,gross:0,net:0,kwE:0,soE:0,eiE:0,car:0,cost:0}; let b=byM[p.employeeId]; b.gross+=p.gross; b.net+=p.net; b.kwE+=p.kwspEmployer; b.soE+=p.socsoEmployer; b.eiE+=p.eisEmployer; let cc=p.kwspEmployer+p.socsoEmployer+p.eisEmployer; b.car+=cc; b.cost+=p.gross+cc; });
   let rows2=Object.values(byM).sort((a,b)=>a.name.localeCompare(b.name));
-  let el=document.getElementById('mj-list'); if(el) el.innerHTML=rows2.map(b=>`<div class="emp"><b>${b.name}</b><small>Kasar ${fmt(b.gross)} &bull; Bersih ${fmt(b.net)}</small><div class="kv"><span>KWSP Majikan</span><b>${fmt(b.kwE)}</b></div><div class="kv"><span>SOCSO Majikan</span><b>${fmt(b.soE)}</b></div><div class="kv"><span>EIS Majikan</span><b>${fmt(b.eiE)}</b></div><div class="kv"><span>Caruman</span><b>${fmt(b.car)}</b></div><div class="kvTotal"><span>Kos Majikan</span><b>${fmt(b.cost)}</b></div></div>`).join('')||'<p class="muted">Tiada rekod Simpan untuk bulan ni. Tambah gaji kat tab Gaji dulu.</p>';
+  let el=document.getElementById('mj-list'); if(el) el.innerHTML=rows2.map(b=>`<div class="emp"><b>${b.name}</b><small>Kasar ${fmt(b.gross)} &bull; Bersih ${fmt(b.net)}</small><div class="kv"><span>KWSP Majikan</span><b>${fmt(b.kwE)}</b></div><div class="kv"><span>SOCSO Majikan</span><b>${fmt(b.soE)}</b></div><div class="kv"><span>EIS Majikan</span><b>${fmt(b.eiE)}</b></div><div class="kv"><span>Caruman</span><b>${fmt(b.car)}</b></div><div class="kvTotal"><span>Kos Majikan</span><b>${fmt(b.cost)}</b></div></div>`).join('')||'<p class="muted">Tiada rekod</p>';
   let cEl=document.getElementById('mj-cost'); if(cEl) cEl.textContent=fmt(totCost2);
   let caEl=document.getElementById('mj-caruman'); if(caEl) caEl.textContent=fmt(totCar2);
   let gEl=document.getElementById('mj-gross'); if(gEl) gEl.textContent=fmt(totGross2);
@@ -452,7 +457,7 @@ function renderMajikan(){
   let byEmp={};
   yearRows.forEach(p=>{ if(!byEmp[p.employeeId]) byEmp[p.employeeId]={name:p.employeeName,count:0,gross:0,kwspE:0,socsoE:0,eisE:0,caruman:0,cost:0}; let b=byEmp[p.employeeId]; b.count++; b.gross+=p.gross; b.kwspE+=p.kwspEmployer; b.socsoE+=p.socsoEmployer; b.eisE+=p.eisEmployer; let c2=p.kwspEmployer+p.socsoEmployer+p.eisEmployer; b.caruman+=c2; b.cost+=p.gross+c2; });
   let list=Object.values(byEmp).sort((a,b)=>a.name.localeCompare(b.name));
-  let yl=document.getElementById('mj-yearList'); if(yl) yl.innerHTML=list.map(b=>`<div class="emp"><b>${b.name} - ${yy}</b> <span class="badge dibayar">${b.count} bulan</span><small>Kasar setahun ${fmt(b.gross)}</small><div class="kv"><span>KWSP Majikan</span><b>${fmt(b.kwspE)}</b></div><div class="kv"><span>SOCSO Majikan</span><b>${fmt(b.socsoE)}</b></div><div class="kv"><span>EIS Majikan</span><b>${fmt(b.eisE)}</b></div><div class="kv"><span>Caruman Setahun</span><b>${fmt(b.caruman)}</b></div><div class="kvTotal"><span>Kos Majikan ${yy}</span><b>${fmt(b.cost)}</b></div></div>`).join('')||'<p class="muted">Tiada rekod Simpan untuk tahun ni. Simpan kat tab Gaji dulu.</p>';
+  let yl=document.getElementById('mj-yearList'); if(yl) yl.innerHTML=list.map(b=>`<div class="emp"><b>${b.name} - ${yy}</b> <span class="badge dibayar">${b.count} bulan</span><small>Kasar setahun ${fmt(b.gross)}</small><div class="kv"><span>KWSP Majikan</span><b>${fmt(b.kwspE)}</b></div><div class="kv"><span>SOCSO Majikan</span><b>${fmt(b.socsoE)}</b></div><div class="kv"><span>EIS Majikan</span><b>${fmt(b.eisE)}</b></div><div class="kv"><span>Caruman Setahun</span><b>${fmt(b.caruman)}</b></div><div class="kvTotal"><span>Kos Majikan ${yy}</span><b>${fmt(b.cost)}</b></div></div>`).join('')||'<p class="muted">Tiada rekod</p>';
   let yt=document.getElementById('mj-yearTotal'); if(yt){ let tg=list.reduce((a,b)=>a+b.gross,0), tc=list.reduce((a,b)=>a+b.caruman,0), tco=list.reduce((a,b)=>a+b.cost,0); yt.innerHTML=`<div class="total"><span>Jumlah Kos Majikan ${yy}</span><span>${fmt(tco)}</span></div><div class="muted">Jumlah Kasar: ${fmt(tg)} &bull; Jumlah Caruman Majikan: ${fmt(tc)}</div>`; }
 }
 function render(){
