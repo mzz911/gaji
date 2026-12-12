@@ -55,12 +55,30 @@ ol{padding-left:18px;line-height:1.6;font-size:14px}
 <label>PIN</label><input id="loginPin" type="password" inputmode="numeric" placeholder="PIN" maxlength="6">
 <button class="btn masuk" style="width:100%;margin-top:14px" onclick="doLogin()">MASUK</button>
 <div class="small" style="margin-top:10px;text-align:center">Zuki: PIN <b>9999</b> — direkod macam pekerja, tapi boleh view semua orang.<br>Fatin / pekerja lain: PIN mula-mula <b>1234</b>, nampak masa sendiri je.</div>
+<div style="margin-top:14px;border-top:1px dashed #e2e8f0;padding-top:12px">
+<button class="btn ghost" style="width:100%" onclick="toggleDaftar()">➕ Daftar Pekerja Baru</button>
+<div id="daftarBox" class="hidden" style="margin-top:10px;text-align:left">
+<label>Nama pekerja</label><input id="dNama" placeholder="Contoh: Aiman" style="width:100%">
+<label>Buat PIN (4-6 angka)</label><input id="dPin" type="password" inputmode="numeric" placeholder="Contoh: 5678" maxlength="6" style="width:100%">
+<label>Phone apa?</label><select id="dPhone" style="width:100%"><option value="iphone">iPhone</option><option value="android">Android</option></select>
+<button class="btn masuk" style="width:100%;margin-top:10px" onclick="doDaftar()">DAFTAR &amp; SETUP AUTO</button>
+<div class="small" id="daftarMsg" style="margin-top:8px"></div>
+</div>
+<div id="setupBox" class="hidden" style="margin-top:12px;text-align:left;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:12px">
+<b id="setupTitle">✅ Dah Daftar!</b>
+<div class="small" id="setupInfo" style="margin-top:6px"></div>
+<div id="setupSteps" style="margin-top:10px"></div>
+<button class="btn masuk" id="btnAutoSetup" style="width:100%;margin-top:10px" onclick="autoSetupIphone()">📱 AUTO SETUP iPHONE — Tekan Sini</button>
+<div class="small" style="margin-top:8px">Lepas tekan, Shortcuts akan terbuka. Kau tekan <b>Next &gt; Done</b> je, 2 kali — sekali untuk Masuk, sekali untuk Keluar. Link dah siap copy, tak payah taip.</div>
+<button class="btn ghost" style="width:100%;margin-top:8px" onclick="copySetupLinks()">📋 Copy Link Masuk + Keluar</button>
+</div>
+</div>
 </div></div>
 <div id="appMain" style="display:none">
 <div class="top"><div style="display:flex;justify-content:space-between;align-items:start"><div><h1>⏱️ Kehadiran Pekerja</h1></div><button onclick="doLogout()" style="background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer">Log Keluar</button></div><div id="loginAs" style="font-size:12px;color:#d1fae5;margin-top:6px"></div><div class="sub">Total masa pekerja ada kat kedai • Live</div><div id="syncBanner" style="background: rgba(255, 255, 255, 0.15); padding: 8px 12px; border-radius: 12px; font-size: 12px;">✅ <b>MODE CLOUD</b> — Auto-keluar bila ping hilang 3 minit / GPS luar 20m — phone admin yang tutupkan</div></div>
 <div class="wrap">
 <div id="view-admin">
-<div class="dash-hero"><div class="small">● LIVE SEKARANG — <span id="adminTime">8:33:49 PTG • 12/12/2026</span></div><div class="big" id="adminCount" style="margin-top:8px">0 orang di kedai</div><div class="small" id="adminSub" style="margin-top:6px">Kedai kosong</div></div>
+<div class="dash-hero"><div class="small">● LIVE SEKARANG — <span id="adminTime">8:45:09 PTG • 12/12/2026</span></div><div class="big" id="adminCount" style="margin-top:8px">0 orang di kedai</div><div class="small" id="adminSub" style="margin-top:6px">Kedai kosong</div></div>
 <div class="kpi"><div class="card"><div class="small">Masuk Hari Ni</div><b id="kpiMasuk">0</b><div class="small">orang</div></div><div class="card"><div class="small">Total Masa Hari Ni</div><b id="kpiTotal">0j 0m</b><div class="small">semua pekerja</div></div></div>
 <div class="card" style="margin-top:12px"><b>Siapa Ada Kat Kedai Sekarang</b><div class="small">Tap nama untuk view report 👆</div><div id="adminList" style="margin-top:6px"><div class="small" style="padding:10px 0">Tiada siapa kat kedai sekarang.</div></div></div>
 <div class="card"><b>Semua Pekerja — Hari Ni</b><div class="small">Tap nama untuk view report pekerja tu 👆</div><div id="adminAll" style="margin-top:6px"><div class="person"><div class="avatar" style="background:#f1f5f9;color:#94a3b8">Z</div><div style="flex:1"><b class="name-link" onclick="openReport('Zuki')">Zuki 👆</b><div class="small">Belum masuk / Dah balik</div></div><div style="text-align:right"><span class="badge out">TAKDE</span><div class="small" style="margin-top:4px">Hari ni: 0j 0m</div></div></div><div class="person"><div class="avatar" style="background:#f1f5f9;color:#94a3b8">F</div><div style="flex:1"><b class="name-link" onclick="openReport('Fatin')">Fatin 👆</b><div class="small">Belum masuk / Dah balik</div></div><div style="text-align:right"><span class="badge out">TAKDE</span><div class="small" style="margin-top:4px">Hari ni: 0j 0m</div></div></div></div></div>
@@ -72,7 +90,7 @@ ol{padding-left:18px;line-height:1.6;font-size:14px}
 <div class="card"><b>Check-In / Check-Out (Backup Manual)</b><label>Pekerja</label><select id="pekerja"><option>Zuki</option><option>Fatin</option></select><div class="small" id="checkInfo">Tekan Semak Lokasi dulu.</div><div class="row" style="margin-top:10px"><button class="btn ghost" onclick="semak()">📍 Semak Lokasi</button></div><div class="row" style="margin-top:8px"><button class="btn masuk" id="btnMasuk" onclick="masuk()" disabled="">MASUK KEDAI</button><button class="btn keluar" id="btnKeluar" onclick="keluar()" disabled="">KELUAR KEDAI</button></div></div>
 </div>
 <div id="view-auto" class="hidden">
-<div class="card"><b>SETUP AUTO — Masuk + Keluar Auto</b><p class="small"><b>RULE:</b> WiFi putus saja TAK dikira keluar. Kira keluar bila GPS dah luar range kedai.</p><label>Pilih pekerja</label><select id="pekerjaAuto"><option>Zuki</option><option>Fatin</option></select><p><b>Link Auto Masuk:</b></p><div class="mono" id="linkMasuk">https://1487698181104239.a.metaaiusercontent.com/html?auto=masuk&amp;nama=Zuki</div><button class="btn ghost" style="margin-top:8px" onclick="copyLink('masuk')">Salin Link Masuk</button><p><b>Link Auto Keluar:</b></p><div class="mono" id="linkKeluar">https://1487698181104239.a.metaaiusercontent.com/html?auto=balik&amp;nama=Zuki</div><button class="btn ghost" style="margin-top:8px" onclick="copyLink('balik')">Salin Link Keluar</button></div>
+<div class="card"><b>SETUP AUTO — Masuk + Keluar Auto</b><p class="small"><b>RULE:</b> WiFi putus saja TAK dikira keluar. Kira keluar bila GPS dah luar range kedai.</p><label>Pilih pekerja</label><select id="pekerjaAuto"><option>Zuki</option><option>Fatin</option></select><p><b>Link Auto Masuk:</b></p><div class="mono" id="linkMasuk">https://1487723781101679.a.metaaiusercontent.com/html?auto=masuk&amp;nama=Zuki</div><button class="btn ghost" style="margin-top:8px" onclick="copyLink('masuk')">Salin Link Masuk</button><p><b>Link Auto Keluar:</b></p><div class="mono" id="linkKeluar">https://1487723781101679.a.metaaiusercontent.com/html?auto=balik&amp;nama=Zuki</div><button class="btn ghost" style="margin-top:8px" onclick="copyLink('balik')">Salin Link Keluar</button></div>
 <div class="card"><b>🍎 iPhone — Shortcuts</b><ol><li>Buka Shortcuts &gt; Automation &gt; +</li><li>Wi-Fi &gt; WiFi kedai &gt; Join &gt; Run Immediately</li><li>Add Action &gt; Open URLs &gt; paste Link Masuk</li><li>Buat satu lagi: Wi-Fi &gt; Leave &gt; paste Link Keluar — app akan check GPS sendiri, kalau masih kat kedai dia tak keluar. TEST: lepas buat, off WiFi manual kat phone Fatin, tengok Safari terbuka sendiri + keluar alert 'GPS dah luar kedai'. Kalau Safari tak terbuka, maksudnya automation tu tak ON / Ask Before Running masih ON.</li><li>Off kan Ask Before Running</li></ol></div>
 </div>
 <div id="view-set" class="hidden">
@@ -129,6 +147,62 @@ function applySession(){
   if(isWorker){ show('dash'); } else { show('admin'); }
 }
 function fillLoginNama(){ let sel=document.getElementById('loginNama'); if(!sel) return; sel.innerHTML = pekerjaList.map(n=>`<option>${n}</option>`).join('') + '<option value="Admin">Admin</option>'; }
+
+// DAFTAR + AUTO SETUP iPHONE
+function toggleDaftar(){ document.getElementById('daftarBox').classList.toggle('hidden'); }
+function baseUrl(){ return location.origin + location.pathname; }
+function linksFor(nama){
+  let b=baseUrl();
+  return { masuk: b+'?auto=masuk&nama='+encodeURIComponent(nama), keluar: b+'?auto=balik&nama='+encodeURIComponent(nama) };
+}
+function doDaftar(){
+  let nama=(document.getElementById('dNama').value||'').trim();
+  let pin=(document.getElementById('dPin').value||'').trim();
+  let phone=document.getElementById('dPhone').value;
+  let msg=document.getElementById('daftarMsg');
+  if(!nama){ msg.innerHTML='❌ Isi nama dulu'; return; }
+  if(!/^\d{4,6}$/.test(pin)){ msg.innerHTML='❌ PIN kena 4-6 angka'; return; }
+  if(pekerjaList.find(p=>p.nama.toLowerCase()===nama.toLowerCase())){ msg.innerHTML='❌ Nama ni dah ada — pilih nama lain / login je'; return; }
+  let rec={nama:nama, pin:pin, phone:phone, role:'pekerja'};
+  pekerjaList.push(rec); savePekerja();
+  fillLoginNama(); fillPekerja();
+  document.getElementById('loginNama').value=nama;
+  msg.innerHTML='✅ '+nama+' dah daftar!';
+  // Tunjuk setup box
+  let L=linksFor(nama);
+  document.getElementById('setupBox').classList.remove('hidden');
+  document.getElementById('setupTitle').textContent='✅ '+nama+' dah daftar! PIN: '+pin;
+  document.getElementById('setupInfo').innerHTML = phone==='iphone'
+    ? 'Phone iPhone — tekan button bawah ni, Shortcuts akan terbuka sendiri. Buat 2 automation: Masuk + Keluar.'
+    : 'Phone Android — guna MacroDroid / Bixby Routines. Link kat bawah ni, copy dan paste kat trigger WiFi CIKNON@unifi.';
+  document.getElementById('setupSteps').innerHTML = '<div class="small"><b>Link Masuk:</b><br><span style="word-break:break-all">'+L.masuk+'</span><br><br><b>Link Keluar:</b><br><span style="word-break:break-all">'+L.keluar+'</span></div>';
+  window._setupNama=nama; window._setupStep=0;
+  document.getElementById('setupBox').scrollIntoView({behavior:'smooth'});
+}
+function copySetupLinks(){
+  let nama=window._setupNama || document.getElementById('loginNama').value;
+  let L=linksFor(nama);
+  let txt='MASUK: '+L.masuk+'\nKELUAR: '+L.keluar;
+  navigator.clipboard.writeText(txt).then(()=>alert('Dah copy! Paste kat Shortcuts.')).catch(()=>{ prompt('Copy manual:', txt); });
+}
+async function autoSetupIphone(){
+  let nama=window._setupNama || document.getElementById('loginNama').value;
+  if(!nama){ alert('Daftar dulu / pilih nama'); return; }
+  let L=linksFor(nama);
+  // Step 1 = Masuk, Step 2 = Keluar. Setiap tekan, copy link tu + buka Shortcuts Automation.
+  let step = window._setupStep||0;
+  if(step===0){
+    await navigator.clipboard.writeText(L.masuk).catch(()=>{});
+    alert('STEP 1/2 — MASUK\n\nLink Masuk dah COPY.\n\nSekarang Shortcuts akan terbuka. Kau buat:\n1. Automation > + > Wi-Fi > Join CIKNON@unifi\n2. Next > Open URLs > PASTE (tekan lama > Paste)\n3. Next > Run Immediately ON, Ask OFF > Done\n\nLepas siap, datang balik sini tekan button ni lagi untuk STEP 2.');
+    window._setupStep=1;
+    location.href='shortcuts://create-automation';
+  } else {
+    await navigator.clipboard.writeText(L.keluar).catch(()=>{});
+    alert('STEP 2/2 — KELUAR\n\nLink Keluar dah COPY.\n\nSekarang buat sama macam tadi tapi:\n1. Automation > + > Wi-Fi > Leave CIKNON@unifi\n2. Next > Open URLs > PASTE\n3. Next > Run Immediately ON, Ask OFF > Done\n\nSiap! Lepas ni '+nama+' masuk/keluar kedai auto.');
+    window._setupStep=0;
+    location.href='shortcuts://create-automation';
+  }
+}
 function doLogin(){
   let nama=document.getElementById('loginNama').value;
   let pin=document.getElementById('loginPin').value.trim();
