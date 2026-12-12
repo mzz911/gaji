@@ -1,4 +1,4 @@
-<html lang="ms"><head><style>
+<html lang="ms"><style>* { -webkit-text-size-adjust: 109.00000000000001% !important; }</style><head><style>
 @font-face {
   font-family: "Optimistic";
   font-style: normal;
@@ -20,380 +20,67 @@
   font-family: "Optimistic Mono", ui-monospace, monospace;
 }
 </style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kehadiran Pekerja v4.0</title>
+<title>Rekod Masa Pekerja - Kaunter</title>
 <style>
-*{box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin:0;background:#f1f5f9;color:#0f172a;padding:0 0 100px}
-.top{background:linear-gradient(135deg,#0f172a,#14532d);color:#fff;padding:22px 18px 28px;border-radius:0 0 24px 24px}
-.top h1{font-size:24px;margin:0}.top .sub{color:#cbd5e1;font-size:13px;margin-top:4px}
-.wrap{padding:14px}.card{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 4px 18px rgba(15,23,42,.07);border:1px solid #eef2f7}
-.row{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:13px 14px;font-size:15px;font-weight:700;cursor:pointer;flex:1}
-.masuk{background:#16a34a;color:#fff}.keluar{background:#ea580c;color:#fff}.ghost{background:#eef2f7;color:#0f172a}.danger{background:#fee2e2;color:#b91c1c}
-.small{font-size:12px;color:#64748b}.big{font-size:32px;font-weight:800;line-height:1}
-select,input{width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:12px;font-size:16px;background:#fff}
-label{font-size:13px;color:#475569;display:block;margin:12px 0 5px;font-weight:600}
-.bar{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:10px 0}.bar>div{height:100%;background:linear-gradient(90deg,#16a34a,#22c55e)}
-.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700}.in{background:#dcfce7;color:#166534}.out{background:#f1f5f9;color:#64748b}
-.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block;animation:pulse 1.5s infinite}@keyframes pulse{0%{opacity:1}50%{opacity:.3}100%{opacity:1}}
-.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #e2e8f0;padding:6px;z-index:50}.tabs button{flex:1;padding:12px 4px;border:0;background:#fff;font-weight:700;font-size:12px;border-radius:12px;color:#64748b}.tabs button.on{color:#16a34a;background:#f0fdf4}.hidden{display:none!important}.mono{font-family:monospace;word-break:break-all;background:#f8fafc;padding:10px;border-radius:10px;font-size:12px;border:1px solid #e2e8f0}
-.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kpi .card{margin:0}.kpi b{font-size:22px}
-.dash-hero{background:linear-gradient(135deg,#111827,#166534);color:#fff;border-radius:18px;padding:18px;margin-bottom:12px}.dash-hero .big{font-size:36px}.dash-hero .small{color:#d1fae5}
-.person{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f1f5f9}.avatar{width:46px;height:46px;border-radius:50%;background:#dcfce7;color:#166534;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex-shrink:0}.person:last-child{border:0}
-ol{padding-left:18px;line-height:1.6;font-size:14px}
-.report-modal{position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:999;display:flex;align-items:flex-end;justify-content:center}
-.report-box{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px 30px}
-.meter{display:flex;height:22px;border-radius:99px;overflow:hidden;background:#e2e8f0;margin:10px 0;position:relative}.meter .before{background:#e2e8f0}.meter .after{background:#f1f5f9}.now-line{position:absolute;top:-4px;bottom:-4px;width:3px;background:#0f172a;border-radius:2px;box-shadow:0 0 0 2px #fff}.now-label{font-size:11px;font-weight:700}
-.meter .on{background:#22c55e}.meter .off{background:#ef4444}
-.sesi{border:1px solid #eef2f7;border-radius:14px;padding:12px;margin-bottom:8px}
-.break-row{background:#fef2f2;border:1px dashed #fca5a5;border-radius:12px;padding:10px;margin:-4px 0 8px;text-align:center;color:#b91c1c;font-weight:700;font-size:13px}
-.name-link{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.close-big{background:#0f172a!important;color:#fff!important;padding:16px!important;font-size:16px!important;width:100%;margin-top:14px}
-</style></head><body>
-
-<div id="appMain" style="display: block;">
-<div class="top"><div style="display:flex;justify-content:space-between;align-items:start"><div><h1>⏱️ Kehadiran Pekerja</h1></div><div style="display:flex;gap:6px"><button onclick="showLogin()" style="background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer">🔐 Login</button><button onclick="doLogout()" style="background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer">Log Keluar</button></div></div><div id="loginAs" style="font-size:12px;color:#d1fae5;margin-top:6px"></div><div class="sub">Total masa pekerja ada kat kedai • Live</div><div id="appVersionBadge" style="margin-top:6px;display:inline-block;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800">v4.0 • 13 Dec 2026</div><div id="syncBanner" style="background: rgba(255, 255, 255, 0.15); padding: 8px 12px; border-radius: 12px; font-size: 12px;">✅ <b>MODE CLOUD — REKOD TANPA LOGIN</b> — Masa dikira dari cloud, bukan dari phone pekerja. Pekerja tutup app / lock phone / tak login pun masa TETAP jalan. Keluar bila GPS luar range kedai.</div><div id="offlineBanner" style="display:none;margin-top:8px;background:#fef3c7;border:1px solid #f59e0b;color:#92400e;padding:10px 12px;border-radius:12px;font-size:13px;font-weight:700"></div></div>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:#f3f4f6;color:#111}
+header{background:#111;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:#9ca3af;font-size:13px}
+.tabs{display:flex;gap:8px;padding:12px 16px}.tabs button{flex:1;padding:12px;border:0;border-radius:12px;font-weight:800;font-size:16px;background:#e5e7eb}.tabs button.on{background:#111;color:#fff}
+.wrap{padding:0 16px 30px;max-width:900px;margin:0 auto}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.live{border:2px solid #16a34a}.dot{width:12px;height:12px;border-radius:50%;background:#16a34a;display:inline-block;animation:blink 1s infinite}@keyframes blink{50%{opacity:.2}}
+.big{font-size:26px;font-weight:900}.muted{color:#6b7280;font-size:13px}
+.btn{border:0;border-radius:12px;padding:14px 16px;font-weight:800;font-size:16px;cursor:pointer;width:100%}
+.btn-g{background:#16a34a;color:#fff}.btn-r{background:#dc2626;color:#fff}.btn-d{background:#111;color:#fff}.btn-o{background:#f59e0b;color:#fff}
+.row{display:flex;gap:10px}.row>*{flex:1}
+input,select{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:10px;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 8px;border-bottom:1px solid #eee;text-align:left}
+.chip{display:inline-block;background:#e5e7eb;padding:8px 12px;border-radius:999px;margin:4px;font-weight:700}
+.code{background:#111;color:#a7f3d0;padding:12px;border-radius:10px;word-break:break-all;font-size:13px}
+</style></head>
+<body>
+<header><h1>🕒 Rekod Masa Pekerja - Kaunter</h1><p id="clock">13/12/2026, 1:53:53 PG</p></header>
+<div class="tabs"><button id="t-kaunter" class="on" onclick="show('kaunter')">KAUNTER</button><button id="t-pekerja" onclick="show('pekerja')">PEKERJA</button><button id="t-rekod" onclick="show('rekod')">REKOD</button></div>
 <div class="wrap">
-<div id="view-admin">
-<div class="dash-hero"><div class="small">● LIVE SEKARANG — <span id="adminTime">1:18:36 PG • 13/12/2026</span></div><div class="big" id="adminCount" style="margin-top:8px">0 orang di kedai</div><div class="small" id="adminSub" style="margin-top:6px">Kedai kosong</div><div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn masuk" style="padding:10px 16px" onclick="syncRetry(true)">↻ Refresh LIVE</button><span id="lastSyncLabel" style="font-size:12px;opacity:.9">✅ Cloud dikemaskini 1:18:36 PG</span></div><div class="small" style="margin-top:6px;opacity:.85">Tak perlu tutup browser — tekan ni je, atau biar je app tarik sendiri tiap 5 saat.</div></div>
-<div class="kpi"><div class="card"><div class="small">Masuk Hari Ni</div><b id="kpiMasuk">0</b><div class="small">orang</div></div><div class="card"><div class="small">Total Masa Hari Ni</div><b id="kpiTotal">00:00:00</b><div class="small">semua pekerja</div></div></div>
-<div class="card" style="margin-top:12px"><b>Siapa Ada Kat Kedai Sekarang</b><div class="small">Tap nama untuk view report 👆</div><div id="adminList" style="margin-top:6px"><div class="small" style="padding:10px 0">Tiada siapa kat kedai sekarang.</div></div></div>
-<div class="card"><b>Semua Pekerja — Hari Ni</b><div class="small">Tap nama untuk view report pekerja tu 👆</div><div id="adminAll" style="margin-top:6px"><div class="person"><div class="avatar" style="background:#f1f5f9;color:#94a3b8">Z</div><div style="flex:1"><b class="name-link" onclick="openReport('Zuki')">Zuki 👆</b><div class="small">Belum masuk / Dah balik</div></div><div style="text-align:right"><span class="badge out">TAKDE</span><div class="small" style="margin-top:4px">Hari ni: 00:00:00</div></div></div><div class="person"><div class="avatar" style="background:#f1f5f9;color:#94a3b8">F</div><div style="flex:1"><b class="name-link" onclick="openReport('Fatin')">Fatin 👆</b><div class="small">Belum masuk / Dah balik</div></div><div style="text-align:right"><span class="badge out">TAKDE</span><div class="small" style="margin-top:4px">Hari ni: 00:00:00</div></div></div></div></div>
-<div class="card"><b>Dashboard Action</b><div class="row" style="margin-top:8px"><button class="btn ghost" onclick="syncPull()">🔄 Refresh</button><button class="btn danger" onclick="adminForceAllOut()">Force Semua Keluar</button></div></div>
-</div>
-<div id="view-dash" class="hidden">
-<div class="card"><div class="row"><button class="btn ghost" onclick="setRange('hari')">Hari Ini</button><button class="btn ghost" onclick="setRange('minggu')">Minggu Ini</button><button class="btn ghost" onclick="setRange('bulan')">Bulan Ini</button></div><div style="margin-top:10px"><input type="date" id="tarikh"></div><div class="small" id="rangeLabel" style="margin-top:6px">Paparan: 12/12/2026 hingga 12/12/2026</div></div>
-<div class="card" id="cardReportSaya" style="display:none"><button class="btn masuk" style="width:100%;padding:14px;font-size:16px" onclick="openReportSaya()">📋 Tengok Report Saya</button><div class="small" style="margin-top:6px;text-align:center">Meter hijau / merah, total kerja &amp; total keluar — report kau sendiri je</div></div>
-<div id="list"><div class="card"><div style="display:flex;justify-content:space-between"><b class="name-link" onclick="openReport('Zuki')">Zuki 👆</b><span class="badge out">DAH BALIK / BELUM MASUK</span></div><div class="big" style="margin-top:8px">00:00:00</div><div class="small">0 sesi • Masuk: -</div><div class="bar"><div style="width:0%"></div></div></div><div class="card"><div style="display:flex;justify-content:space-between"><b class="name-link" onclick="openReport('Fatin')">Fatin 👆</b><span class="badge out">DAH BALIK / BELUM MASUK</span></div><div class="big" style="margin-top:8px">00:00:00</div><div class="small">0 sesi • Masuk: -</div><div class="bar"><div style="width:0%"></div></div></div></div>
-<div class="card"><b>Check-In / Check-Out (Backup Manual)</b><label>Pekerja</label><select id="pekerja"><option>Zuki</option><option>Fatin</option></select><div class="small" id="checkInfo">Tekan Semak Lokasi dulu.</div><div class="row" style="margin-top:10px"><button class="btn ghost" onclick="semak()">📍 Semak Lokasi</button></div><div class="row" style="margin-top:8px"><button class="btn masuk" id="btnMasuk" onclick="masuk()">MASUK KEDAI</button><button class="btn keluar" id="btnKeluar" onclick="keluar()">KELUAR KEDAI</button></div></div>
-</div>
-<div id="view-auto" class="hidden">
-<div class="card"><b>SETUP AUTO — Masuk + Keluar Auto</b><p class="small"><b>RULE:</b> WiFi putus saja TAK dikira keluar. Kira keluar bila GPS dah luar range kedai.</p><label>Pilih pekerja</label><select id="pekerjaAuto"><option>Zuki</option><option>Fatin</option></select><p><b>Link Auto Masuk:</b></p><div class="mono" id="linkMasuk">https://1488208197719904.a.metaaiusercontent.com/html?auto=masuk&amp;nama=Zuki</div><button class="btn ghost" style="margin-top:8px" onclick="copyLink('masuk')">Salin Link Masuk</button><p><b>Link Auto Keluar:</b></p><div class="mono" id="linkKeluar">https://1488208197719904.a.metaaiusercontent.com/html?auto=balik&amp;nama=Zuki</div><button class="btn ghost" style="margin-top:8px" onclick="copyLink('balik')">Salin Link Keluar</button></div>
-<div class="card"><b>🍎 iPhone — Shortcuts</b><ol><li>Buka Shortcuts &gt; Automation &gt; +</li><li>Wi-Fi &gt; WiFi kedai &gt; Join &gt; Run Immediately</li><li>Add Action &gt; Open URLs &gt; paste Link Masuk</li><li>Buat satu lagi: Wi-Fi &gt; Leave &gt; paste Link Keluar — app akan check GPS sendiri, kalau masih kat kedai dia tak keluar</li><li>Off kan Ask Before Running</li></ol></div>
-</div>
-<div id="view-set" class="hidden">
-<div class="card"><b>Tetapan Kedai</b><label>Latitude Kedai</label><input id="lat"><label>Longitude Kedai</label><input id="lng"><button class="btn ghost" onclick="gunaLokasi()">📍 Guna Lokasi Semasa (buat masa kat kedai)</button><label>Radius (meter) — Keluar bila GPS lebih dari ni</label><input id="radius" type="number" value="100"><button class="btn masuk" style="margin-top:12px" onclick="simpanSet()">Simpan Tetapan</button><div class="small" id="setInfo"></div>
-<label>Tambah Pekerja Baru</label><div class="row"><input id="namaBaru" placeholder="Nama pekerja"><button class="btn ghost" onclick="tambahPekerja()">Tambah</button></div>
-<div style="margin-top:14px"><b>Senarai Pekerja — Boleh Edit / Padam</b><div id="senaraiPekerjaEdit" style="margin-top:8px"><div style="display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #f1f5f9"><b style="flex:1">Zuki</b><button class="btn ghost" style="flex:0;padding:8px 12px" onclick="editPekerja(0)">✏️ Edit</button><button class="btn ghost" style="flex:0;padding:8px 12px" onclick="padamPekerja(0)">🗑️</button></div><div style="display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #f1f5f9"><b style="flex:1">Fatin</b><button class="btn ghost" style="flex:0;padding:8px 12px" onclick="editPekerja(1)">✏️ Edit</button><button class="btn ghost" style="flex:0;padding:8px 12px" onclick="padamPekerja(1)">🗑️</button></div></div></div>
-<div style="margin-top:14px"><b>PIN Pekerja</b><div id="pinList" style="margin-top:8px"><div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #f1f5f9"><b style="flex:1">Zuki</b><input id="pin_Zuki" value="9999" inputmode="numeric" maxlength="6" style="width:110px;padding:8px"><button class="btn ghost" style="flex:0;padding:8px 12px" onclick="saveOnePin('Zuki')">Simpan</button></div><div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #f1f5f9"><b style="flex:1">Admin</b><input id="pin_Admin" value="9999" inputmode="numeric" maxlength="6" style="width:110px;padding:8px"><button class="btn ghost" style="flex:0;padding:8px 12px" onclick="saveOnePin('Admin')">Simpan</button></div><div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #f1f5f9"><b style="flex:1">Fatin</b><input id="pin_Fatin" value="1234" inputmode="numeric" maxlength="6" style="width:110px;padding:8px"><button class="btn ghost" style="flex:0;padding:8px 12px" onclick="saveOnePin('Fatin')">Simpan</button></div></div></div>
-<button class="btn ghost" style="margin-top:10px" onclick="exportCSV()">⬇ Export CSV Total Masa</button></div>
-<div class="card"><b>☁️ Supabase — Dah hardcode</b><div class="small" id="sbInfo">Cloud GAGAL: Load failed</div></div>
-</div>
-</div>
-<div id="reportModal" class="report-modal hidden" onclick="if(event.target===this){this.classList.add('hidden');this.style.display='none';}">
-<div class="report-box">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="reportNama" style="margin:0">Report</h2><button onclick="closeReport()" style="background:#f1f5f9;border:0;border-radius:12px;padding:12px 18px;font-weight:800;font-size:16px;cursor:pointer;flex-shrink:0">✕ Tutup</button></div>
-<div class="small" id="reportTarikh" style="margin-top:4px"></div>
-<div class="row" style="margin-top:12px"><button class="btn ghost" onclick="setReportRange('hari')">Hari Ini</button><button class="btn ghost" onclick="setReportRange('minggu')">Minggu Ini</button><button class="btn ghost" onclick="setReportRange('bulan')">Bulan Ini</button></div>
-<div style="margin-top:12px"><input type="date" id="reportDate"></div>
-<div class="kpi" style="margin-top:12px"><div class="card"><div class="small">Total Kerja</div><b id="reportTotal">0j 0m</b></div><div class="card"><div class="small">Total Keluar (Rehat)</div><b id="reportBreak" style="color:#dc2626">0j 0m</b></div></div>
-<div class="card" style="margin-top:12px"><b>Meter Hari Ni</b><div class="small">🟢 Hijau = kat kedai &nbsp; 🔴 Merah = keluar sekejap</div><div class="small" style="margin:4px 0;color:#64748b">Tarik kiri-kanan untuk tengok gap</div>
-<div class="meter-wrap" id="meterWrap" style="overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border-radius:12px"><div id="meterInner" style="position:relative;min-width:100%"><div class="meter" id="reportMeter"></div><div id="meterTicks" style="position:relative;height:14px;font-size:10px;color:#64748b"></div></div></div>
-<div class="small" id="reportMeterLabel"></div><div class="small" id="meterGapInfo" style="margin-top:4px;color:#b91c1c;font-weight:600"></div></div>
-<div id="reportSesi" style="margin-top:8px"></div>
-<div class="small" id="reportNota" style="margin-top:8px"></div>
-<button class="btn close-big" onclick="closeReport()">⬅ KEMBALI</button>
-</div></div>
-<div id="appVersionFooter" style="text-align:center;font-size:11px;color:#94a3b8;padding:8px 0 4px">Kehadiran Pekerja v4.0 • 13 Dec 2026 • Refresh dah ok — tak perlu tutup browser: on WiFi / buka tab, app cuba tarik cloud 4 kali (0s/2s/5s/10s) sampai kena, auto-sync tiap 5s, ada butang Refresh LIVE + jam last sync</div>
-<div class="tabs"><button id="t-admin" class="on" onclick="show('admin')">📊 Dashboard</button><button id="t-dash" onclick="show('dash')">⏱️ Total Masa</button><button id="t-auto" onclick="show('auto')">📶 Auto</button><button id="t-set" onclick="show('set')">⚙️ Tetapan</button></div>
+<div id="v-kaunter"><div class="card"><div class="big">SIAPA ADA KAT KEDAI</div><div class="muted">Ahad, 13 Disember 2026 — 0 orang LIVE</div></div><div class="card"><div class="big">Tiada pekerja kat kedai sekarang</div><div class="muted">Bila pekerja connect Wifi Kedai, nama dia akan naik sini auto.</div></div><div class="card"><b>DAH BALIK HARI NI</b><div class="muted">Belum ada</div></div><div class="card"><b>BELUM MASUK</b><div><span class="chip">Zuki</span><span class="chip">Fatin</span></div></div></div>
+<div id="v-pekerja" style="display:none"><div class="card"><b>Tambah Pekerja</b><div class="row" style="margin-top:10px"><input id="newNama" placeholder="Nama pekerja baru"><button class="btn btn-d" onclick="addP()">Tambah</button></div></div><div class="card"><div class="big">Zuki</div><div class="row" style="margin-top:10px"><button class="btn btn-g" onclick="masuk('Zuki')">MASUK KERJA</button><button class="btn btn-r" onclick="balik('Zuki')">BALIK</button></div><div style="margin-top:10px"><div class="muted">Link Auto untuk Shortcuts / Routines:</div><div class="code">?auto=masuk&amp;nama=Zuki</div><div class="code" style="margin-top:6px">?auto=balik&amp;nama=Zuki</div><div class="muted" style="margin-top:6px">iPhone: Shortcuts &gt; Automation &gt; Bila connect Wifi Kedai → Buka link Masuk. Bila disconnect → Buka link Balik.</div></div></div><div class="card"><div class="big">Fatin</div><div class="row" style="margin-top:10px"><button class="btn btn-g" onclick="masuk('Fatin')">MASUK KERJA</button><button class="btn btn-r" onclick="balik('Fatin')">BALIK</button></div><div style="margin-top:10px"><div class="muted">Link Auto untuk Shortcuts / Routines:</div><div class="code">?auto=masuk&amp;nama=Fatin</div><div class="code" style="margin-top:6px">?auto=balik&amp;nama=Fatin</div><div class="muted" style="margin-top:6px">iPhone: Shortcuts &gt; Automation &gt; Bila connect Wifi Kedai → Buka link Masuk. Bila disconnect → Buka link Balik.</div></div></div></div>
+<div id="v-rekod" style="display:none"><div class="card"><div class="row"><select id="filterNama" onchange="render()"><option>Semua</option><option>Zuki</option><option>Fatin</option></select><button class="btn btn-o" onclick="if(confirm('Padam semua rekod?')){rekod=[];save();}">Padam Rekod</button></div></div><div class="card"><table><tbody><tr><th>Nama</th><th>Tarikh</th><th>Masuk</th><th>Balik</th><th>Total</th></tr><tr><td colspan="5">Tiada rekod lagi</td></tr></tbody></table></div></div>
 </div>
 <script>
-let SB_URL='https://axlmkmpxqaoolmhfdtgg.supabase.co'; let SB_KEY='sb_publishable_W0IEAMovN7QuQmcQ3n4-6Q_sfS0mmpM';
-let APP_VERSION='v4.0'; let APP_VERSION_DATE='13 Dec 2026'; let APP_VERSION_NOTE='Refresh dah ok — tak perlu tutup browser: on WiFi / buka tab, app cuba tarik cloud 4 kali (0s/2s/5s/10s) sampai kena, auto-sync tiap 5s, ada butang Refresh LIVE + jam last sync';
-let pekerjaList=JSON.parse(localStorage.getItem('kh_pekerja_v2')||'["Zuki","Fatin"]');
-if(!pekerjaList.includes('Zuki')){pekerjaList.unshift('Zuki');}
-if(!pekerjaList.includes('Fatin')){pekerjaList.push('Fatin');}
-let rekod=JSON.parse(localStorage.getItem('kh_rekod')||'[]');
-let set=JSON.parse(localStorage.getItem('kh_set')||'{"radius":100,"lat":"","lng":""}');
-let range='hari';
-let pins=JSON.parse(localStorage.getItem('kh_pins')||'{}');
-function getPin(n){ if(n==='Zuki') return pins['Zuki']||'9999'; if(n==='Admin') return pins['Admin']||'9999'; return pins[n]||'1234'; }
-function savePins(){ localStorage.setItem('kh_pins', JSON.stringify(pins)); }
-let session = JSON.parse(sessionStorage.getItem('kh_session')||'null');
-function isPekerjaBiasa(){ return session && session.role==='pekerja'; }
-function applySession(){
-  let _ls=document.getElementById('loginScreen'); if(_ls) _ls.remove(); let loginEl=document.getElementById('loginScreen'); let mainEl=document.getElementById('appMain');
-  if(!session){ session={role:'guest',nama:''}; sessionStorage.setItem('kh_session', JSON.stringify(session)); }
-  if(loginEl) loginEl.style.display='none'; if(mainEl) mainEl.style.display='block';
-  loginEl.style.display='none'; mainEl.style.display='block';
-  document.getElementById('loginAs').textContent = session.role==='admin' ? 'Login sebagai: Admin (nampak semua pekerja)' : session.role==='zuki' ? 'Login sebagai: Zuki — direkod macam pekerja, tapi boleh view semua orang' : session.role==='guest' ? 'Mode tanpa login — app REKOD walaupun pekerja tak login. Masa jalan kat cloud. PIN hanya untuk tengok report & setting.' : 'Login sebagai: '+session.nama+' (nampak masa kau sendiri je)';
-  let isWorker = isPekerjaBiasa();
-  document.getElementById('t-admin').style.display = isWorker?'none':'';
-  document.getElementById('t-set').style.display = isWorker?'none':'';
-  document.getElementById('t-auto').style.display = isWorker?'none':'';
-  document.getElementById('t-dash').textContent = isWorker?'⏱️ Masa Saya':'⏱️ Total Masa';
-  let crs=document.getElementById('cardReportSaya'); if(crs) crs.style.display=isWorker?'block':'none';
-  if(isWorker){ show('dash'); } else { show('admin'); }
-}
-function fillLoginNama(){ if(!pekerjaList || !pekerjaList.length){ pekerjaList=['Zuki','Fatin']; } let sel=document.getElementById('loginNama'); if(!sel) return; sel.innerHTML = pekerjaList.map(n=>`<option>${n}</option>`).join('') + '<option value="Admin">Admin</option>'; }
-function doLogin(){
-  let nama=document.getElementById('loginNama').value;
-  let pin=document.getElementById('loginPin').value.trim();
-  if(pin !== getPin(nama)){ alert('PIN salah. Zuki 9999, pekerja lain 1234 mula-mula.'); return; }
-  session = nama==='Admin' ? {role:'admin', nama:nama} : nama==='Zuki' ? {role:'zuki', nama:'Zuki'} : {role:'pekerja', nama:nama};
-  sessionStorage.setItem('kh_session', JSON.stringify(session));
-  document.getElementById('loginPin').value='';
-  hideLogin(); showVersion(); applySession(); render(); alert('Selamat datang '+nama);
-}
-function showLogin(){ let el=document.getElementById('loginScreen'); if(el){ el.style.display='flex'; fillLoginNama(); } }
-function hideLogin(){ let el=document.getElementById('loginScreen'); if(el) el.style.display='none'; }
-function doLogout(){ let _open=rekod.find(r=>!r.keluar); session={role:'guest',nama:_open?_open.nama:''}; sessionStorage.setItem('kh_session', JSON.stringify(session)); hideLogin(); showVersion(); applySession(); render(); alert('Logout — tapi masa kerja TETAP jalan kat cloud. Tutup app / lock phone pun masa jalan selagi tak keluar.'); }
-function renderPinList(){
-  let el=document.getElementById('pinList'); if(!el) return;
-  let names=['Zuki','Admin', ...pekerjaList.filter(n=>n!=='Zuki')];
-  el.innerHTML = names.map(n=>`<div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #f1f5f9"><b style="flex:1">${n}</b><input id="pin_${n}" value="${getPin(n)}" inputmode="numeric" maxlength="6" style="width:110px;padding:8px"><button class="btn ghost" style="flex:0;padding:8px 12px" onclick="saveOnePin('${n}')">Simpan</button></div>`).join('');
-}
-function saveOnePin(n){ let v=document.getElementById('pin_'+n).value.trim(); if(!v){alert('PIN kosong');return;} pins[n]=v; savePins(); alert('PIN '+n+' dah tukar jadi '+v); }
-function save(){localStorage.setItem('kh_rekod',JSON.stringify(rekod));localStorage.setItem('kh_pekerja_v2',JSON.stringify(pekerjaList));localStorage.setItem('kh_set',JSON.stringify(set));}
-let pending=JSON.parse(localStorage.getItem('kh_pending')||'[]');
-function savePending(){ localStorage.setItem('kh_pending',JSON.stringify(pending)); }
-function queuePending(type,rec){ pending.push({type, nama:rec.nama, masuk:rec.masuk, keluar:rec.keluar, auto:rec.auto, id:rec.id||null, at:Date.now()}); savePending(); }
-async function syncPending(){
-  if(!pending.length) return; if(!navigator.onLine) return;
-  let still=[];
-  for(let q of pending){
-    try{
-      if(q.type==='insert'){
-        let r=await fetch(SB_URL+'/rest/v1/kehadiran',{method:'POST',headers:sbHeaders(),body:JSON.stringify({nama:q.nama,masuk:q.masuk,keluar:q.keluar,auto:q.auto})});
-        let j=await r.json(); if(!r.ok) throw new Error('insert gagal');
-        // lepas naik cloud, bagi id kat rekod local yang sama supaya keluar lepas ni boleh update
-        let local=rekod.find(x=>x.nama===q.nama&&x.masuk===q.masuk&&!x.id); if(local&&j&&j[0]) local.id=j[0].id;
-      } else if(q.type==='update'){
-        // cari id terkini dari rekod local, kalau takde id, tukar jadi insert
-        let local=rekod.find(x=>x.nama===q.nama&&x.masuk===q.masuk);
-        if(!local||!local.id){ q.type='insert'; still.push(q); continue; }
-        let r=await fetch(SB_URL+'/rest/v1/kehadiran?id=eq.'+local.id,{method:'PATCH',headers:sbHeaders(),body:JSON.stringify({keluar:q.keluar})});
-        if(!r.ok) throw new Error('update gagal');
-      }
-    }catch(e){ still.push(q); }
-  }
-  pending=still; savePending(); if(still.length!==pending.length||!still.length) save();
-  updateOfflineBanner();
-}
-function showVersion(){
-  let txt=APP_VERSION+' • '+APP_VERSION_DATE+' • '+APP_VERSION_NOTE;
-  let b=document.getElementById('appVersionBadge'); if(b) b.textContent=APP_VERSION+' • '+APP_VERSION_DATE;
-  let l=document.getElementById('appVersionLogin'); if(l) l.textContent=APP_VERSION+' • '+APP_VERSION_DATE;
-  let f=document.getElementById('appVersionFooter'); if(f) f.textContent='Kehadiran Pekerja '+txt;
-  document.title='Kehadiran Pekerja '+APP_VERSION;
-}
-function updateOfflineBanner(){
-  let b=document.getElementById('offlineBanner'); if(!b) return;
-  if(!navigator.onLine){ b.style.display='block'; b.textContent='📴 OFFLINE — line putus. Rekod simpan dalam phone ni je dulu. Pekerja masih dikira ADA DI KEDAI. Bila line ada, dia auto hantar ke cloud.'; }
-  else if(pending.length){ b.style.display='block'; b.textContent='🔄 Ada '+pending.length+' rekod belum naik cloud — tengah cuba hantar...'; }
-  else { b.style.display='none'; }
-}
-window.addEventListener('online',()=>{ updateOfflineBanner(); syncRetry(false); });
-window.addEventListener('offline',()=>{ updateOfflineBanner(); });
-function sbHeaders(){return {'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=representation'};}
-
-async function sendPing(){
-  try{
-    let nama=(session&&session.nama)||''; if(!nama){ let _open=rekod.find(r=>!r.keluar); if(_open) nama=_open.nama; } if(!nama||nama==='Admin') return;
-    if(!rekod.find(r=>r.nama===nama && !r.keluar)) return;
-    let pos=null; try{ pos=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{enableHighAccuracy:true,timeout:5000})); }catch(e){}
-    await fetch(SB_URL+'/rest/v1/kehadiran_ping',{method:'POST',headers:sbHeaders(),body:JSON.stringify({nama:nama,ts:Date.now(),lat:pos?pos.coords.latitude:null,lng:pos?pos.coords.longitude:null})});
-  }catch(e){}
-}
-async function checkAutoOut(){
-  // v3.7+ DIMATIKAN — phone admin JANGAN tendang pekerja keluar ikut ping. Keluar hanya dari phone pekerja sendiri.
-  return;
-  try{
-    if(!session || session.role==='pekerja') return; if(!set.lat||!set.lng) return;
-    let r=await fetch(SB_URL+'/rest/v1/kehadiran_ping?select=*&order=ts.desc&limit=200',{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}});
-    if(!r.ok) return;
-    let pings=await r.json(); let byNama={}; pings.forEach(pp=>{ if(!byNama[pp.nama]) byNama[pp.nama]=pp; });
-    let now=Date.now();
-    for(let rec of [...rekod].filter(x=>!x.keluar)){
-      let last=byNama[rec.nama]; if(!last) continue;
-      let gap=now-last.ts;
-      let dist=null; if(last.lat && last.lng && set.lat && set.lng){ dist=jarak(last.lat,last.lng,+set.lat,+set.lng); }
-      let shouldOut=false;
-      // WiFi tutup / blackout / takde line = ping tak sampai, gap jadi besar.
-      // Tu BUKAN bukti pekerja dah keluar — dia mungkin masih kat kedai.
-      // Keluar HANYA kalau GPS terakhir SAH luar radius kedai.
-      if(dist!==null && dist>(set.radius||20)) shouldOut=true;
-      // gap besar saja TIDAK dikira keluar lagi.
-      if(shouldOut){ rec.keluar=last.ts; save(); await sbUpdate(rec); }
-    }
-  }catch(e){}
-}
-async function syncPull(){try{ await syncPending(); let r=await fetch(SB_URL+'/rest/v1/kehadiran?select=*&order=masuk.desc&limit=1000',{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}}); if(!r.ok) throw new Error('HTTP '+r.status); let rows=await r.json(); let cloud=rows.map(x=>({id:x.id,nama:x.nama,masuk:x.masuk,keluar:x.keluar,auto:x.auto})); let cloudKeys=new Set(cloud.map(x=>x.nama+'|'+x.masuk)); let localUnsynced=rekod.filter(x=>!x.id||!cloudKeys.has(x.nama+'|'+x.masuk)); rekod=cloud.concat(localUnsynced); save(); let el=document.getElementById('sbInfo'); if(el) el.textContent='Cloud OK: '+rekod.length+' rekod • '+new Date().toLocaleTimeString('ms-MY');}catch(e){let el=document.getElementById('sbInfo'); if(el) el.textContent='Cloud GAGAL: '+e.message;} updateBanner(); render(); await checkAutoOut(); render(); if(reportNama) renderReport();}
-async function sbInsert(rec){try{let r=await fetch(SB_URL+'/rest/v1/kehadiran',{method:'POST',headers:sbHeaders(),body:JSON.stringify({nama:rec.nama,masuk:rec.masuk,keluar:rec.keluar,auto:rec.auto})}); if(!r.ok) throw new Error('insert gagal'); let j=await r.json(); if(j&&j[0]) rec.id=j[0].id; save();}catch(e){ queuePending('insert',rec); updateOfflineBanner(); }}
-async function sbUpdate(rec){ if(!rec.id){ queuePending('insert',rec); updateOfflineBanner(); return; } try{let r=await fetch(SB_URL+'/rest/v1/kehadiran?id=eq.'+rec.id,{method:'PATCH',headers:sbHeaders(),body:JSON.stringify({keluar:rec.keluar})}); if(!r.ok) throw new Error('update gagal');}catch(e){ queuePending('update',rec); updateOfflineBanner(); }}
-function updateBanner(){let b=document.getElementById('syncBanner'); if(b){b.style.cssText='background:rgba(255,255,255,.15);padding:8px 12px;border-radius:12px;font-size:12px'; b.innerHTML='✅ <b>MODE CLOUD — REKOD TANPA LOGIN</b> — Masa dikira dari cloud, bukan dari phone pekerja. Pekerja tutup app / lock phone / tak login pun masa TETAP jalan. Keluar bila GPS luar range kedai.';}}
-function fmt(ms){if(!ms||ms<0)ms=0;let s=Math.floor(ms/1000);let hh=String(Math.floor(s/3600)).padStart(2,'0');let mm=String(Math.floor((s%3600)/60)).padStart(2,'0');let ss=String(s%60).padStart(2,'0');return hh+':'+mm+':'+ss;}
-function fmtJam(ts){let d=new Date(ts);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0');}
-function show(v){ if(isPekerjaBiasa() && v!=='dash'){ v='dash'; } ['dash','auto','set','admin'].forEach(x=>document.getElementById('view-'+x).classList.toggle('hidden',x!==v));['dash','auto','set','admin'].forEach(x=>document.getElementById('t-'+x).classList.toggle('on',x===v)); if(v==='auto') updateLinks();}
-function setRange(r){range=r;render();}
-let reportNama=null; let reportRange='hari';
-let reportLiveTimer=null;
-function openReportSaya(){ let nm=(session&&session.nama)||''; if(!nm){ let _o=rekod.find(r=>!r.keluar); if(_o) nm=_o.nama; } if(!nm){ let _d=document.getElementById('pekerja'); if(_d&&_d.value) nm=_d.value; } if(!nm){ alert('Pilih nama dulu — TAK PERLU login, TAK PERLU PIN.'); return; } openReport(nm); }
-function openReport(nama){
-  if(session && session.role==='pekerja'){ nama=session.nama; } // pekerja: paksa report sendiri je, tak boleh tengok orang lain walau apa pun
-  reportNama=nama; reportRange='hari'; reportZoom=8; setTimeout(()=>{ let w=document.getElementById('meterWrap'); if(w) w.scrollLeft=w.scrollWidth; },100);
-  let m=document.getElementById('reportModal'); m.classList.remove('hidden'); m.style.display='flex';
-  document.getElementById('reportNama').textContent='📋 Report — '+nama;
-  let dEl=document.getElementById('reportDate'); if(dEl) dEl.valueAsDate=new Date();
-  renderReport(); clearInterval(reportLiveTimer); reportLiveTimer=setInterval(()=>{ if(reportNama) renderReport(); },30000);
-}
-function closeReport(){ clearInterval(reportLiveTimer); let m=document.getElementById('reportModal'); m.classList.add('hidden'); m.style.display='none'; reportNama=null; }
-function setReportRange(r){ reportRange=r; renderReport(); }
-
-let reportZoom=8; // view tetap macam video — dah zoom, takde button, tarik je
-function renderReport(){
-  if(!reportNama) return;
-  document.getElementById('reportNama').textContent='📋 Report — '+reportNama;
-  let d=document.getElementById('reportDate').value?new Date(document.getElementById('reportDate').value):new Date();
-  let start=new Date(d); if(reportRange==='minggu')start.setDate(d.getDate()-((d.getDay()+6)%7)); if(reportRange==='bulan')start=new Date(d.getFullYear(),d.getMonth(),1);
-  let end=new Date(d); if(reportRange==='minggu'){end=new Date(start);end.setDate(start.getDate()+6);} if(reportRange==='bulan')end=new Date(d.getFullYear(),d.getMonth()+1,0);
-  end.setHours(23,59,59,999); start.setHours(0,0,0,0);
-  document.getElementById('reportTarikh').textContent='Paparan: '+start.toLocaleDateString('ms-MY')+' hingga '+end.toLocaleDateString('ms-MY');
-  let sesi=rekod.filter(r=>r.nama===reportNama&&r.masuk>=start.getTime()&&r.masuk<=end.getTime()).sort((a,b)=>a.masuk-b.masuk);
-  let total=sesi.reduce((a,r)=>a+((r.keluar||Date.now())-r.masuk),0);
-  let brk=0; let rows='';
-  let meterHtml=''; let meterLabel='';
-  if(reportRange==='hari' && sesi.length){
-    // METER IKUT JAM TERKINI: timeline 00:00 -> SEKARANG (kalau hari ni) atau 00:00 -> 23:59 (hari lepas)
-    let isToday = start.toDateString()===new Date().toDateString();
-    let dayStart=start.getTime();
-    let dayEnd=isToday ? Date.now() : end.getTime();
-    let span=dayEnd-dayStart||1;
-    let segs=[];
-    let cursor=dayStart;
-    sesi.forEach((s,i)=>{
-      let sStart=Math.max(s.masuk, dayStart); let sEnd=Math.min(s.keluar||Date.now(), dayEnd);
-      if(sStart>cursor) segs.push({cls: i===0?'before':'off', ms:sStart-cursor});
-      if(sEnd>sStart) segs.push({cls:'on', ms:sEnd-sStart});
-      cursor=Math.max(cursor, sEnd);
-    });
-    if(dayEnd>cursor) segs.push({cls:'after', ms:dayEnd-cursor});
-    meterHtml=segs.map(s=>`<div class="${s.cls}" style="width:${(s.ms/span*100).toFixed(2)}%"></div>`).join('');
-    // Ticks ikut jam — bila zoom, tick jadi rapat (30 min), bila zoom out, tick 2 jam
-    let tickStep = 30; // view video: tick 30 minit
-    let ticksHtml=''; for(let mm=0; mm*60000<=span; mm+=tickStep){ let pct=(mm*60000/span*100).toFixed(2); let hh=new Date(dayStart+mm*60000); ticksHtml+=`<span style="position:absolute;left:${pct}%">${String(hh.getHours()).padStart(2,'0')}:${String(hh.getMinutes()).padStart(2,'0')}</span>`; }
-    setTimeout(()=>{ let inner=document.getElementById('meterInner'); if(inner) inner.style.width=(reportZoom*100)+'%'; let tk=document.getElementById('meterTicks'); if(tk) tk.innerHTML=ticksHtml; },0);
-    // Senarai gap — tap / nampak jelas bila zoom
-    let gaps=[]; for(let i=0;i<sesi.length-1;i++){ let g=sesi[i+1].masuk-(sesi[i].keluar||sesi[i+1].masuk); if(g>0) gaps.push(fmtJam(sesi[i].keluar)+' → '+fmtJam(sesi[i+1].masuk)+' = '+fmt(g)); }
-    setTimeout(()=>{ let gi=document.getElementById('meterGapInfo'); if(gi) gi.textContent = gaps.length ? 'Gap yang nampak kat meter: '+gaps.join(' | ') : ''; },0);
-    // Penanda SEKARANG kat hujung meter kalau hari ni, bergerak bila renderReport jalan semula
-    if(isToday) meterHtml+=`<div class="now-line" style="left:calc(100% - 2px)" title="Sekarang"></div>`;
-    let openNow = sesi.some(s=>!s.keluar);
-    meterLabel='Dari 12:00 AM sampai SEKARANG ('+fmtJam(Date.now())+') — hijau total '+fmt(total)+(openNow?' • Masih kat kedai — meter akan panjang sendiri ikut jam':' • Dah keluar — meter berhenti kat jam keluar');
-  } else if(!sesi.length){ meterHtml='<div class="off" style="width:100%"></div>'; meterLabel='Tiada rekod dalam range ni.'; }
-  document.getElementById('reportMeter').innerHTML=meterHtml;
-  document.getElementById('reportMeterLabel').textContent=meterLabel;
-  sesi.forEach((s,i)=>{
-    let dur=(s.keluar||Date.now())-s.masuk;
-    rows+=`<div class="sesi"><div style="display:flex;justify-content:space-between"><b>Sesi ${i+1} ${i>0?'• <span style="color:#16a34a">▶ Resume</span>':''}</b><span class="badge ${s.keluar?'out':'in'}">${s.keluar?'DAH KELUAR':'<span class=dot></span> ONLINE • HIJAU'}</span></div><div class="small" style="margin-top:6px">Masuk: ${fmtJam(s.masuk)} • ${s.auto?'Auto WiFi/GPS':'Manual'}</div><div class="small">Keluar: ${s.keluar?fmtJam(s.keluar):'— masih kat kedai'}</div><div style="margin-top:6px"><b>${fmt(dur)}</b> kerja sesi ni</div></div>`;
-    if(i<sesi.length-1){
-      let gap=sesi[i+1].masuk - s.keluar; brk+=gap;
-      rows+=`<div class="break-row">🔴 Keluar sekejap — ${fmt(gap)} &nbsp;(${fmtJam(s.keluar)} → ${fmtJam(sesi[i+1].masuk)}) &nbsp;• Lepas tu resume balik</div>`;
-    }
-  });
-  if(!sesi.length) rows='<div class="card"><div class="small">Tiada sesi dalam range ni. Rekod ada '+rekod.length+' total, tapi bukan untuk '+reportNama+' pada tarikh ni. Cuba tukar tarikh / range.</div></div>';
-  document.getElementById('reportTotal').textContent=fmt(total);
-  document.getElementById('reportBreak').textContent=fmt(brk);
-  document.getElementById('reportSesi').innerHTML=rows;
-  document.getElementById('reportNota').textContent='Cara kira: Total = semua sesi dicampur. Keluar sekejap jadi REHAT (merah), masuk balik RESUME, total sambung jalan.';
-}
+let pekerja = JSON.parse(localStorage.getItem('rmp_pekerja')||'["Zuki","Fatin"]');
+let rekod = JSON.parse(localStorage.getItem('rmp_rekod')||'[]');
+function save(){localStorage.setItem('rmp_pekerja',JSON.stringify(pekerja));localStorage.setItem('rmp_rekod',JSON.stringify(rekod));render();}
+function today(){return new Date().toISOString().slice(0,10)}
+function timeNow(){return new Date().toLocaleTimeString('ms-MY',{hour:'2-digit',minute:'2-digit'})}
+function masuk(nama){let t=today();if(rekod.find(r=>r.nama==nama&&r.tarikh==t&&!r.balik)){alert(nama+' dah LIVE');return} rekod.unshift({nama,tarikh:t,masuk:timeNow(),balik:'',jam:''});save();}
+function balik(nama){let t=today();let r=rekod.find(x=>x.nama==nama&&x.tarikh==t&&!x.balik);if(!r){alert(nama+' takde rekod LIVE hari ni');return} r.balik=timeNow(); r.jam=kira(r.masuk,r.balik); save();}
+function kira(a,b){function m(s){let p=s.split(':');let h=parseInt(p[0]);let mi=parseInt(p[1]);let am=s.includes('PG');if(s.includes('PTG')&&h!=12)h+=12;if(s.includes('PG')&&h==12)h=0;return h*60+mi} let d=m(b)-m(a);if(d<0)d+=1440;return Math.floor(d/60)+'j '+(d%60)+'m';}
+function liveList(){let t=today();return rekod.filter(r=>r.tarikh==t&&!r.balik)}
+function show(v){['kaunter','pekerja','rekod'].forEach(x=>{document.getElementById('v-'+x).style.display=x==v?'block':'none';document.getElementById('t-'+x).classList.toggle('on',x==v)});render();}
 function render(){
- renderPinList();
- let d=document.getElementById('tarikh').value?new Date(document.getElementById('tarikh').value):new Date();
- let start=new Date(d); if(range==='minggu')start.setDate(d.getDate()-((d.getDay()+6)%7)); if(range==='bulan')start=new Date(d.getFullYear(),d.getMonth(),1);
- let end=new Date(d); if(range==='minggu'){end=new Date(start);end.setDate(start.getDate()+6);} if(range==='bulan')end=new Date(d.getFullYear(),d.getMonth()+1,0);
- end.setHours(23,59,59,999); start.setHours(0,0,0,0);
- document.getElementById('rangeLabel').textContent='Paparan: '+start.toLocaleDateString('ms-MY')+' hingga '+end.toLocaleDateString('ms-MY');
- let _listForView = isPekerjaBiasa() ? [session.nama] : pekerjaList;
- let data=_listForView.map(n=>{let sesi=rekod.filter(r=>r.nama===n&&r.masuk>=start.getTime()&&r.masuk<=end.getTime());let total=sesi.reduce((a,r)=>a+((r.keluar||Date.now())-r.masuk),0);return {nama:n,total,sesi,open:sesi.find(r=>!r.keluar)};}).sort((a,b)=>b.total-a.total);
- let max=Math.max(...data.map(x=>x.total),1);
- document.getElementById('list').innerHTML=data.map(x=>`<div class="card"><div style="display:flex;justify-content:space-between"><b class="name-link" onclick="openReport('${x.nama}')">${x.nama} 👆</b><span class="badge ${x.open?'in':'out'}">${x.open?'<span class=dot></span> ADA DI KEDAI • LIVE':'DAH BALIK / BELUM MASUK'}</span></div><div class="big" style="margin-top:8px">${fmt(x.total)}</div><div class="small">${x.sesi.length} sesi • Masuk: ${x.sesi[0]?fmtJam(x.sesi[0].masuk):'-'}</div><div class="bar"><div style="width:${Math.round(x.total/max*100)}%"></div></div></div>`).join('');
- let today2=new Date(); today2.setHours(0,0,0,0);
- let ins=rekod.filter(r=>!r.keluar);
- let todayRec=rekod.filter(r=>r.masuk>=today2.getTime());
- let totalToday=todayRec.reduce((a,r)=>a+((r.keluar||Date.now())-r.masuk),0);
- document.getElementById('adminCount').textContent=ins.length+' orang di kedai';
- document.getElementById('adminTime').textContent=new Date().toLocaleTimeString('ms-MY')+' • '+new Date().toLocaleDateString('ms-MY');
- document.getElementById('adminSub').textContent=ins.length?ins.map(r=>r.nama).join(', ')+' ada kat kedai sekarang':'Kedai kosong';
- document.getElementById('kpiMasuk').textContent=new Set(todayRec.map(r=>r.nama)).size;
- document.getElementById('kpiTotal').textContent=fmt(totalToday);
- document.getElementById('adminList').innerHTML=ins.length?ins.map(r=>`<div class="person"><div class="avatar">${r.nama[0].toUpperCase()}</div><div style="flex:1"><b class="name-link" onclick="openReport('${r.nama}')">${r.nama} 👆</b><div class="small">Masuk ${fmtJam(r.masuk)} ${r.auto?'(Auto WiFi)':'(Manual)'}</div></div><div style="text-align:right"><span class="badge in"><span class=dot></span> LIVE</span><div class="big" style="font-size:20px;margin-top:4px">${fmt(Date.now()-r.masuk)}</div></div></div><div class="row" style="margin-bottom:8px"><button class="btn danger" onclick="forceOut('${r.nama}')">Force Keluar ${r.nama}</button></div>`).join(''):`<div class="small" style="padding:10px 0">Tiada siapa kat kedai sekarang.</div>`;
- document.getElementById('adminAll').innerHTML=pekerjaList.map(n=>{let o=rekod.find(r=>r.nama===n&&!r.keluar);let tot=rekod.filter(r=>r.nama===n&&r.masuk>=today2.getTime()).reduce((a,r)=>a+((r.keluar||Date.now())-r.masuk),0);return `<div class="person"><div class="avatar" style="${o?'':'background:#f1f5f9;color:#94a3b8'}">${n[0].toUpperCase()}</div><div style="flex:1"><b class="name-link" onclick="openReport('${n}')">${n} 👆</b><div class="small">${o?'Masuk '+fmtJam(o.masuk):'Belum masuk / Dah balik'}</div></div><div style="text-align:right"><span class="badge ${o?'in':'out'}">${o?'<span class=dot></span> ADA • '+fmt(Date.now()-o.masuk):'TAKDE'}</span><div class="small" style="margin-top:4px">Hari ni: ${fmt(tot)}</div></div></div>`}).join('');
- let se=document.getElementById('senaraiPekerjaEdit'); if(se){se.innerHTML=pekerjaList.map((n,i)=>`<div style="display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #f1f5f9"><b style="flex:1">${n}</b><button class="btn ghost" style="flex:0;padding:8px 12px" onclick="editPekerja(${i})">✏️ Edit</button><button class="btn ghost" style="flex:0;padding:8px 12px" onclick="padamPekerja(${i})">🗑️</button></div>`).join('')||'<div class=small>Tiada pekerja.</div>';}
- let sel=document.getElementById('pekerja'); let _forSel = (session && (session.role==='pekerja'||session.role==='zuki')) ? [session.nama] : pekerjaList; sel.innerHTML=_forSel.map(n=>`<option>${n}</option>`).join('');
- let sel2=document.getElementById('pekerjaAuto'); sel2.innerHTML=pekerjaList.map(n=>`<option>${n}</option>`).join(''); sel2.onchange=updateLinks; updateLinks();
- document.getElementById('lat').value=set.lat||''; document.getElementById('lng').value=set.lng||''; document.getElementById('radius').value=set.radius||100;
- updateBanner();
+ let live=liveList(); let t=today();
+ let h='<div class="card"><div class="big">SIAPA ADA KAT KEDAI</div><div class="muted">'+new Date().toLocaleDateString('ms-MY',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' — '+live.length+' orang LIVE</div></div>';
+ if(!live.length) h+='<div class="card"><div class="big">Tiada pekerja kat kedai sekarang</div><div class="muted">Bila pekerja connect Wifi Kedai, nama dia akan naik sini auto.</div></div>';
+ live.forEach(r=>{h+=`<div class="card live"><div><span class="dot"></span> <b style="font-size:22px">${r.nama}</b> — LIVE</div><div class="muted">Masuk ${r.masuk}</div><div style="margin-top:8px"><button class="btn btn-r" onclick="balik('${r.nama}')">Balik — ${r.nama}</button></div></div>`});
+ let dahBalik=rekod.filter(r=>r.tarikh==t&&r.balik);
+ h+='<div class="card"><b>DAH BALIK HARI NI</b>'+(dahBalik.length?dahBalik.map(r=>`<div style="margin-top:8px">${r.nama} — ${r.masuk} → ${r.balik} • <b>${r.jam}</b></div>`).join(''):'<div class="muted">Belum ada</div>')+'</div>';
+ let belum=pekerja.filter(n=>!live.find(r=>r.nama==n));
+ h+='<div class="card"><b>BELUM MASUK</b><div>'+(belum.length?belum.map(n=>`<span class="chip">${n}</span>`).join(''):'Semua dah masuk')+'</div></div>';
+ document.getElementById('v-kaunter').innerHTML=h;
+ let p='<div class="card"><b>Tambah Pekerja</b><div class="row" style="margin-top:10px"><input id="newNama" placeholder="Nama pekerja baru"><button class="btn btn-d" onclick="addP()">Tambah</button></div></div>';
+ pekerja.forEach(n=>{p+=`<div class="card"><div class="big">${n}</div><div class="row" style="margin-top:10px"><button class="btn btn-g" onclick="masuk('${n}')">MASUK KERJA</button><button class="btn btn-r" onclick="balik('${n}')">BALIK</button></div><div style="margin-top:10px"><div class="muted">Link Auto untuk Shortcuts / Routines:</div><div class="code">?auto=masuk&nama=${n}</div><div class="code" style="margin-top:6px">?auto=balik&nama=${n}</div><div class="muted" style="margin-top:6px">iPhone: Shortcuts &gt; Automation &gt; Bila connect Wifi Kedai → Buka link Masuk. Bila disconnect → Buka link Balik.</div></div></div>`});
+ document.getElementById('v-pekerja').innerHTML=p;
+ let f=document.getElementById('filterNama')?.value||'Semua';
+ let list=rekod.filter(r=>f=='Semua'||r.nama==f);
+ let r='<div class="card"><div class="row"><select id="filterNama" onchange="render()"><option>Semua</option>'+pekerja.map(n=>`<option ${f==n?'selected':''}>${n}</option>`).join('')+'</select><button class="btn btn-o" onclick="if(confirm(\'Padam semua rekod?\')){rekod=[];save();}">Padam Rekod</button></div></div>';
+ r+='<div class="card"><table><tr><th>Nama</th><th>Tarikh</th><th>Masuk</th><th>Balik</th><th>Total</th></tr>'+(list.length?list.map(x=>`<tr><td><b>${x.nama}</b></td><td>${x.tarikh}</td><td>${x.masuk}</td><td>${x.balik||'LIVE'}</td><td>${x.jam||'-'}</td></tr>`).join(''):'<tr><td colspan=5>Tiada rekod lagi</td></tr>')+'</table></div>';
+ document.getElementById('v-rekod').innerHTML=r;
+ document.getElementById('clock').textContent=new Date().toLocaleString('ms-MY');
 }
-function updateLinks(){let n=document.getElementById('pekerjaAuto').value||pekerjaList[0];let base=location.href.split('?')[0];document.getElementById('linkMasuk').textContent=base+'?auto=masuk&nama='+encodeURIComponent(n);document.getElementById('linkKeluar').textContent=base+'?auto=balik&nama='+encodeURIComponent(n);}
-function copyLink(t){navigator.clipboard.writeText(t==='masuk'?document.getElementById('linkMasuk').textContent:document.getElementById('linkKeluar').textContent).then(()=>alert('Dah salin'));}
-function tambahPekerja(){let v=document.getElementById('namaBaru').value.trim(); if(!v)return; if(pekerjaList.includes(v)){alert('Nama tu dah ada');return;} pekerjaList.push(v); save(); render(); document.getElementById('namaBaru').value='';}
-function editPekerja(i){let lama=pekerjaList[i]; let baru=prompt('Tukar nama pekerja:',lama); if(!baru) return; baru=baru.trim(); if(!baru||baru===lama) return; if(pekerjaList.includes(baru)){alert('Nama tu dah ada');return;} pekerjaList[i]=baru; rekod.forEach(r=>{if(r.nama===lama) r.nama=baru;}); save(); syncRenameCloud(lama,baru); render(); alert(lama+' → '+baru+' dah tukar');}
-async function syncRenameCloud(lama,baru){try{await fetch(SB_URL+'/rest/v1/kehadiran?nama=eq.'+encodeURIComponent(lama),{method:'PATCH',headers:sbHeaders(),body:JSON.stringify({nama:baru})});}catch(e){}}
-function padamPekerja(i){let nama=pekerjaList[i]; if(!confirm('Padam '+nama+' dari senarai? Rekod lama dia masih kekal.')) return; pekerjaList.splice(i,1); save(); render();}
-function simpanSet(){set.lat=document.getElementById('lat').value;set.lng=document.getElementById('lng').value;set.radius=+document.getElementById('radius').value||100;save();document.getElementById('setInfo').textContent='Dah simpan.';render();}
-function gunaLokasi(){navigator.geolocation.getCurrentPosition(p=>{set.lat=p.coords.latitude;set.lng=p.coords.longitude;save();render();alert('Lokasi kedai dah set');},e=>alert(e.message));}
-function jarak(a,b,c,e){let R=6371000,dLat=(c-a)*Math.PI/180,dLng=(e-b)*Math.PI/180,x=Math.sin(dLat/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dLng/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
-function semak(){if(!set.lat){alert('Set lokasi kedai dulu');return;} navigator.geolocation.getCurrentPosition(p=>{let dd=jarak(p.coords.latitude,p.coords.longitude,+set.lat,+set.lng);document.getElementById('checkInfo').textContent='Jarak GPS: '+Math.round(dd)+'m / Had keluar: '+set.radius+'m — MASUK tak disekat GPS, GPS cuma untuk kira KELUAR.';document.getElementById('btnMasuk').disabled=false;document.getElementById('btnKeluar').disabled=false;},e=>{document.getElementById('checkInfo').textContent='GPS tak dapat — MASUK tetap boleh tekan.';document.getElementById('btnMasuk').disabled=false;document.getElementById('btnKeluar').disabled=false;});}
-async function masuk(auto=false){let nama=(auto&&AUTO_NAMA)?AUTO_NAMA:document.getElementById('pekerja').value; if(!nama){ if(!auto) alert('Pilih nama dulu.'); return; } if(session && session.role==='guest'){ session={role:'guest',nama:nama}; sessionStorage.setItem('kh_session', JSON.stringify(session)); } await syncPull(); let _open2=rekod.find(r=>r.nama===nama&&!r.keluar); if(_open2){ if(!_open2.id){ rekod=rekod.filter(r=>r!==_open2); save(); } else { if(!auto) alert(nama+' dah ada di kedai (kat cloud)'); render(); return; } } let prev=[...rekod].reverse().find(x=>x.nama===nama&&x.keluar); let isResume = prev && (Date.now()-prev.keluar)<24*60*60*1000; localStorage.removeItem('kh_pending_keluar_'+nama); let rec={nama,masuk:Date.now(),keluar:null,auto}; rekod.push(rec); save(); await sbInsert(rec); render(); if(!auto) alert(isResume ? 'Selamat datang balik '+nama+' — RESUME, masa sambung jalan. Keluar tadi '+fmt(Date.now()-(prev?prev.keluar:Date.now()))+' je.' : 'Selamat datang '+nama);}
-async function keluar(auto=false){
- let nama=(auto&&AUTO_NAMA)?AUTO_NAMA:document.getElementById('pekerja').value; await syncPull(); let r=[...rekod].reverse().find(x=>x.nama===nama&&!x.keluar); if(!r){ if(!auto) alert(nama+' belum masuk'); render(); return; }
- if(auto){
-   if(set.lat && set.lng){
-     try{
-       let pos=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{enableHighAccuracy:true,timeout:10000}));
-       let dd=jarak(pos.coords.latitude,pos.coords.longitude,+set.lat,+set.lng);
-       let acc=pos.coords.accuracy||999;
-       if(acc>80){ alert(nama+' — GPS tak tepat ('+Math.round(acc)+'m) lepas WiFi putus. TAK dikira keluar. Kekal LIVE.'); localStorage.removeItem('kh_pending_keluar_'+nama); render(); return; }
-       if(dd <= (set.radius||100)){ alert(nama+' — WiFi putus tapi GPS masih kat kedai ('+Math.round(dd)+'m). TAK dikira keluar.'); localStorage.removeItem('kh_pending_keluar_'+nama); render(); return; }
-       if(!localStorage.getItem('kh_pending_keluar_'+nama)){
-         localStorage.setItem('kh_pending_keluar_'+nama, Date.now());
-         alert(nama+' — GPS luar kedai ('+Math.round(dd)+'m). Sah sekali lagi lepas 60 saat — kalau masih luar, baru kira keluar. Buat masa ni kekal LIVE.');
-         setTimeout(async()=>{ try{ let pos2=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{enableHighAccuracy:true,timeout:10000})); let dd2=jarak(pos2.coords.latitude,pos2.coords.longitude,+set.lat,+set.lng); let acc2=pos2.coords.accuracy||999; if(dd2<=(set.radius||100)||acc2>80){ localStorage.removeItem('kh_pending_keluar_'+nama); alert(nama+' — Sah semula: GPS masih kat kedai / tak tepat. TAK jadi keluar. Kekal LIVE.'); render(); return; } localStorage.removeItem('kh_pending_keluar_'+nama); let rr=[...rekod].reverse().find(x=>x.nama===nama&&!x.keluar); if(rr){ rr.keluar=Date.now(); save(); await sbUpdate(rr); render(); alert(nama+' — Sah 2 kali GPS luar kedai. Kira keluar.'); } }catch(e){ localStorage.removeItem('kh_pending_keluar_'+nama); alert(nama+' — Sah semula GPS tak dapat. TAK jadi keluar. Kekal LIVE.'); } },60000);
-         render(); return;
-       }
-       localStorage.removeItem('kh_pending_keluar_'+nama);
-       alert(nama+' — GPS dah luar kedai ('+Math.round(dd)+'m). Kira keluar.');
-     }catch(e){ alert(nama+' — GPS tak dapat (WiFi tutup / blackout / dalam kedai). TAK dikira keluar. Kekal ADA DI KEDAI sampai GPS sah luar kedai.'); localStorage.removeItem('kh_pending_keluar_'+nama); render(); return; }
-   }
- }
- r.keluar=Date.now(); save(); await sbUpdate(r); render(); alert(nama+' — Keluar');
-}
-async function forceOut(nama){let r=[...rekod].reverse().find(x=>x.nama===nama&&!x.keluar); if(!r) return; r.keluar=Date.now(); save(); await sbUpdate(r); render();}
-async function adminForceAllOut(){if(!confirm('Force semua keluar?')) return; for(let r of rekod){if(!r.keluar){r.keluar=Date.now(); await sbUpdate(r);}} save(); render();}
-function exportCSV(){let rows=[['nama','tarikh','masuk','balik','total_minit']];rekod.forEach(r=>rows.push([r.nama,new Date(r.masuk).toLocaleDateString('ms-MY'),fmtJam(r.masuk),r.keluar?fmtJam(r.keluar):'',Math.round(((r.keluar||Date.now())-r.masuk)/60000)]));let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(x=>x.join(',')).join('\n')],{type:'text/csv'}));a.download='total-masa.csv';a.click();}
-let AUTO_NAMA=null; let AUTO_TIPE=null;
-(function(){let q=new URLSearchParams(location.search);let a=q.get('auto'),n=q.get('nama'); AUTO_NAMA=n; AUTO_TIPE=a; if(a&&n){ let _le=document.getElementById('loginScreen'); if(_le) _le.remove(); let _me=document.getElementById('appMain'); if(_me) _me.style.display='block'; session={role:'guest',nama:n}; window.__lastAuto=Date.now(); sessionStorage.setItem('kh_session', JSON.stringify(session)); setTimeout(()=>{document.getElementById('pekerja').value=n; if(!pekerjaList.includes(n)){pekerjaList.push(n);save();} if(!set.lat){ if(a==='masuk')masuk(true); else keluar(true); return;} if(a==='masuk'){ masuk(true); return; } navigator.geolocation.getCurrentPosition(p=>{let dd=jarak(p.coords.latitude,p.coords.longitude,+set.lat,+set.lng); let acc=p.coords.accuracy||999; if(false){ } else { if(dd<=set.radius){ alert('WiFi putus tapi GPS masih kat kedai ('+Math.round(dd)+'m). TAK dikira keluar.'); return; } if(acc>80){ alert('WiFi putus — GPS tak tepat ('+Math.round(acc)+'m). TAK dikira keluar. Tunggu GPS tepat dulu.'); return; } keluar(true); } },()=>{ alert('Auto balik — GPS tak dapat. TAK dikira keluar. Kekal LIVE sampai GPS sah luar kedai.'); });},500);} if(q.get('admin')==='1')show('admin');})();
-
-// v4.0 — SAFARI TAB LAMA: iPhone buka link auto tapi Safari tak reload tab yang dah terbuka.
-// Bila tab ni muncul balik kat depan (on WiFi / buka Safari), terus tarik cloud — LIVE balik tanpa tutup browser.
-// v4.0 — RETRY CHAIN: line WiFi baru on ambik 2-3s baru ready. Cuba sekali je = gagal masa line belum ready,
-// lepas tu throttle block cubaan kedua — tu yang refresh nampak tak jalan, kena tutup browser baru jadi.
-// Sekarang: cuba sekarang, 2s, 5s, 10s — salah satu akan kena masa line dah stable.
-let _retryChain=0;
-function syncRetry(manual){
-  let my=++_retryChain;
-  let lbl=document.getElementById('lastSyncLabel'); if(lbl) lbl.textContent='⏳ Tarik cloud…';
-  [0,2000,5000,10000].forEach((d,idx)=>{
-    setTimeout(async ()=>{
-      if(my!==_retryChain) return;
-      try{ await syncPull(); let l2=document.getElementById('lastSyncLabel'); if(l2) l2.textContent='✅ Cloud dikemaskini '+new Date().toLocaleTimeString('ms-MY'); }
-      catch(e){ let l2=document.getElementById('lastSyncLabel'); if(l2) l2.textContent='⏳ Cuba lagi… ('+(idx+1)+'/4)'; }
-    }, d);
-  });
-}
-async function onTabBalikDepan(){
-  try{
-    syncRetry(false);
-    let now=Date.now();
-    if(AUTO_TIPE && AUTO_NAMA && (!window.__lastAuto || now-window.__lastAuto>10000)){
-      window.__lastAuto=now;
-      setTimeout(()=>{ if(AUTO_TIPE==='masuk') masuk(true); else if(AUTO_TIPE==='balik') keluar(true); }, 3000);
-    }
-  }catch(e){}
-}
-document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') onTabBalikDepan(); });
-window.addEventListener('pageshow', ()=>{ onTabBalikDepan(); });
-window.addEventListener('focus', ()=>{ onTabBalikDepan(); });
-document.getElementById('tarikh').valueAsDate=new Date();
-showVersion(); applySession(); fillLoginNama(); setInterval(()=>{ if(document.visibilityState==='visible') syncPull(); },5000);
-setInterval(()=>{ let at=document.getElementById('adminTime'); if(at) at.textContent=String(new Date().getHours()).padStart(2,'0')+':'+String(new Date().getMinutes()).padStart(2,'0')+':'+String(new Date().getSeconds()).padStart(2,'0')+' • '+new Date().toLocaleDateString('ms-MY'); render(); },1000); setInterval(()=>{sendPing();},30000); setTimeout(()=>{sendPing();},3000); syncPull();
+function addP(){let v=document.getElementById('newNama').value.trim();if(!v)return;if(!pekerja.includes(v))pekerja.push(v);save();}
+setInterval(()=>{document.getElementById('clock').textContent=new Date().toLocaleString('ms-MY');},1000);
+setInterval(render,10000);
+let q=new URLSearchParams(location.search);
+if(q.get('auto')&&q.get('nama')){let nama=q.get('nama');if(q.get('auto')=='masuk')masuk(nama);else balik(nama);document.body.innerHTML='<div style="padding:40px;text-align:center;font-family:system-ui"><h1>'+nama+'</h1><p>Rekod '+(q.get('auto')=='masuk'?'Masuk':'Balik')+' '+timeNow()+'</p><p>Auto tutup...</p></div>';setTimeout(()=>{location.href=location.pathname},2000);}
+render();
 </script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
