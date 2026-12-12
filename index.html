@@ -54,30 +54,17 @@ ol{padding-left:18px;line-height:1.6;font-size:14px}
 <label>Siapa kau?</label><select id="loginNama"><option>Zuki</option><option>Fatin</option><option value="Admin">Admin</option></select>
 <label>PIN</label><input id="loginPin" type="password" inputmode="numeric" placeholder="PIN" maxlength="6">
 <button class="btn masuk" style="width:100%;margin-top:14px" onclick="doLogin()">MASUK</button>
-<div style="margin-top:14px;border-top:1px dashed #e2e8f0;padding-top:12px">
-<button class="btn ghost" style="width:100%" onclick="toggleDaftar()">➕ Daftar Pekerja Baru</button>
-<div id="daftarBox" class="hidden" style="margin-top:10px;text-align:left">
-<label>Nama pekerja</label><input id="dNama" placeholder="Contoh: Aiman">
-<label>Buat PIN (4-6 angka)</label><input id="dPin" type="password" inputmode="numeric" placeholder="Contoh: 5678" maxlength="6">
-<label>Phone apa?</label><select id="dPhone"><option value="iphone">iPhone</option><option value="android">Android</option></select>
-<button class="btn masuk" style="width:100%;margin-top:10px" onclick="doDaftar()">DAFTAR &amp; SETUP AUTO</button>
-<div class="small" id="daftarMsg" style="margin-top:8px"></div>
-</div>
-<div id="setupBox" class="hidden" style="margin-top:12px;text-align:left;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:12px">
-<b id="setupTitle">✅ Dah Daftar!</b><div class="small" id="setupInfo" style="margin-top:6px"></div><div id="setupSteps" style="margin-top:10px"></div>
-<button class="btn masuk" style="width:100%;margin-top:10px" onclick="autoSetupIphone()">📱 AUTO SETUP iPHONE — Tekan Sini</button>
-</div></div>
 <div class="small" style="margin-top:10px;text-align:center">Zuki: PIN <b>9999</b> — direkod macam pekerja, tapi boleh view semua orang.<br>Fatin / pekerja lain: PIN mula-mula <b>1234</b>, nampak masa sendiri je.</div>
 </div></div>
 <div id="appMain" style="display:none">
 <div class="top"><div style="display:flex;justify-content:space-between;align-items:start"><div><h1>⏱️ Kehadiran Pekerja</h1></div><button onclick="doLogout()" style="background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer">Log Keluar</button></div><div id="loginAs" style="font-size:12px;color:#d1fae5;margin-top:6px"></div><div class="sub">Total masa pekerja ada kat kedai • Live</div><div id="syncBanner" style="background: rgba(255, 255, 255, 0.15); padding: 8px 12px; border-radius: 12px; font-size: 12px;">✅ <b>MODE CLOUD</b> — Keluar bila GPS luar range kedai</div></div>
 <div class="wrap">
 <div id="view-admin">
-<div class="dash-hero"><div class="small">● LIVE SEKARANG — <span id="adminTime">9:33:19 PTG • 12/12/2026</span></div><div class="big" id="adminCount" style="margin-top:8px">0 orang di kedai</div><div class="small" id="adminSub" style="margin-top:6px">Kedai kosong</div></div>
+<div class="dash-hero"><div class="small">● LIVE SEKARANG — <span id="adminTime">9:43:19 PTG • 12/12/2026</span></div><div class="big" id="adminCount" style="margin-top:8px">0 orang di kedai</div><div class="small" id="adminSub" style="margin-top:6px">Kedai kosong</div></div>
 <div class="kpi"><div class="card"><div class="small">Masuk Hari Ni</div><b id="kpiMasuk">0</b><div class="small">orang</div></div><div class="card"><div class="small">Total Masa Hari Ni</div><b id="kpiTotal">0j 0m</b><div class="small">semua pekerja</div></div></div>
 <div class="card" style="margin-top:12px"><b>Siapa Ada Kat Kedai Sekarang</b><div class="small">Tap nama untuk view report 👆</div><div id="adminList" style="margin-top:6px"><div class="small" style="padding:10px 0">Tiada siapa kat kedai sekarang.</div></div></div>
 <div class="card"><b>Semua Pekerja — Hari Ni</b><div class="small">Tap nama untuk view report pekerja tu 👆</div><div id="adminAll" style="margin-top:6px"><div class="person"><div class="avatar" style="background:#f1f5f9;color:#94a3b8">Z</div><div style="flex:1"><b class="name-link" onclick="openReport('Zuki')">Zuki 👆</b><div class="small">Belum masuk / Dah balik</div></div><div style="text-align:right"><span class="badge out">TAKDE</span><div class="small" style="margin-top:4px">Hari ni: 0j 0m</div></div></div><div class="person"><div class="avatar" style="background:#f1f5f9;color:#94a3b8">F</div><div style="flex:1"><b class="name-link" onclick="openReport('Fatin')">Fatin 👆</b><div class="small">Belum masuk / Dah balik</div></div><div style="text-align:right"><span class="badge out">TAKDE</span><div class="small" style="margin-top:4px">Hari ni: 0j 0m</div></div></div></div></div>
-<div class="card"><b>Dashboard Action</b><div class="row" style="margin-top:8px"><button class="btn ghost" onclick="syncPull()">🔄 Refresh</button><button class="btn danger" onclick="adminForceAllOut()">Force Semua Keluar</button><button class="btn masuk" onclick="adminMasukSemula()">➕ Masukkan Pekerja Yang TAKDE</button></div></div>
+<div class="card"><b>Dashboard Action</b><div class="row" style="margin-top:8px"><button class="btn ghost" onclick="syncPull()">🔄 Refresh</button><button class="btn danger" onclick="adminForceAllOut()">Force Semua Keluar</button></div></div>
 </div>
 <div id="view-dash" class="hidden">
 <div class="card"><div class="row"><button class="btn ghost" onclick="setRange('hari')">Hari Ini</button><button class="btn ghost" onclick="setRange('minggu')">Minggu Ini</button><button class="btn ghost" onclick="setRange('bulan')">Bulan Ini</button></div><div style="margin-top:10px"><input type="date" id="tarikh"></div><div class="small" id="rangeLabel" style="margin-top:6px">Paparan: 12/12/2026 hingga 12/12/2026</div></div>
@@ -85,11 +72,11 @@ ol{padding-left:18px;line-height:1.6;font-size:14px}
 <div class="card"><b>Check-In / Check-Out (Backup Manual)</b><label>Pekerja</label><select id="pekerja"><option>Zuki</option><option>Fatin</option></select><div class="small" id="checkInfo">Tekan Semak Lokasi dulu.</div><div class="row" style="margin-top:10px"><button class="btn ghost" onclick="semak()">📍 Semak Lokasi</button></div><div class="row" style="margin-top:8px"><button class="btn masuk" id="btnMasuk" onclick="masuk()" disabled="">MASUK KEDAI</button><button class="btn keluar" id="btnKeluar" onclick="keluar()" disabled="">KELUAR KEDAI</button></div></div>
 </div>
 <div id="view-auto" class="hidden">
-<div class="card"><b>SETUP AUTO — Masuk + Keluar Auto</b><p class="small"><b>RULE:</b> WiFi putus saja TAK dikira keluar. Kira keluar bila GPS dah luar range kedai.</p><label>Pilih pekerja</label><select id="pekerjaAuto"><option>Zuki</option><option>Fatin</option></select><p><b>Link Auto Masuk:</b></p><div class="mono" id="linkMasuk">https://1487808957759828.a.metaaiusercontent.com/html?auto=masuk&amp;nama=Zuki</div><button class="btn ghost" style="margin-top:8px" onclick="copyLink('masuk')">Salin Link Masuk</button><p><b>Link Auto Keluar:</b></p><div class="mono" id="linkKeluar">https://1487808957759828.a.metaaiusercontent.com/html?auto=balik&amp;nama=Zuki</div><button class="btn ghost" style="margin-top:8px" onclick="copyLink('balik')">Salin Link Keluar</button></div>
+<div class="card"><b>SETUP AUTO — Masuk + Keluar Auto</b><p class="small"><b>RULE:</b> WiFi putus saja TAK dikira keluar. Kira keluar bila GPS dah luar range kedai.</p><label>Pilih pekerja</label><select id="pekerjaAuto"><option>Zuki</option><option>Fatin</option></select><p><b>Link Auto Masuk:</b></p><div class="mono" id="linkMasuk">https://1487826261091431.a.metaaiusercontent.com/html?auto=masuk&amp;nama=Zuki</div><button class="btn ghost" style="margin-top:8px" onclick="copyLink('masuk')">Salin Link Masuk</button><p><b>Link Auto Keluar:</b></p><div class="mono" id="linkKeluar">https://1487826261091431.a.metaaiusercontent.com/html?auto=balik&amp;nama=Zuki</div><button class="btn ghost" style="margin-top:8px" onclick="copyLink('balik')">Salin Link Keluar</button></div>
 <div class="card"><b>🍎 iPhone — Shortcuts</b><ol><li>Buka Shortcuts &gt; Automation &gt; +</li><li>Wi-Fi &gt; WiFi kedai &gt; Join &gt; Run Immediately</li><li>Add Action &gt; Open URLs &gt; paste Link Masuk</li><li>Buat satu lagi: Wi-Fi &gt; Leave &gt; paste Link Keluar — app akan check GPS sendiri, kalau masih kat kedai dia tak keluar</li><li>Off kan Ask Before Running</li></ol></div>
 </div>
 <div id="view-set" class="hidden">
-<div class="card"><b>Tetapan Kedai</b><label>Latitude Kedai</label><input id="lat"><label>Longitude Kedai</label><input id="lng"><button class="btn ghost" onclick="gunaLokasi()">📍 Guna Lokasi Semasa (buat masa kat kedai)</button><label>Radius (meter) — Keluar bila GPS lebih dari ni</label><input id="radius" type="number" value="20"><button class="btn masuk" style="margin-top:12px" onclick="simpanSet()">Simpan Tetapan</button><div class="small" id="setInfo"></div>
+<div class="card"><b>Tetapan Kedai</b><label>Latitude Kedai</label><input id="lat"><label>Longitude Kedai</label><input id="lng"><button class="btn ghost" onclick="gunaLokasi()">📍 Guna Lokasi Semasa (buat masa kat kedai)</button><label>Radius (meter) — Keluar bila GPS lebih dari ni</label><input id="radius" type="number" value="100"><button class="btn masuk" style="margin-top:12px" onclick="simpanSet()">Simpan Tetapan</button><div class="small" id="setInfo"></div>
 <label>Tambah Pekerja Baru</label><div class="row"><input id="namaBaru" placeholder="Nama pekerja"><button class="btn ghost" onclick="tambahPekerja()">Tambah</button></div>
 <div style="margin-top:14px"><b>Senarai Pekerja — Boleh Edit / Padam</b><div id="senaraiPekerjaEdit" style="margin-top:8px"><div style="display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #f1f5f9"><b style="flex:1">Zuki</b><button class="btn ghost" style="flex:0;padding:8px 12px" onclick="editPekerja(0)">✏️ Edit</button><button class="btn ghost" style="flex:0;padding:8px 12px" onclick="padamPekerja(0)">🗑️</button></div><div style="display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #f1f5f9"><b style="flex:1">Fatin</b><button class="btn ghost" style="flex:0;padding:8px 12px" onclick="editPekerja(1)">✏️ Edit</button><button class="btn ghost" style="flex:0;padding:8px 12px" onclick="padamPekerja(1)">🗑️</button></div></div></div>
 <div style="margin-top:14px"><b>PIN Pekerja</b><div id="pinList" style="margin-top:8px"><div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #f1f5f9"><b style="flex:1">Zuki</b><input id="pin_Zuki" value="9999" inputmode="numeric" maxlength="6" style="width:110px;padding:8px"><button class="btn ghost" style="flex:0;padding:8px 12px" onclick="saveOnePin('Zuki')">Simpan</button></div><div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #f1f5f9"><b style="flex:1">Admin</b><input id="pin_Admin" value="9999" inputmode="numeric" maxlength="6" style="width:110px;padding:8px"><button class="btn ghost" style="flex:0;padding:8px 12px" onclick="saveOnePin('Admin')">Simpan</button></div><div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #f1f5f9"><b style="flex:1">Fatin</b><input id="pin_Fatin" value="1234" inputmode="numeric" maxlength="6" style="width:110px;padding:8px"><button class="btn ghost" style="flex:0;padding:8px 12px" onclick="saveOnePin('Fatin')">Simpan</button></div></div></div>
@@ -117,20 +104,13 @@ let pekerjaList=JSON.parse(localStorage.getItem('kh_pekerja_v2')||'["Zuki","Fati
 if(!pekerjaList.includes('Zuki')){pekerjaList.unshift('Zuki');}
 if(!pekerjaList.includes('Fatin')){pekerjaList.push('Fatin');}
 let rekod=JSON.parse(localStorage.getItem('kh_rekod')||'[]');
-let set=JSON.parse(localStorage.getItem('kh_set')||'{"radius":20,"lat":"","lng":""}');
+let set=JSON.parse(localStorage.getItem('kh_set')||'{"radius":100,"lat":"","lng":""}');
 let range='hari';
 let pins=JSON.parse(localStorage.getItem('kh_pins')||'{}');
 function getPin(n){ if(n==='Zuki') return pins['Zuki']||'9999'; if(n==='Admin') return pins['Admin']||'9999'; return pins[n]||'1234'; }
 function savePins(){ localStorage.setItem('kh_pins', JSON.stringify(pins)); }
 let session = JSON.parse(sessionStorage.getItem('kh_session')||'null');
 function isPekerjaBiasa(){ return session && session.role==='pekerja'; }
-
-async function adminMasukSemula(){
-  let nama=prompt('Siapa nak masukkan balik? (taip nama)', 'Fatin'); if(!nama) return;
-  nama=nama.trim(); await syncPull();
-  if(rekod.find(r=>r.nama===nama && !r.keluar)){ alert(nama+' dah LIVE'); return; }
-  let rec={nama:nama,masuk:Date.now(),keluar:null,auto:true}; rekod.push(rec); save(); await sbInsert(rec); render(); alert(nama+' dah masuk balik (oleh admin)');
-}
 function applySession(){
   let loginEl=document.getElementById('loginScreen'); let mainEl=document.getElementById('appMain');
   if(!session){ loginEl.style.display='flex'; mainEl.style.display='none'; fillLoginNama(); return; }
@@ -144,65 +124,6 @@ function applySession(){
   if(isWorker){ show('dash'); } else { show('admin'); }
 }
 function fillLoginNama(){ let sel=document.getElementById('loginNama'); if(!sel) return; sel.innerHTML = pekerjaList.map(n=>`<option>${n}</option>`).join('') + '<option value="Admin">Admin</option>'; }
-
-function toggleDaftar(){ document.getElementById('daftarBox').classList.toggle('hidden'); }
-function baseUrl(){ return location.origin + location.pathname; }
-function linksFor(nama){ let b=baseUrl(); return { masuk: b+'?auto=masuk&nama='+encodeURIComponent(nama), keluar: b+'?auto=balik&nama='+encodeURIComponent(nama) }; }
-function doDaftar(){
-  let nama=(document.getElementById('dNama').value||'').trim();
-  let pin=(document.getElementById('dPin').value||'').trim();
-  let phone=document.getElementById('dPhone').value;
-  let msg=document.getElementById('daftarMsg');
-  if(!nama){ msg.innerHTML='❌ Isi nama dulu'; return; }
-  if(!/^\d{4,6}$/.test(pin)){ msg.innerHTML='❌ PIN kena 4-6 angka'; return; }
-  if(pekerjaList.some(n=> (typeof n==='string'?n:n.nama).toLowerCase()===nama.toLowerCase())){ msg.innerHTML='❌ Nama ni dah ada'; return; }
-  pekerjaList.push(nama); try{ savePekerja(); }catch(e){ save(); }
-  try{ pins[nama]=pin; savePins(); }catch(e){}
-  fillLoginNama(); try{ fillPekerja(); }catch(e){}
-  document.getElementById('loginNama').value=nama; msg.innerHTML='✅ '+nama+' dah daftar!';
-  let L=linksFor(nama); document.getElementById('setupBox').classList.remove('hidden');
-  document.getElementById('setupTitle').textContent='✅ '+nama+' dah daftar! PIN: '+pin;
-  document.getElementById('setupInfo').innerHTML='Phone '+phone+' — tekan button bawah ni untuk setup Shortcuts.';
-  document.getElementById('setupSteps').innerHTML='<div class="small"><b>Link Masuk:</b><br><span style="word-break:break-all">'+L.masuk+'</span><br><br><b>Link Keluar:</b><br><span style="word-break:break-all">'+L.keluar+'</span></div>';
-  window._setupNama=nama; window._setupStep=0;
-}
-async function autoSetupIphone(){
-  let nama=window._setupNama || document.getElementById('loginNama').value; if(!nama){ alert('Daftar dulu'); return; }
-  let L=linksFor(nama); let step=window._setupStep||0;
-  if(step===0){ await navigator.clipboard.writeText(L.masuk).catch(()=>{}); alert('STEP 1/2 — MASUK\nLink Masuk dah COPY. Shortcuts akan terbuka. Buat: Automation > + > Wi-Fi > Join CIKNON@unifi > Open URLs > PASTE > Run Immediately ON > Done. Lepas siap, tekan button ni lagi untuk STEP 2.'); window._setupStep=1; location.href='shortcuts://create-automation'; }
-  else { await navigator.clipboard.writeText(L.keluar).catch(()=>{}); alert('STEP 2/2 — KELUAR\nLink Keluar dah COPY. Buat sama tapi Wi-Fi > Leave CIKNON@unifi.'); window._setupStep=0; location.href='shortcuts://create-automation'; }
-}
-// PING: hantar GPS setiap 30s. Auto-keluar HANYA bila GPS sah >20m. Ping hilang BUKAN keluar (phone lock pun ping hilang).
-async function sendPing(){
-  try{
-    if(!session) return; let nama=session.nama; if(!nama||nama==='Admin') return;
-    if(!rekod.find(r=>r.nama===nama && !r.keluar)) return;
-    let pos=null; try{ pos=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{enableHighAccuracy:true,timeout:5000})); }catch(e){}
-    await fetch(SB_URL+'/rest/v1/kehadiran_ping',{method:'POST',headers:sbHeaders(),body:JSON.stringify({nama:nama,ts:Date.now(),lat:pos?pos.coords.latitude:null,lng:pos?pos.coords.longitude:null})});
-  }catch(e){}
-}
-async function checkAutoOut(){
-  try{
-    if(!session || session.role==='pekerja') return; if(!set.lat||!set.lng) return;
-    let r=await fetch(SB_URL+'/rest/v1/kehadiran_ping?select=*&order=ts.desc&limit=200',{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}});
-    if(!r.ok) return;
-    let pings=await r.json(); let byNama={}; pings.forEach(pp=>{ if(!byNama[pp.nama]) byNama[pp.nama]=pp; });
-    for(let rec of [...rekod].filter(x=>!x.keluar)){
-      let last=byNama[rec.nama]; if(!last||!last.lat||!last.lng) continue; // tiada GPS sah -> JANGAN keluar
-      let dist=jarak(last.lat,last.lng,+set.lat,+set.lng);
-      if(dist>(set.radius||20)){ rec.keluar=last.ts; save(); await sbUpdate(rec); }
-    }
-  }catch(e){}
-}
-async function autoMasukIfInShop(){
-  try{
-    if(!session || (session.role!=='pekerja' && session.role!=='zuki')) return; if(window._autoMasukDone) return; window._autoMasukDone=true;
-    await syncPull(); if(rekod.find(r=>r.nama===session.nama && !r.keluar)) return; if(!set.lat||!set.lng) return;
-    let pos=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{enableHighAccuracy:true,timeout:8000}));
-    let dd=jarak(pos.coords.latitude,pos.coords.longitude,+set.lat,+set.lng);
-    if(dd <= (set.radius||20)){ let el=document.getElementById('pekerja'); if(el) el.value=session.nama; masuk(true); }
-  }catch(e){}
-}
 function doLogin(){
   let nama=document.getElementById('loginNama').value;
   let pin=document.getElementById('loginPin').value.trim();
@@ -221,6 +142,33 @@ function renderPinList(){
 function saveOnePin(n){ let v=document.getElementById('pin_'+n).value.trim(); if(!v){alert('PIN kosong');return;} pins[n]=v; savePins(); alert('PIN '+n+' dah tukar jadi '+v); }
 function save(){localStorage.setItem('kh_rekod',JSON.stringify(rekod));localStorage.setItem('kh_pekerja_v2',JSON.stringify(pekerjaList));localStorage.setItem('kh_set',JSON.stringify(set));}
 function sbHeaders(){return {'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=representation'};}
+
+async function sendPing(){
+  try{
+    if(!session) return; let nama=session.nama; if(!nama||nama==='Admin') return;
+    if(!rekod.find(r=>r.nama===nama && !r.keluar)) return;
+    let pos=null; try{ pos=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{enableHighAccuracy:true,timeout:5000})); }catch(e){}
+    await fetch(SB_URL+'/rest/v1/kehadiran_ping',{method:'POST',headers:sbHeaders(),body:JSON.stringify({nama:nama,ts:Date.now(),lat:pos?pos.coords.latitude:null,lng:pos?pos.coords.longitude:null})});
+  }catch(e){}
+}
+async function checkAutoOut(){
+  try{
+    if(!session || session.role==='pekerja') return; if(!set.lat||!set.lng) return;
+    let r=await fetch(SB_URL+'/rest/v1/kehadiran_ping?select=*&order=ts.desc&limit=200',{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}});
+    if(!r.ok) return;
+    let pings=await r.json(); let byNama={}; pings.forEach(pp=>{ if(!byNama[pp.nama]) byNama[pp.nama]=pp; });
+    let now=Date.now();
+    for(let rec of [...rekod].filter(x=>!x.keluar)){
+      let last=byNama[rec.nama]; if(!last) continue;
+      let gap=now-last.ts;
+      let dist=null; if(last.lat && last.lng && set.lat && set.lng){ dist=jarak(last.lat,last.lng,+set.lat,+set.lng); }
+      let shouldOut=false;
+      if(dist!==null && dist>(set.radius||20)) shouldOut=true;
+      else if(gap>3*60*1000) shouldOut=true;
+      if(shouldOut){ rec.keluar=last.ts; save(); await sbUpdate(rec); }
+    }
+  }catch(e){}
+}
 async function syncPull(){try{let r=await fetch(SB_URL+'/rest/v1/kehadiran?select=*&order=masuk.desc&limit=1000',{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}}); if(!r.ok) throw new Error('HTTP '+r.status); let rows=await r.json(); rekod=rows.map(x=>({id:x.id,nama:x.nama,masuk:x.masuk,keluar:x.keluar,auto:x.auto})); save(); let el=document.getElementById('sbInfo'); if(el) el.textContent='Cloud OK: '+rekod.length+' rekod • '+new Date().toLocaleTimeString('ms-MY');}catch(e){let el=document.getElementById('sbInfo'); if(el) el.textContent='Cloud GAGAL: '+e.message;} updateBanner(); render(); await checkAutoOut(); render(); if(reportNama) renderReport();}
 async function sbInsert(rec){try{let r=await fetch(SB_URL+'/rest/v1/kehadiran',{method:'POST',headers:sbHeaders(),body:JSON.stringify({nama:rec.nama,masuk:rec.masuk,keluar:rec.keluar,auto:rec.auto})}); let j=await r.json(); if(j&&j[0]) rec.id=j[0].id;}catch(e){}}
 async function sbUpdate(rec){if(!rec.id) return; try{await fetch(SB_URL+'/rest/v1/kehadiran?id=eq.'+rec.id,{method:'PATCH',headers:sbHeaders(),body:JSON.stringify({keluar:rec.keluar})});}catch(e){}}
@@ -317,10 +265,10 @@ function padamPekerja(i){let nama=pekerjaList[i]; if(!confirm('Padam '+nama+' da
 function simpanSet(){set.lat=document.getElementById('lat').value;set.lng=document.getElementById('lng').value;set.radius=+document.getElementById('radius').value||100;save();document.getElementById('setInfo').textContent='Dah simpan.';render();}
 function gunaLokasi(){navigator.geolocation.getCurrentPosition(p=>{set.lat=p.coords.latitude;set.lng=p.coords.longitude;save();render();alert('Lokasi kedai dah set');},e=>alert(e.message));}
 function jarak(a,b,c,e){let R=6371000,dLat=(c-a)*Math.PI/180,dLng=(e-b)*Math.PI/180,x=Math.sin(dLat/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dLng/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
-function semak(){if(!set.lat){alert('Set lokasi kedai dulu');return;} navigator.geolocation.getCurrentPosition(p=>{let dd=jarak(p.coords.latitude,p.coords.longitude,+set.lat,+set.lng);document.getElementById('checkInfo').textContent='Jarak GPS: '+Math.round(dd)+'m (GPS dalam kedai lompat, jadi Masuk tak block — Keluar je yang pakai 20m)';document.getElementById('btnMasuk').disabled=false;document.getElementById('btnKeluar').disabled=false;},e=>alert(e.message));}
-async function masuk(auto=false){let nama=(session && (session.role==='pekerja'||session.role==='zuki') ? session.nama : document.getElementById('pekerja').value); await syncPull(); if(rekod.find(r=>r.nama===nama&&!r.keluar)){alert(nama+' dah ada di kedai (kat cloud)');render();return;} let prev=[...rekod].reverse().find(x=>x.nama===nama&&x.keluar); let isResume = prev && (Date.now()-prev.keluar)<24*60*60*1000; localStorage.removeItem('kh_pending_keluar_'+nama); let rec={nama,masuk:Date.now(),keluar:null,auto}; rekod.push(rec); save(); await sbInsert(rec); render(); alert(isResume ? 'Selamat datang balik '+nama+' — RESUME, masa sambung jalan. Keluar tadi '+fmt(Date.now()-(prev?prev.keluar:Date.now()))+' je.' : 'Selamat datang '+nama);}
+function semak(){if(!set.lat){alert('Set lokasi kedai dulu');return;} navigator.geolocation.getCurrentPosition(p=>{let dd=jarak(p.coords.latitude,p.coords.longitude,+set.lat,+set.lng);document.getElementById('checkInfo').textContent='Jarak: '+Math.round(dd)+'m / Had: '+set.radius+'m';let ok=dd<=set.radius;document.getElementById('btnMasuk').disabled=!ok;document.getElementById('btnKeluar').disabled=!ok;if(!ok)alert('Di luar kedai ('+Math.round(dd)+'m)');},e=>alert(e.message));}
+async function masuk(auto=false){let nama=document.getElementById('pekerja').value; await syncPull(); if(rekod.find(r=>r.nama===nama&&!r.keluar)){alert(nama+' dah ada di kedai (kat cloud)');render();return;} let prev=[...rekod].reverse().find(x=>x.nama===nama&&x.keluar); let isResume = prev && (Date.now()-prev.keluar)<24*60*60*1000; localStorage.removeItem('kh_pending_keluar_'+nama); let rec={nama,masuk:Date.now(),keluar:null,auto}; rekod.push(rec); save(); await sbInsert(rec); render(); alert(isResume ? 'Selamat datang balik '+nama+' — RESUME, masa sambung jalan. Keluar tadi '+fmt(Date.now()-(prev?prev.keluar:Date.now()))+' je.' : 'Selamat datang '+nama);}
 async function keluar(auto=false){
- let nama=(session && (session.role==='pekerja'||session.role==='zuki') ? session.nama : document.getElementById('pekerja').value); await syncPull(); let r=[...rekod].reverse().find(x=>x.nama===nama&&!x.keluar); if(!r){alert(nama+' belum masuk');return;}
+ let nama=document.getElementById('pekerja').value; await syncPull(); let r=[...rekod].reverse().find(x=>x.nama===nama&&!x.keluar); if(!r){alert(nama+' belum masuk');return;}
  if(auto){
    if(set.lat && set.lng){
      try{
@@ -336,11 +284,7 @@ async function keluar(auto=false){
 async function forceOut(nama){let r=[...rekod].reverse().find(x=>x.nama===nama&&!x.keluar); if(!r) return; r.keluar=Date.now(); save(); await sbUpdate(r); render();}
 async function adminForceAllOut(){if(!confirm('Force semua keluar?')) return; for(let r of rekod){if(!r.keluar){r.keluar=Date.now(); await sbUpdate(r);}} save(); render();}
 function exportCSV(){let rows=[['nama','tarikh','masuk','balik','total_minit']];rekod.forEach(r=>rows.push([r.nama,new Date(r.masuk).toLocaleDateString('ms-MY'),fmtJam(r.masuk),r.keluar?fmtJam(r.keluar):'',Math.round(((r.keluar||Date.now())-r.masuk)/60000)]));let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(x=>x.join(',')).join('\n')],{type:'text/csv'}));a.download='total-masa.csv';a.click();}
-(function(){let q=new URLSearchParams(location.search);let a=q.get('auto'),n=q.get('nama'); if(a&&n){
-  let _doneAt=+sessionStorage.getItem('kh_auto_done_at')||0;
-  if(sessionStorage.getItem('kh_auto_done')===location.search && Date.now()-_doneAt < 10000){ history.replaceState(null,'',location.pathname); return; }
-  sessionStorage.setItem('kh_auto_done', location.search); sessionStorage.setItem('kh_auto_done_at', String(Date.now()));
-  history.replaceState(null,'',location.pathname); session=n==='Admin'?{role:'admin',nama:n}:n==='Zuki'?{role:'zuki',nama:'Zuki'}:{role:'pekerja',nama:n}; sessionStorage.setItem('kh_session', JSON.stringify(session)); setTimeout(()=>{document.getElementById('pekerja').value=n; if(!pekerjaList.includes(n)){pekerjaList.push(n);save();} if(!set.lat){ if(a==='masuk')masuk(true); else keluar(true); return;} navigator.geolocation.getCurrentPosition(p=>{let dd=jarak(p.coords.latitude,p.coords.longitude,+set.lat,+set.lng); if(a==='masuk'){ masuk(true); } else { keluar(true); } },()=>{ if(a==='masuk') masuk(true); else keluar(true); });},500);} if(q.get('admin')==='1')show('admin');})();
+(function(){let q=new URLSearchParams(location.search);let a=q.get('auto'),n=q.get('nama'); if(a&&n){ session=n==='Admin'?{role:'admin',nama:n}:n==='Zuki'?{role:'zuki',nama:'Zuki'}:{role:'pekerja',nama:n}; sessionStorage.setItem('kh_session', JSON.stringify(session)); setTimeout(()=>{document.getElementById('pekerja').value=n; if(!pekerjaList.includes(n)){pekerjaList.push(n);save();} if(!set.lat){ if(a==='masuk')masuk(true); else keluar(true); return;} navigator.geolocation.getCurrentPosition(p=>{let dd=jarak(p.coords.latitude,p.coords.longitude,+set.lat,+set.lng); if(a==='masuk'){ if(dd<=set.radius) masuk(true); else alert('Auto masuk gagal - di luar kedai ('+Math.round(dd)+'m)'); } else { keluar(true); } },()=>{ if(a==='masuk') masuk(true); else keluar(true); });},500);} if(q.get('admin')==='1')show('admin');})();
 document.getElementById('tarikh').valueAsDate=new Date();
-applySession(); fillLoginNama(); setInterval(()=>{syncPull();},15000); setInterval(()=>{sendPing();},30000); setTimeout(()=>{sendPing();},3000); setTimeout(()=>{autoMasukIfInShop();},2000); syncPull();
+applySession(); fillLoginNama(); setInterval(()=>{syncPull();},15000); setInterval(()=>{sendPing();},30000); setTimeout(()=>{sendPing();},3000); syncPull();
 </script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
